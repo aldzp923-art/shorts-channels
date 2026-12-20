@@ -71,7 +71,8 @@ for a, b, lines, yellow in cfg["cues"]:
         col = "#FFD84D" if yellow else "white"
         dt.append(f"drawtext=fontfile={F}:textfile={fn}:fontsize=68:fontcolor={col}:box=1:boxcolor=black@0.45:boxborderw=14"
                   f":x=(w-text_w)/2:y={330+j*96}:enable='between(t,{a},{b})'")
-fc.append(f"[{prev}]" + ",".join(dt) + f",fade=t=out:st={T-1}:d=1[vout]")
+# 끝에 yuv420p로 고정: 빠지면 4:4:4로 인코딩돼 일부 휴대폰·윈도 플레이어에서 재생이 안 된다 (2026-12-20 세네카에서 발견)
+fc.append(f"[{prev}]" + ",".join(dt) + f",fade=t=out:st={T-1}:d=1,format=yuv420p[vout]")
 ni, nb = len(D), len(D) + 1
 fc.append(f"[{ni}:a]apad=whole_dur={T}[n];[{nb}:a]volume=0.09,afade=t=in:d=2,afade=t=out:st={T-2.3}:d=2.3[m];"
           f"[n][m]amix=inputs=2:duration=first:normalize=0,atrim=0:{T}[aout]")
