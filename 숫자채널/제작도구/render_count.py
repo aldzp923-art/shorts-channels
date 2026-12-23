@@ -5,20 +5,22 @@ cfg=json.load(open(sys.argv[1],encoding="utf-8"))
 W,H,FPS=1080,1920,30
 Y=(249,205,89); NAVY=(27,38,64); GREY=(128,134,150); WHITE=(255,255,255); LIGHT=(236,232,224); DIM=(150,112,30)
 AC=tuple(cfg.get("accent",[188,0,45]))
+FD=cfg.get("font_dir","fonts"); AD=cfg.get("asset_dir",".")
+NF=cfg.get("native_font","NotoSansJP.ttf"); FLAG=cfg.get("flag","jp")
 PAL=[(224,122,95),(232,152,72),(214,176,62),(150,170,80),(96,160,120),(70,150,160),(70,130,190),(72,88,160),(124,76,150),(176,82,120)]
 _fc={}
 def F(w,s):
     k=("P",w,int(s))
-    if k not in _fc: _fc[k]=ImageFont.truetype(f"fonts/Pretendard-{w}.otf",int(s))
+    if k not in _fc: _fc[k]=ImageFont.truetype(f"{FD}/Pretendard-{w}.otf",int(s))
     return _fc[k]
 def EN(s):
     k=("EN",int(s))
-    if k not in _fc: _fc[k]=ImageFont.truetype("/usr/share/fonts/truetype/higgsfield/Montserrat-ExtraBold.ttf",int(s))
+    if k not in _fc: _fc[k]=ImageFont.truetype(f"{FD}/Montserrat-ExtraBold.ttf",int(s))
     return _fc[k]
 def JP(w,s):
     k=("JP",w,int(s))
     if k not in _fc:
-        f=ImageFont.truetype("fonts/NotoSansJP.ttf",int(s)); f.set_variation_by_name(w); _fc[k]=f
+        f=ImageFont.truetype(f"{FD}/{NF}",int(s)); f.set_variation_by_name(w); _fc[k]=f
     return _fc[k]
 EP=int(cfg.get("ep",1)); LANG=cfg["lang"]; NUMS=cfg["nums"]; CH=cfg["channel"]
 T_INTRO=2.5; STEP=2.2; T_END=3.0
@@ -29,16 +31,33 @@ def bounce(x):
 def fit(d,t,font_fn,fs,maxw):
     while d.textlength(t,font=font_fn(fs))>maxw: fs-=4
     return fs
+def star(d,cx,cy,r,fill,rot=-math.pi/2):
+    pts=[]
+    for k in range(10):
+        rr=r if k%2==0 else r*0.382; a=rot+k*math.pi/5
+        pts.append((cx+rr*math.cos(a),cy+rr*math.sin(a)))
+    d.polygon(pts,fill=fill)
 def flag(d,cx,cy,w):
-    h=w*2/3; d.rectangle((cx-w/2,cy-h/2,cx+w/2,cy+h/2),fill=WHITE,outline=(210,204,192),width=max(2,int(w/60)))
-    r=h*3/10; d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=AC)
-FIGS=[Image.open(f"fig_{i}.png").convert("RGBA") for i in range(1,11)]
+    h=w*2/3; x0,y0=cx-w/2,cy-h/2
+    if FLAG=="cn":  # 중국 국기: 빨강 바탕 + 큰 별 + 작은 별 4개
+        d.rectangle((x0,y0,x0+w,y0+h),fill=(222,41,16),outline=(210,204,192),width=max(2,int(w/60)))
+        YL=(255,222,0); bx,by=x0+w*0.167,y0+h*0.25
+        star(d,bx,by,w*0.105,YL)
+        for sx,sy in [(0.333,0.09),(0.433,0.20),(0.433,0.36),(0.333,0.47)]:
+            px,py=x0+w*sx,y0+h*sy
+            star(d,px,py,w*0.035,YL,rot=math.atan2(by-py,bx-px)+math.pi/2)
+        return
+    if FLAG=="jp":  # 일본 국기: 흰 바탕 + 빨간 원
+        d.rectangle((x0,y0,x0+w,y0+h),fill=WHITE,outline=(210,204,192),width=max(2,int(w/60)))
+        r=h*3/10; d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=AC); return
+    raise SystemExit(f"flag()에 없는 국기 코드: {FLAG}")
+FIGS=[Image.open(f"{AD}/fig_{i}.png").convert("RGBA") for i in range(1,11)]
 def fig(i,h):
     k=("fig",i,int(h))
     if k not in _fc:
         im=FIGS[i]; _fc[k]=im.resize((max(1,int(im.width*h/im.height)),int(h)),Image.LANCZOS)
     return _fc[k]
-prof=Image.open("profile2.png").convert("RGB").resize((96,96),Image.LANCZOS)
+prof=Image.open(f"{AD}/profile2.png").convert("RGB").resize((96,96),Image.LANCZOS)
 pm=Image.new("L",(96,96),0); ImageDraw.Draw(pm).ellipse((0,0,95,95),fill=255)
 def bg():
     im=Image.new("RGB",(W,H),Y); d=ImageDraw.Draw(im)
@@ -132,7 +151,7 @@ def thumb(path):
     for i,cx,b,h,r in [(1,250,1500,520,-6),(0,560,1560,600,0),(2,850,1500,520,6)]:
         paste_c(im,fig(i,h).rotate(r,expand=True,resample=Image.BICUBIC),cx,b)
     d=ImageDraw.Draw(im)
-    d.text((W/2,1640),"一  二  三  四  五",font=JP("Black",84),fill=NAVY,anchor="mm")
+    d.text((W/2,1640),"  ".join(n[0] for n in NUMS[:5]),font=JP("Black",84),fill=NAVY,anchor="mm")
     t=f"#{EP}"; f=EN(64); tw=d.textlength(t,font=f)
     d.rounded_rectangle((W/2-tw/2-46,1715,W/2+tw/2+46,1805),radius=45,fill=NAVY)
     d.text((W/2,1760),t,font=f,fill=WHITE,anchor="mm")
