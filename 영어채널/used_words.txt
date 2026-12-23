@@ -1,8 +1,0 @@
-LV1 #1: umbrella, library, hungry, early, borrow(LV2)
-LV2 #1: weekend, invite, careful, promise, prepare(LV3)
-LV3 #1: nervous, proud, embarrassed, disappointed, reluctant(LV4)
-LV4 #1: abundant, consequence, diminish, inevitable, postpone(LV5)
-LV5 #1: deadline, colleague, mandatory, reimburse, meticulous(LV6)
-LV6 #1: resilient, candid, ambiguous, scrutinize, ubiquitous(LV7)
-LV7 #1: serendipity, ephemeral, quintessential, obfuscate, perspicacious(LV7 최고 난도)
-ALL #1 (7단계 구성): kitchen(LV1), honest(LV2), curious(LV3), conceal(LV4), itinerary(LV5), pragmatic(LV6), ineffable(LV7)
