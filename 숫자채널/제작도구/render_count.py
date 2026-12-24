@@ -50,6 +50,10 @@ def flag(d,cx,cy,w):
     if FLAG=="jp":  # 일본 국기: 흰 바탕 + 빨간 원
         d.rectangle((x0,y0,x0+w,y0+h),fill=WHITE,outline=(210,204,192),width=max(2,int(w/60)))
         r=h*3/10; d.ellipse((cx-r,cy-r,cx+r,cy+r),fill=AC); return
+    if FLAG=="es":  # 스페인 국기: 빨강-노랑-빨강 가로 줄(노랑 두 배, 문장 생략)
+        d.rectangle((x0,y0,x0+w,y0+h),fill=(198,11,30))
+        d.rectangle((x0,y0+h*0.25,x0+w,y0+h*0.75),fill=(255,196,0))
+        d.rectangle((x0,y0,x0+w,y0+h),outline=(210,204,192),width=max(2,int(w/60))); return
     raise SystemExit(f"flag()에 없는 국기 코드: {FLAG}")
 FIGS=[Image.open(f"{AD}/fig_{i}.png").convert("RGBA") for i in range(1,11)]
 def fig(i,h):
@@ -131,7 +135,7 @@ def frame(t):
     d.text((W/2-150,1105),str(i+1),font=EN(130),fill=NAVY,anchor="mm")
     d.text((W/2-40,1105),"=",font=EN(90),fill=LIGHT,anchor="mm")
     if a>0:
-        d.text((W/2+110,1110),kanji,font=JP("Black",130),fill=NAVY,anchor="mm")
+        d.text((560,1110),kanji,font=JP("Black",fit(d,kanji,lambda s:JP("Black",s),130,395)),fill=NAVY,anchor="lm")
         d.text((W/2,1270+(1-a)*15),kana,font=JP("Bold",fit(d,kana,lambda s:JP("Bold",s),100,760)),fill=AC,anchor="mm")
         d.text((W/2,1420+(1-a)*15),hangul,font=F("Black",130),fill=NAVY,anchor="mm")
         d.text((W/2,1540),roma,font=EN(44),fill=GREY,anchor="mm")
@@ -151,7 +155,8 @@ def thumb(path):
     for i,cx,b,h,r in [(1,250,1500,520,-6),(0,560,1560,600,0),(2,850,1500,520,6)]:
         paste_c(im,fig(i,h).rotate(r,expand=True,resample=Image.BICUBIC),cx,b)
     d=ImageDraw.Draw(im)
-    d.text((W/2,1640),"  ".join(n[0] for n in NUMS[:5]),font=JP("Black",84),fill=NAVY,anchor="mm")
+    _t5="  ".join(n[0] for n in NUMS[:5])
+    d.text((W/2,1640), _t5, font=JP("Black",fit(d,_t5,lambda s:JP("Black",s),84,960)), fill=NAVY, anchor="mm")
     t=f"#{EP}"; f=EN(64); tw=d.textlength(t,font=f)
     d.rounded_rectangle((W/2-tw/2-46,1715,W/2+tw/2+46,1805),radius=45,fill=NAVY)
     d.text((W/2,1760),t,font=f,fill=WHITE,anchor="mm")
