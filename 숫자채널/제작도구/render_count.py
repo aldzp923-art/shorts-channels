@@ -54,6 +54,10 @@ def flag(d,cx,cy,w):
         d.rectangle((x0,y0,x0+w,y0+h),fill=(198,11,30))
         d.rectangle((x0,y0+h*0.25,x0+w,y0+h*0.75),fill=(255,196,0))
         d.rectangle((x0,y0,x0+w,y0+h),outline=(210,204,192),width=max(2,int(w/60))); return
+    if FLAG=="vn":  # 베트남 국기: 빨강 바탕 + 가운데 노란 별 하나
+        d.rectangle((x0,y0,x0+w,y0+h),fill=(218,37,29))
+        star(d,cx,cy,w*0.20,(255,222,0))
+        d.rectangle((x0,y0,x0+w,y0+h),outline=(210,204,192),width=max(2,int(w/60))); return
     raise SystemExit(f"flag()에 없는 국기 코드: {FLAG}")
 FIGS=[Image.open(f"{AD}/fig_{i}.png").convert("RGBA") for i in range(1,11)]
 def fig(i,h):
