@@ -58,6 +58,11 @@ def flag(d,cx,cy,w):
         d.rectangle((x0,y0,x0+w,y0+h),fill=(218,37,29))
         star(d,cx,cy,w*0.20,(255,222,0))
         d.rectangle((x0,y0,x0+w,y0+h),outline=(210,204,192),width=max(2,int(w/60))); return
+    if FLAG=="fr":  # 프랑스 국기: 파랑-흰색-빨강 세로 3줄
+        d.rectangle((x0,y0,x0+w/3,y0+h),fill=(0,35,149))
+        d.rectangle((x0+w/3,y0,x0+2*w/3,y0+h),fill=WHITE)
+        d.rectangle((x0+2*w/3,y0,x0+w,y0+h),fill=(237,41,57))
+        d.rectangle((x0,y0,x0+w,y0+h),outline=(210,204,192),width=max(2,int(w/60))); return
     raise SystemExit(f"flag()에 없는 국기 코드: {FLAG}")
 FIGS=[Image.open(f"{AD}/fig_{i}.png").convert("RGBA") for i in range(1,11)]
 def fig(i,h):
