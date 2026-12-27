@@ -23,7 +23,7 @@ def JP(w,s):
         f=ImageFont.truetype(f"{FD}/{NF}",int(s)); f.set_variation_by_name(w); _fc[k]=f
     return _fc[k]
 EP=int(cfg.get("ep",1)); LANG=cfg["lang"]; NUMS=cfg["nums"]; CH=cfg["channel"]
-T_INTRO=2.5; STEP=2.2; T_END=3.0
+T_INTRO=float(cfg.get("t_intro",2.5)); STEP=2.2; T_END=3.0
 nstart=[T_INTRO+i*STEP for i in range(10)]; end_s=T_INTRO+10*STEP; T=round(end_s+T_END,2)
 def ease(x): x=max(0,min(1,x)); return 1-(1-x)**3
 def bounce(x):
@@ -188,7 +188,7 @@ tt=np.arange(int(0.09*SR))/SR; popfx=np.sin(2*np.pi*(380+5000*tt)*tt)*np.exp(-tt
 fan=np.zeros(int(1.2*SR))
 for i,f in enumerate([523.25,659.25,783.99,1046.5]):
     s=tone([f,2*f],0.9 if i==3 else 0.25,0.25 if i==3 else 0.08,[1,0.3]); j=int(i*0.09*SR); fan[j:j+len(s)]+=s
-place(voice,load(*cfg["intro"]),0.55); place(mix,popfx,0.05,0.3); place(mix,popfx,0.4,0.25)
+place(voice,load(*cfg["intro"]),float(cfg.get("intro_at",0.55))); place(mix,popfx,0.05,0.3); place(mix,popfx,0.4,0.25)
 for i,(a,b) in enumerate(cfg["num_seg"]):
     place(voice,load(cfg["nums_file"],a,b),nstart[i]+0.12); place(mix,popfx,nstart[i],0.3)
 place(voice,load(*cfg["end"]),end_s+0.7); place(mix,fan,end_s,0.3)

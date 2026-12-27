@@ -22,7 +22,7 @@ description: 「하나부터 열까지」 채널의 외국어 숫자 세기 쇼�
 ## 3. 캐릭터와 렌더링
 - `fig_1.png`~`fig_10.png`가 없으면 `숫자채널/제작도구/make_figs.py`로 만든다(원본 job은 CLAUDE.md 6절). `profile2.png`(프로필 지구본)도 작업 폴더에 둔다.
 - 글꼴: `fonts/Pretendard-{Black,ExtraBold,Bold,Medium}.otf`(jsdelivr pretendard@1.3.9 static), 현지 글자용 Noto 글꼴(일본어 `fonts/NotoSansJP.ttf` = google/fonts ofl/notosansjp 가변 글꼴). **새 언어면 렌더러의 `JP()` 글꼴과 `flag()` 국기를 그 언어·나라에 맞게 바꾼다.** 한글이 없는 글꼴로 한글을 쓰지 않는다(네모로 깨진다).
-- 설정: `숫자채널/제작도구/cfg_ja_01.json`을 복사해 `ep`, `out`, `lang`, `accent`, `nums`, `num_seg`, 멘트 구간을 바꾼다.
+- 설정: `숫자채널/제작도구/cfg_ja_01.json`을 복사해 `ep`, `out`, `lang`, `accent`, `nums`, `num_seg`, 멘트 구간을 바꾼다. 인트로 길이 실험 중이면 `t_intro`·`intro_at`도 넣는다(CLAUDE.md 2절, 없으면 2.5초·0.55초).
 - 미리보기: `python3 render_count.py cfg.json --frames 1.6,3.2,9.9,26.5` → 이어 붙여 `image_paths`로 확인.
 - 썸네일: `python3 render_count.py cfg.json --thumb {코드}_{nn}_thumb.jpg`
 - 영상: `python3 render_count.py cfg.json`(background, xl) → `ffmpeg -i in.mp4 -c:v copy -af loudnorm=I=-14:TP=-1.5 -ar 48000 -c:a aac -b:a 192k {코드}_{nn}_final.mp4`
@@ -33,6 +33,6 @@ description: 「하나부터 열까지」 채널의 외국어 숫자 세기 쇼�
 - PC 세션이면 `shorts-deliver` 스킬로 `숫자채널/`에도 저장한다.
 
 ## 5. 업로드 문구와 기록
-- CLAUDE.md 4절 양식으로 `숫자채널/{코드}_{nn}_upload.txt`를 만든다. **제목과 설명은 따로따로** 코드 블록으로 보낸다.
+- CLAUDE.md 4절 양식으로 `숫자채널/{코드}_{nn}_upload.txt`를 만든다(#6부터 새 제목 `{언어} 숫자 1부터 10까지 …`, 설명 첫 줄에 `{언어} 숫자`). **제목과 설명은 따로따로** 코드 블록으로 보낸다.
 - `used_languages.txt`에 `#n 언어 (국기, 목소리, 날짜)` 한 줄을 추가하고 commit, push.
 - 업로드는 사용자가 직접 한다. 하루 1편, 같은 시간 예약 공개를 권한다.
