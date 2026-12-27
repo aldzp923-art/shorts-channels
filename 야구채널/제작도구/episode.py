@@ -7,6 +7,7 @@ A0=sys.argv; sys.argv=["x"]
 import numpy as np,cv2
 import ui as U
 from ui import *
+from render_baseball import F
 from body3d import *
 from traj import Path
 import traj
@@ -83,7 +84,7 @@ class Clock:                              # 영상 시간 -> 경기 시간
         s.x,s.y=zip(*s.k)
     def __call__(s,u): return float(np.interp(u,s.x,s.y))
 INP=PT[-1]["결과"] in("안타","땅볼 아웃","뜬공 아웃"); CK_=[Clock(q,i==N-1,i==N-1 and INP) for i,q in enumerate(SH)]
-VS,ZN,HW,FN,MT=2.8,(4.2 if HZ else 0),5.4,4.4,8.0; ST_=[VS+ZN]
+VS,ZN,HW,FN,MT=2.8,(4.2 if HZ else 0),5.4,4.4,(8.0 if E.get("지표화면",True) else 0); ST_=[VS+ZN]
 for c in CK_: ST_.append(ST_[-1]+c.dur)
 DUR=ST_[-1]+HW+FN+MT
 # ---------- 장면 ----------
@@ -150,13 +151,21 @@ def head(d,i,o,lab,done=False):
         y=112+j*66; text(d,(790,y),l,38,WHITE,"rm")
         for z in range(m): x=830+z*56; d.ellipse((x-19,y-19,x+19,y+19),fill=c if z<n else (50,60,88))
 nm=lambda o:EASY.get(o["구종"],o["구종"])
+MV=E.get("구종_움직임_cm",{}); KA=json.load(open(os.path.join(os.path.dirname(EPF),E["KBO평균파일"]),encoding="utf-8")) if E.get("KBO평균파일") else {}
+def kbo(o,k,f):                            # 값 옆에 작게 붙는 괄호. 자료가 없으면 아무것도 안 쓴다
+    v=KA.get("구종",{}).get(o["구종"],{}).get(k) if k in("구속_kmh","회전수_rpm","세로_cm","가로_cm") else KA.get("타자",{}).get(k); yr=""
+    if isinstance(v,dict): yr=f"’{v['연도']%100} "; v=v["값"]            # 올해 자료가 아니면 연도를 붙인다
+    return f"(KBO {yr}평균 {f(v)})" if v is not None else ""
 def rows(o):
-    k=lambda v:f"{v:.0f}km"; L=[("던진 공",f'{nm(o)} {k(o["구속_kmh"])}'),("공 회전",f'1분에 {o["회전수_rpm"]:,}번')]
+    k=lambda v:f"{v:.0f}km"; L=[("던진 공",f'{nm(o)} {k(o["구속_kmh"])}',kbo(o,"구속_kmh",lambda v:f"{v}km")),("공 회전",f'1분에 {o["회전수_rpm"]:,}번',kbo(o,"회전수_rpm",lambda v:f"{v:,}번"))]
+    if o["구종"] in MV:
+        m=MV[o["구종"]]; z,x=m["세로_cm"],m["가로_cm"]; n=lambda v:f"{abs(v)}cm"
+        L+=[("위아래 움직임",f'{abs(z):.0f}cm {"덜" if z>0 else "더"} 떨어짐',kbo(o,"세로_cm",n)),("옆 움직임",f'{"몸쪽" if (x<0)==RH else "바깥쪽"} {abs(x):.0f}cm',kbo(o,"가로_cm",n))]
     if "스윙속도_kmh" in o:
-        m=o["타이밍_ms"]; L.append(("스윙 속도",k(o["스윙속도_kmh"]))); L.append(("타이밍",f"{abs(m)/1000:.3f}초 {'늦음' if m<0 else '빠름'}" if abs(m)>=1 else "거의 정확"))
+        m=o["타이밍_ms"]; L.append(("스윙 속도",k(o["스윙속도_kmh"]),kbo(o,"스윙속도_kmh",lambda v:f"{v}km"))); L.append(("타이밍",f"{abs(m)/1000:.3f}초 {'늦음' if m<0 else '빠름'}" if abs(m)>=1 else "거의 정확"))
     if o["결과"]=="헛스윙": L.append(("배트와 공 사이",f'{o["빗나간거리_cm"]:.1f}cm'))
     elif "타구속도_kmh" in o:
-        sp=o["방향각"]; w="1루 쪽" if sp>0 else "3루 쪽"; L.append(("타구 속도",k(o["타구속도_kmh"])))
+        sp=o["방향각"]; w="1루 쪽" if sp>0 else "3루 쪽"; L.append(("타구 속도",k(o["타구속도_kmh"]),kbo(o,"타구속도_kmh",lambda v:f"{v}km")))
         if o["결과"]=="파울": L.append(("간 곳",w))
         else: L.append(("날아간 거리",f'{o["첫낙하_m"]}m'))
     return L
@@ -164,9 +173,13 @@ CALL={"파울":("파울!",YEL),"헛스윙":("스트라이크!",RED),"루킹 스�
 def why(o):
     v=o.get("공이_배트보다_위_cm",0); return ("배트 위쪽에 맞은 공" if v>1 else "배트 아래쪽에 맞은 공" if v<-1 else "타이밍이 살짝 어긋난 공") if o["결과"]=="파울" else WHY.get(o["결과"])
 def card(im,o,h):
-    d=ImageDraw.Draw(im); L=rows(o); y0=258; rr(d,(50,y0,1030,y0+44+72*len(L)),fill=(10,14,28),out=(92,108,146))
-    for j,(a,b) in enumerate(L):
-        if h>.08*j: y=y0+58+72*j; text(d,(90,y),a,42,GREY,"lm"); text(d,(990,y),b,50,WHITE if j else YEL,"rm")
+    d=ImageDraw.Draw(im); L=rows(o); y0=258; mv=o["구종"] in MV; p=72 if len(L)<7 else 64; rr(d,(50,y0,1030,y0+44+p*len(L)+(34 if mv else 0)),fill=(10,14,28),out=(92,108,146))
+    for j,q in enumerate(L):
+        if h>.08*j:
+            y=y0+58+p*j; x=990; text(d,(90,y),q[0],42,GREY,"lm")
+            if len(q)>2 and q[2]: text(d,(x,y+6),q[2],28,(176,186,210),"rm"); x-=d.textlength(q[2],font=F(28))+14
+            text(d,(x,y),q[1],50,WHITE if j else YEL,"rm",maxw=x-90-d.textlength(q[0],font=F(42))-24)
+    if mv and h>.4: text(d,(540,y0+44+p*len(L)+4),"움직임은 이 구종의 평균값 · KBO 움직임은 오른손 투수 평균",24,(150,160,186))
 def s_zone(t):
     GX=470 if RH else 70; q=SH[0]; im=v_ump(q,-1.35); d=ImageDraw.Draw(im); rr(d,(50,60,1030,235),fill=(10,14,28),out=(92,108,146)); text(d,(W/2,118),f"{E['타자']['이름']}{HZ['조사']} 잘 치는 곳은?",74,YEL,maxw=920); text(d,(W/2,196),HZ["기준"]+" · 주심이 본 모습",36,WHITE)
     for r in range(3):
