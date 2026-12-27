@@ -154,8 +154,8 @@ nm=lambda o:EASY.get(o["구종"],o["구종"])
 MV=E.get("구종_움직임_cm",{}); KA=json.load(open(os.path.join(os.path.dirname(EPF),E["KBO평균파일"]),encoding="utf-8")) if E.get("KBO평균파일") else {}
 def kbo(o,k,f):                            # 값 옆에 작게 붙는 괄호. 자료가 없으면 아무것도 안 쓴다
     v=KA.get("구종",{}).get(o["구종"],{}).get(k) if k in("구속_kmh","회전수_rpm","세로_cm","가로_cm") else KA.get("타자",{}).get(k); yr=""
-    if isinstance(v,dict): yr=f"’{v['연도']%100} "; v=v["값"]            # 올해 자료가 아니면 연도를 붙인다
-    return f"(KBO {yr}평균 {f(v)})" if v is not None else ""
+    if isinstance(v,dict): yr=f" ’{v['연도']%100}"; v=v["값"]            # 올해 자료가 아니면 연도를 붙인다
+    return f"(KBO 평균 {f(v)}{yr})" if v is not None else ""
 def rows(o):
     k=lambda v:f"{v:.0f}km"; L=[("던진 공",f'{nm(o)} {k(o["구속_kmh"])}',kbo(o,"구속_kmh",lambda v:f"{v}km")),("공 회전",f'1분에 {o["회전수_rpm"]:,}번',kbo(o,"회전수_rpm",lambda v:f"{v:,}번"))]
     if o["구종"] in MV:
@@ -172,14 +172,16 @@ def rows(o):
 CALL={"파울":("파울!",YEL),"헛스윙":("스트라이크!",RED),"루킹 스트라이크":("스트라이크!",RED),"볼":("볼!",GRN),"안타":("쳤다!",YEL),"땅볼 아웃":("쳤다!",YEL),"뜬공 아웃":("쳤다!",YEL)}; WHY={"헛스윙":"배트가 공을 놓쳤다","볼":"참았다","루킹 스트라이크":"지켜봤다"}
 def why(o):
     v=o.get("공이_배트보다_위_cm",0); return ("배트 위쪽에 맞은 공" if v>1 else "배트 아래쪽에 맞은 공" if v<-1 else "타이밍이 살짝 어긋난 공") if o["결과"]=="파울" else WHY.get(o["결과"])
-def card(im,o,h):
-    d=ImageDraw.Draw(im); L=rows(o); y0=258; mv=o["구종"] in MV; p=72 if len(L)<7 else 64; rr(d,(50,y0,1030,y0+44+p*len(L)+(34 if mv else 0)),fill=(10,14,28),out=(92,108,146))
+def card(im,o,h):                           # 세 칸 표: 이름(왼쪽 맞춤) | 값(오른쪽 맞춤) | KBO 평균(왼쪽 맞춤)
+    d=ImageDraw.Draw(im); L=rows(o); y0=258; mv=o["구종"] in MV; p=72 if len(L)<7 else 64; kb=any(len(q)>2 and q[2] for q in L); X=684 if kb else 990; hh=44+p*len(L)+(38 if mv else 0)
+    rr(d,(50,y0,1030,y0+hh),fill=(10,14,28),out=(92,108,146))
     for j,q in enumerate(L):
         if h>.08*j:
-            y=y0+58+p*j; x=990; text(d,(90,y),q[0],42,GREY,"lm")
-            if len(q)>2 and q[2]: text(d,(x,y+6),q[2],28,(176,186,210),"rm"); x-=d.textlength(q[2],font=F(28))+14
-            text(d,(x,y),q[1],50,WHITE if j else YEL,"rm",maxw=x-90-d.textlength(q[0],font=F(42))-24)
-    if mv and h>.4: text(d,(540,y0+44+p*len(L)+4),"움직임은 이 구종의 평균값 · KBO 움직임은 오른손 투수 평균",24,(150,160,186))
+            y=y0+22+p*j+p//2
+            if j: d.line((84,y-p//2,996,y-p//2),fill=(36,45,74),width=2)
+            text(d,(88,y),q[0],38,GREY,"lm"); text(d,(X,y),q[1],46,WHITE if j else YEL,"rm",maxw=X-88-d.textlength(q[0],font=F(38))-16)
+            if len(q)>2 and q[2]: text(d,(X+18,y+3),q[2],28,(176,186,210),"lm",maxw=996-X-18)
+    if mv and h>.4: text(d,(540,y0+hh-28),"움직임은 이 구종의 평균값 · KBO 움직임은 오른손 투수 평균",24,(150,160,186))
 def s_zone(t):
     GX=470 if RH else 70; q=SH[0]; im=v_ump(q,-1.35); d=ImageDraw.Draw(im); rr(d,(50,60,1030,235),fill=(10,14,28),out=(92,108,146)); text(d,(W/2,118),f"{E['타자']['이름']}{HZ['조사']} 잘 치는 곳은?",74,YEL,maxw=920); text(d,(W/2,196),HZ["기준"]+" · 주심이 본 모습",36,WHITE)
     for r in range(3):
