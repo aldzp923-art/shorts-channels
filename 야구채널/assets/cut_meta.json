@@ -1,0 +1,154 @@
+{
+ "pitcher_windup": {
+  "file": "cut_pitcher_windup.png",
+  "src": "pitcher_windup.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   144,
+   88,
+   608,
+   1075
+  ],
+  "w": 464,
+  "h": 987,
+  "foot": [
+   555.8,
+   1075.0
+  ],
+  "top": 88
+ },
+ "pitcher_stride": {
+  "file": "cut_pitcher_stride.png",
+  "src": "pitcher_stride.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   45,
+   116,
+   820,
+   1037
+  ],
+  "w": 775,
+  "h": 921,
+  "foot": [
+   179.5,
+   1037.0
+  ],
+  "top": 116
+ },
+ "pitcher_release": {
+  "file": "cut_pitcher_release.png",
+  "src": "pitcher_release.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   72,
+   108,
+   773,
+   1070
+  ],
+  "w": 701,
+  "h": 962,
+  "foot": [
+   527.7,
+   1070.0
+  ],
+  "top": 108
+ },
+ "pitcher_follow": {
+  "file": "cut_pitcher_follow.png",
+  "src": "pitcher_follow.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   48,
+   204,
+   732,
+   1050
+  ],
+  "w": 684,
+  "h": 846,
+  "foot": [
+   666.2,
+   1050.0
+  ],
+  "top": 204
+ },
+ "batter_stance": {
+  "file": "cut_batter_stance.png",
+  "src": "batter_stance.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   199,
+   54,
+   634,
+   1105
+  ],
+  "w": 435,
+  "h": 1051,
+  "foot": [
+   504.3,
+   1105.0
+  ],
+  "top": 54
+ },
+ "batter_load": {
+  "file": "cut_batter_load.png",
+  "src": "batter_load.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   219,
+   103,
+   633,
+   1091
+  ],
+  "w": 414,
+  "h": 988,
+  "foot": [
+   489.3,
+   1091.0
+  ],
+  "top": 103
+ },
+ "batter_swing": {
+  "file": "cut_batter_swing.png",
+  "src": "batter_swing.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   35,
+   216,
+   689,
+   1105
+  ],
+  "w": 654,
+  "h": 889,
+  "foot": [
+   340.0,
+   1105.0
+  ],
+  "top": 216
+ },
+ "batter_follow": {
+  "file": "cut_batter_follow.png",
+  "src": "batter_follow.png",
+  "src_w": 864,
+  "src_h": 1152,
+  "bbox": [
+   231,
+   216,
+   688,
+   1105
+  ],
+  "w": 457,
+  "h": 889,
+  "foot": [
+   536.1,
+   1105.0
+  ],
+  "top": 216
+ }
+}
