@@ -173,7 +173,7 @@ def s_zone(t):
         for c in range(3):
             k0=ease((t-.2-.09*(r*3+c))/.25)
             if k0<=0: continue
-            v=HZ["값"][r][c]; k=min(1,max(0,(v-.26)/.24)); col=mix((60,120,235),(240,54,40),k); X,Y=GX+c*180,400+r*180; m=90*(1-k0); d.rectangle((X+m,Y+m,X+180-m,Y+180-m),fill=col,outline=WHITE,width=5); text(d,(X+90,Y+90),f"{v*100:.0f}%",66,WHITE,sh=True)
+            v=HZ["값"][r][c]; k=min(1,max(0,(v-.26)/.24)); col=mix((60,120,235),(240,54,40),k); X,Y=GX+c*180,400+r*180; m=90*(1-k0); d.rectangle((X+m,Y+m,X+180-m,Y+180-m),fill=col,outline=WHITE,width=5); text(d,(X+90,Y+90),f"{int(v*100+.5+1e-9)}%",66,WHITE,sh=True)
     text(d,(GX+270,350),"몸쪽  ←  →  바깥쪽" if RH else "바깥쪽  ←  →  몸쪽",36,WHITE,sh=True)
     if t>1.9:                              # 직구가 평균적으로 오는 자리
         X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=400+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1010),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1085),"평균 여기로 와요",60,YEL,sh=True)
