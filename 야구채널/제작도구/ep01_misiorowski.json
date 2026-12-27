@@ -1,0 +1,233 @@
+{
+ "episode": 1,
+ "title": "이 공을 누가 칠 수 있을까?",
+ "disclaimer": "실제 기록 기반 가상 시뮬레이션",
+ "video": {
+  "w": 1080,
+  "h": 1920,
+  "fps": 30
+ },
+ "pitcher": {
+  "id": "misiorowski",
+  "name": "제이콥 미시오로스키",
+  "team": "밀워키",
+  "throws": "R",
+  "avg_mph": 100.6,
+  "max_mph": 105.5,
+  "era": 1.8,
+  "so": 252,
+  "ba_against": 0.157,
+  "award": "사이영상 만장일치",
+  "images": {
+   "windup": "misiorowski_windup.png",
+   "release": "misiorowski_release.png"
+  }
+ },
+ "pitch": {
+  "source": "MLB Stats API game_pk 823773 / at_bat 1 / pitch 3 (2026-06-26, 컵스전)",
+  "play_id": "8f438662-ba50-36fb-a37f-9df32ae65779",
+  "mph": 105.5,
+  "extension_ft": 7.477711578738727,
+  "y0": 50.00245864495567,
+  "x0": -1.4534900997053826,
+  "z0": 5.339550587230997,
+  "vx0": 7.932893734447327,
+  "vy0": -153.34515631314093,
+  "vz0": -6.444634609250642,
+  "ax": -15.479339861976953,
+  "ay": 36.937443654599086,
+  "az": -9.382293144886843,
+  "plate_x": 0.3214530521927799,
+  "plate_z": 2.702489931109817,
+  "sz_top": 3.202,
+  "sz_bot": 1.616,
+  "plate_time": 0.35679916515993515,
+  "slowmo": 10
+ },
+ "batters": [
+  {
+   "rank": 1,
+   "id": "leejunghoo",
+   "name": "이정후",
+   "bats": "L",
+   "prob": 0.2,
+   "zone_data": "statcast",
+   "zones": null,
+   "high_fastball": {
+    "ba": 0.263,
+    "xba": 0.257,
+    "ab": 57
+   },
+   "swing": {
+    "bat_mph": 68.5,
+    "length_ft": 7.7,
+    "attack_deg": 5,
+    "stance_open_deg": 41
+   },
+   "note": "",
+   "images": {
+    "stance": "leejunghoo_stance.png",
+    "swing": "leejunghoo_swing.png"
+   }
+  },
+  {
+   "rank": 2,
+   "id": "koojawook",
+   "name": "구자욱",
+   "bats": "L",
+   "prob": 0.185,
+   "zone_data": "estimate",
+   "zones": null,
+   "high_fastball": null,
+   "swing": null,
+   "note": "",
+   "images": {
+    "stance": "koojawook_stance.png",
+    "swing": "koojawook_swing.png"
+   }
+  },
+  {
+   "rank": 3,
+   "id": "choiwonjun",
+   "name": "최원준",
+   "bats": "L",
+   "prob": 0.182,
+   "zone_data": "estimate",
+   "zones": null,
+   "high_fastball": null,
+   "swing": null,
+   "note": "",
+   "images": {
+    "stance": "choiwonjun_stance.png",
+    "swing": "choiwonjun_swing.png"
+   }
+  },
+  {
+   "rank": 4,
+   "id": "kimhyeseong",
+   "name": "김혜성",
+   "bats": "L",
+   "prob": 0.166,
+   "zone_data": "statcast",
+   "zones": null,
+   "high_fastball": {
+    "ba": 0.0,
+    "xba": 0.205,
+    "ab": 9
+   },
+   "swing": null,
+   "note": "",
+   "images": {
+    "stance": "kimhyeseong_stance.png",
+    "swing": "kimhyeseong_swing.png"
+   }
+  },
+  {
+   "rank": 5,
+   "id": "kimdoyoung",
+   "name": "김도영",
+   "bats": "R",
+   "prob": 0.146,
+   "zone_data": "estimate",
+   "zones": null,
+   "high_fastball": null,
+   "swing": null,
+   "note": "맞히면 넘길 힘은 1위",
+   "images": {
+    "stance": "kimdoyoung_stance.png",
+    "swing": "kimdoyoung_swing.png"
+   }
+  },
+  {
+   "rank": 6,
+   "id": "ahnhyunmin",
+   "name": "안현민",
+   "bats": "R",
+   "prob": 0.133,
+   "zone_data": "estimate",
+   "zones": null,
+   "high_fastball": null,
+   "swing": null,
+   "note": "",
+   "images": {
+    "stance": "ahnhyunmin_stance.png",
+    "swing": "ahnhyunmin_swing.png"
+   }
+  },
+  {
+   "rank": 7,
+   "id": "songsungmun",
+   "name": "송성문",
+   "bats": "L",
+   "prob": 0.125,
+   "zone_data": "statcast",
+   "zones": null,
+   "high_fastball": {
+    "ba": 0.0,
+    "xba": 0.082,
+    "ab": 8
+   },
+   "swing": null,
+   "note": "",
+   "images": {
+    "stance": "songsungmun_stance.png",
+    "swing": "songsungmun_swing.png"
+   }
+  }
+ ],
+ "prob_error": 0.03,
+ "twist": {
+  "batter_id": "kimdoyoung",
+  "text": [
+   "맞히기만 하면",
+   "넘길 타자는 따로 있다"
+  ]
+ },
+ "outro": "다음 투수는 누구? 댓글로 골라 주세요",
+ "scenes": [
+  {
+   "id": "hook",
+   "start": 0,
+   "end": 2,
+   "narration": "",
+   "caption": "이 공, 한국 타자 누가 칠까?"
+  },
+  {
+   "id": "pitcher",
+   "start": 2,
+   "end": 7.4,
+   "narration": ""
+  },
+  {
+   "id": "pitch",
+   "start": 7.4,
+   "end": 12.2,
+   "narration": ""
+  },
+  {
+   "id": "batters",
+   "start": 12.2,
+   "end": 37,
+   "narration": ""
+  },
+  {
+   "id": "top1",
+   "start": 37,
+   "end": 48,
+   "narration": ""
+  },
+  {
+   "id": "twist",
+   "start": 48,
+   "end": 52,
+   "narration": ""
+  },
+  {
+   "id": "final",
+   "start": 52,
+   "end": 55,
+   "narration": ""
+  }
+ ],
+ "audio": null
+}
