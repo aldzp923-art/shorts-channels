@@ -68,7 +68,9 @@
    "images": {
     "stance": "leejunghoo_stance.png",
     "swing": "leejunghoo_swing.png"
-   }
+   },
+   "team": "샌프란시스코",
+   "number": 51
   },
   {
    "rank": 2,
@@ -183,51 +185,77 @@
    "넘길 타자는 따로 있다"
   ]
  },
- "outro": "다음 투수는 누구? 댓글로 골라 주세요",
+ "outro": "다음 대결 투수는? 댓글로!",
  "scenes": [
   {
    "id": "hook",
    "start": 0,
-   "end": 2,
-   "narration": "",
-   "caption": "이 공, 한국 타자 누가 칠까?"
+   "end": 1.1,
+   "narration": ""
+  },
+  {
+   "id": "versus",
+   "start": 1.1,
+   "end": 4.4,
+   "narration": "오늘의 대결. 사이영상 괴물 미시오로스키, 대 이정후. 그리고 한국 타자 여섯 명."
   },
   {
    "id": "pitcher",
-   "start": 2,
-   "end": 7.4,
-   "narration": ""
+   "start": 4.4,
+   "end": 8.2,
+   "narration": "평균 백육십이 킬로. 올해 타자들은 이 투수에게 일 할 오 푼 칠 리밖에 못 쳤습니다."
   },
   {
    "id": "pitch",
-   "start": 7.4,
-   "end": 12.2,
-   "narration": ""
+   "start": 8.2,
+   "end": 13.0,
+   "narration": "손을 떠나 홈까지 영점삼육 초. 이게 실제로 던진 공입니다."
   },
   {
    "id": "batters",
-   "start": 12.2,
-   "end": 37,
+   "start": 13.0,
+   "end": 34.6,
    "narration": ""
+  },
+  {
+   "id": "tease",
+   "start": 34.6,
+   "end": 36.6,
+   "narration": "이제 남은 타자는, 단 한 명."
   },
   {
    "id": "top1",
-   "start": 37,
-   "end": 48,
-   "narration": ""
+   "start": 36.6,
+   "end": 46.6,
+   "narration": "일 위, 이정후. 공은 내려오고, 배트는 올라갑니다. 그래도 열 번 붙으면 안타는 두 개."
   },
   {
    "id": "twist",
-   "start": 48,
-   "end": 52,
-   "narration": ""
+   "start": 46.6,
+   "end": 50.6,
+   "narration": "그런데 맞히기만 하면, 넘길 타자는 따로 있습니다. 김도영."
   },
   {
    "id": "final",
-   "start": 52,
-   "end": 55,
-   "narration": ""
+   "start": 50.6,
+   "end": 54.0,
+   "narration": "여러분의 일 위는 누구인가요? 다음 투수도 골라 주세요."
   }
  ],
- "audio": null
+ "audio": null,
+ "hook": {
+  "big": "169.8km",
+  "sub": "0.36초 안에 쳐야 한다"
+ },
+ "versus": {
+  "batter_id": "leejunghoo",
+  "pitcher_name": "미시오로스키",
+  "pitcher_tag": "사이영상 괴물 투수",
+  "batter_tag": "+ 한국 타자 6명",
+  "question": "이정후는 7명 중 몇 위?"
+ },
+ "tease": [
+  "이제 남은 타자는",
+  "단 한 명"
+ ]
 }
