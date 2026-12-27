@@ -1,2 +1,4 @@
-# 심판 콜 (David 녹음)
-이 폴더에 `play` `foul` `strike` `ball` `out` `safe` `homerun`.wav를 둔다. 저장소가 공개라서 **녹음 파일은 올리지 않는다**(.gitignore로 제외). David에게 직접 받는다. 다른 위치에 두면 환경변수 `BASEBALL_CALLS`에 폴더 경로를 넣는다.
+# 심판 콜
+이정후 영상과 같은 캐스터 목소리(`ko-kr-podcaster-9`)를 쓴다. 피클 환경에서 `제작도구/make_calls.py`로 만든다.
+`play` `strike` `ball` `foul` `out` `safe` `homerun`.mp3를 이 폴더에 두고 저장소에도 올린다.
+David 녹음 파일은 이 폴더에 두지 않는다.

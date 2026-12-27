@@ -1,5 +1,6 @@
 """한 타석 대결 영상. 선수·글·숫자는 전부 편 설정(json)과 추첨 파일에서 온다.
 미리보기: python3 episode.py 편.json --still 1.5,5,9 /tmp/s   (초를 안 쓰고 auto 라고 쓰면 중요한 장면을 고른다)
+소리만 교체: python3 episode.py 편.json --sound 기존.mp4 새영상.mp4   (그림은 그대로 둔다)
 영상:     python3 episode.py 편.json 완성.mp4   (두 토막을 동시에 그리고 소리까지 합친다)"""
 import sys,os,json,math,subprocess,random
 A0=sys.argv; sys.argv=["x"]
@@ -241,9 +242,9 @@ def audio(path,sr=44100):
     def add(t,x):
         i=int(t*sr); m=min(len(x),n-i); y[i:i+m]+=x[:m] if m>0 else 0
     def say(t,k):
-        p=os.path.join(CALLS,k+".wav")
-        if not os.path.isfile(p): print(f"[알림] 심판 콜 {k}.wav 가 없어서 소리 없이 간다 (David 녹음 필요)"); return
-        x=sf.read(p)[0]; x=x/abs(x).max(); i=int(t*sr); m=min(len(x),n-i); vo[i:i+m]+=x[:m]; j=min(n,i+int(.75*sr)); duck[max(0,i-int(.12*sr)):j]=.22
+        p=os.path.join(CALLS,k+".mp3")
+        if not os.path.isfile(p): print(f"[알림] 심판 콜 {k}.mp3 가 없어서 소리 없이 간다 (make_calls.py로 만든다)"); return
+        x,r0=sf.read(p); x=x.mean(1) if x.ndim>1 else x; x=np.interp(np.arange(int(len(x)*sr/r0))*r0/sr,np.arange(len(x)),x) if r0!=sr else x; x=x/abs(x).max(); i=int(t*sr); m=min(len(x),n-i); vo[i:i+m]+=x[:m]; j=min(n,i+int(.75*sr)); duck[max(0,i-int(.12*sr)):j]=.22
     add(.02,.6*boom); add(.55,boom); say(VS+.05,"play"); add(VS+1.9,.5*boom) if HZ else None
     for i,(q,ck,o) in enumerate(zip(SH,CK_,PT)):
         b=ST_[i]
@@ -265,11 +266,16 @@ if __name__=="__main__":
         L+=[ST_[-1]+4,ST_[-1]+HW+3,DUR-1]
         for a in (L if A0[3]=="auto" else map(float,A0[3].split(","))): frame(a).save(f"{A0[4]}_{a:05.1f}.jpg",quality=90)
         sys.exit()
+    AF=["-af","loudnorm=I=-14:TP=-1.2:LRA=14","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart"]
+    if A0[2]=="--sound":
+        import tempfile; a=os.path.join(tempfile.mkdtemp(),"a.wav"); L=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",A0[3]],capture_output=True,text=True).stdout)
+        if abs(L-DUR)>.2: sys.exit(f"영상 길이({L:.1f}초)가 이 편({DUR:.1f}초)과 다르다")
+        audio(a); sys.exit(subprocess.call(["ffmpeg","-y","-loglevel","error","-i",A0[3],"-i",a,"-map","0:v","-map","1:a","-c:v","copy",*AF,A0[4]]))
     out=A0[2]; cnt=round(DUR*30)
     if len(A0)<4:                          # 전체: 두 토막을 동시에 만들고 합친다
         import tempfile; T=tempfile.mkdtemp(); q=lambda n:os.path.join(T,n); ps=[subprocess.Popen([sys.executable,os.path.abspath(__file__),EPF,q(f"{i}.mp4"),str(i)]) for i in(0,1)]; audio(q("a.wav"))
         if any([p.wait() for p in ps]): sys.exit("영상 토막 만들기 실패")
-        open(q("l.txt"),"w").write("file '0.mp4'\nfile '1.mp4'\n"); sys.exit(subprocess.call(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",q("l.txt"),"-i",q("a.wav"),"-map","0:v","-map","1:a","-c:v","copy","-af","loudnorm=I=-14:TP=-1.2:LRA=14","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart",out]))
+        open(q("l.txt"),"w").write("file '0.mp4'\nfile '1.mp4'\n"); sys.exit(subprocess.call(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",q("l.txt"),"-i",q("a.wav"),"-map","0:v","-map","1:a","-c:v","copy",*AF,out]))
     i=int(A0[3]); a,b=cnt*i//2,cnt*(i+1)//2
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-g","30",out],stdin=subprocess.PIPE)
     for i in range(a,b): ff.stdin.write(frame(i/30).tobytes())
