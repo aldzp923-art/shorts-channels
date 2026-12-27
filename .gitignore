@@ -36,3 +36,8 @@
 
 # 파이썬 임시 파일
 __pycache__/
+
+# 야구 채널 제작에 꼭 필요한 그림 3장만 예외로 올린다 (2026-12-28 David 승인)
+!야구채널/assets/stadium_pitch.jpg
+!야구채널/assets/koojawook_avatar.jpg
+!야구채널/assets/misiorowski_avatar.jpg
