@@ -351,7 +351,7 @@ def audio(path,sr=44100):
         if r=="헛스윙": add(tc-.1,wh)
         if not ck.ub: say(tc+.16,{"파울":"foul","헛스윙":"strike","루킹 스트라이크":"strike","볼":"ball"}.get(r,"out"))
         if i==N-1 and DR["최종결과"]=="삼진": say(tc+1.5,"out")
-        w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6+(RUN if i==N-1 else 0) if r=="안타" else .6),0)*1.1),0)
+        w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6+(RUN+CW if i==N-1 else 0) if r=="안타" else .6),0)*1.1),0)
         if i==N-1 and NB:
             for j in range(1,NB): add(b+ck.rn+(RUN-.9)*j/(NB-1),.35*boom)
         if ck.ub: say(b+(ck.rn+RUN-.85 if NB in(2,3) else ck.ub+3.35),"homerun" if o.get("안타종류")=="홈런" else "safe" if r=="안타" else "out")
