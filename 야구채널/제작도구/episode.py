@@ -84,6 +84,9 @@ class Clock:                              # 영상 시간 -> 경기 시간
         s.x,s.y=zip(*s.k)
     def __call__(s,u): return float(np.interp(u,s.x,s.y))
 INP=PT[-1]["결과"] in("안타","땅볼 아웃","뜬공 아웃"); CK_=[Clock(q,i==N-1,i==N-1 and INP) for i,q in enumerate(SH)]
+NB={"2루타":2,"3루타":3,"홈런":4}.get(PT[-1].get("안타종류"),0); RUN={0:0,2:3.6,3:5.6,4:8.2}[NB]      # 2루타 이상이면 1루를 지나 끝까지 뛰는 장면을 붙인다
+if NB: CK_[-1].rn=CK_[-1].ub+4.3; CK_[-1].dur=CK_[-1].rn+RUN
+PICK=E.get("결말")=="지정"; ONCE="확률로 뽑지 않고 직접 정한 결말이에요" if PICK else "확률대로 딱 한 번 뽑은 결과예요"
 VS,ZN,HW,FN,MT=2.8,(4.2 if HZ else 0),5.4,4.4,(8.0 if E.get("지표화면",True) else 0); ST_=[VS+ZN]
 for c in CK_: ST_.append(ST_[-1]+c.dur)
 DUR=ST_[-1]+HW+FN+MT
@@ -139,11 +142,36 @@ def v_fly(q,t):                           # 타구를 따라가는 높은 카메
             if i==lf: g=q.fly(lt); w=min(1,s/(lt-.1)); g=g*min(1,385/max(1,np.hypot(g[0],g[1]))); x,y=x+(g[0]-x)*w*.97,y+(g[1]-y)*w*.97
             r=math.sin(s*13) if i==lf and s<lt-.1 else 0; T=torso(V(x,y,3.2),270,270,(0,-.15,1)); T.update(R=V(x-.9,y-.7,3+r*.5),G=V(x+.9,y-.7,3-r*.5),fL=V(x+.45,y+r*1.1,.2+max(0,r)*.5),fR=V(x-.45,y-r*1.1,.2+max(0,-r)*.5),head=V(x,y-.2,5.6),look=V(0,-1,0),t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,PKIT))
         # 타자 주자
-        w=min(1,max(0,(s-.5)/4.1)); x,y=2.5*MX+(62-2.5*MX)*w,1+(62-1)*w; r=math.sin(s*15) if w<1 else 0; T=torso(V(x,y,3.2),45,45,(.12,.12,1)); T.update(R=V(x+.9,y-.2+r*.7,3.6),G=V(x-.4,y+.8-r*.7,3.6),fL=V(x-.4+r*1.2,y+.4+r*1.2,.2+max(0,r)*.7),fR=V(x+.4-r*1.2,y-.4-r*1.2,.2+max(0,-r)*.7),head=V(x+.2,y+.2,5.6),look=V(.7,.7,0),t=-1); K_=dict(KIT,toe=(.7,.7,0)); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,K_))
+        w=min(1,max(0,(s-.5)/4.1)); x,y=2.5*MX+(62-2.5*MX)*w,1+(62-1)*w; r=math.sin(s*15) if w<1 else 0; T=torso(V(x,y,3.2),45,45,(.12,.12,1)); T.update(R=V(x+.9,y-.2+r*.7,3.6),G=V(x-.4,y+.8-r*.7,3.6),fL=V(x-.4+r*1.2,y+.4+r*1.2,.2+max(0,r)*.7),fR=V(x+.4-r*1.2,y-.4-r*1.2,.2+max(0,-r)*.7),head=V(x+.2,y+.2,5.6),look=V(.7,.7,0),t=-1); K_=dict(KIT,glove=None,toe=(.7,.7,0)); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,K_))
         pp=[cam.pj(q.fly(z)) for z in np.arange(0,s,.05)]; pp=[p[:2] for p in pp if p[3]>1]
         for i in range(1,len(pp)): A.poly([pp[i-1],pp[i]],(255,220,90),.35+.6*i/len(pp),7)
         A.shadow(cam,(b[0],b[1],0),1.2,1.2,.5)
     im=compose(bg,cam,[men]); x,y,k,z=cam.pj(b); ball(ImageDraw.Draw(im),x,y,15); return im
+# 주루: 1루부터 도착 베이스까지. 내야 안쪽 카메라가 주자를 따라간다
+from scipy.interpolate import CubicSpline
+_B=63.64; _c=[(0,0),(_B,_B),(0,2*_B),(-_B,_B),(0,0)]; _k=[]
+for a,b in zip(_c,_c[1:]): m=V(*a)/2+V(*b)/2; o_=m-V(0,_B); _k+=[a,tuple(m+o_/np.linalg.norm(o_)*5)]
+_k=np.array(_k+[_c[-1]],float); _sp=CubicSpline(np.arange(len(_k))/2,_k); _u=np.linspace(1,4,900); _xy=_sp(_u); _L=np.r_[0,np.cumsum(np.hypot(*np.diff(_xy,axis=0).T))]
+def runner(A,cam,x,y,f,ph,kit,amp=1.):
+    f=V(f[0],f[1],0); f=f/np.linalg.norm(f); g=V(f[1],-f[0],0); r=math.sin(ph)*amp; P=V(x,y,0); a=math.degrees(math.atan2(f[1],f[0])); T=torso(P+V(0,0,3.2),a,a,tuple(f*.17+V(0,0,1)))
+    T.update(R=P+g*.95+f*(.35+r*1.1)+V(0,0,3.7+r*.3),G=P-g*.95+f*(.35-r*1.1)+V(0,0,3.7-r*.3),fL=P-g*.4+f*r*1.7+V(0,0,.2+max(0,-r)*.9),fR=P+g*.4-f*r*1.7+V(0,0,.2+max(0,r)*.9),head=P+f*.28+V(0,0,5.6),look=f,t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,dict(kit,toe=(f[0],f[1],0))))
+def v_run(w):                             # w: 0~1
+    end=_L[np.argmin(abs(_u-NB))]; l=end*(w if NB==4 else 1-(1-w)**1.25); at=lambda q:V(*[np.interp(q,_L,_xy[:,j]) for j in(0,1)]); p=at(l); f=at(min(end,l+4))-at(max(0,min(end,l+4)-6)); c=V(0,_B-4)
+    o_=p-c; n=np.linalg.norm(o_); cp=p-o_/n*min(n,39); cam=Cam((cp[0],cp[1],10.5),(p[0],p[1],4.2),f=1500,cy=1010); bg=world(cam,400 if o_[1]>-20 else 400-300*min(1,(-20-o_[1])/25))
+    fld=((-46,92),(-6,140),(46,92),(66,82),(-72,82),(-150,250),(0,318),(140,262)); F_=V(*(o_/n),0)
+    def men(A):
+        M=[((x,y),"D") for x,y in fld if np.hypot(x-p[0],y-p[1])>9]+([((4.5,-7),"T"),((-1,-9),"T"),((-6,-6),"T")] if NB==4 else [])
+        M=[m for m in M if (V(*m[0])-cp)@F_[:2]>4]+[(tuple(p),"R")]
+        for (x,y),k in sorted(M,key=lambda m:-((V(*m[0])-cp)@F_[:2])):
+            if k=="R": runner(A,cam,x,y,f,l*2*math.pi/12,dict(KIT,glove=None))
+            elif k=="D": runner(A,cam,x,y,cp-V(x,y)+1e-3,0,PKIT,.0)
+            else:                          # 홈에서 두 팔 들고 기다리는 동료
+                j=.35*abs(math.sin(w*40+x)); T=torso(V(x,y,3.2+j),90,90,(0,.05,1)); T.update(R=V(x+1.1,y+.4,7+j),G=V(x-1.1,y+.4,7+j),fL=V(x-.45,y,.2+j),fR=V(x+.45,y,.2+j),head=V(x,y+.15,5.6+j),look=V(0,1,0),t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,dict(KIT,glove=None,toe=(0,1,0))))
+    im=compose(bg,cam,[men]); d=ImageDraw.Draw(im); done=1+float(np.interp(l,_L,_u))-1+1e-3
+    cx,cy,q=540,1500,74; rr(d,(cx-190,cy-140,cx+190,cy+140),fill=(10,14,28),out=(92,108,146)); pt=[(cx,cy+q),(cx+q*1.25,cy),(cx,cy-q),(cx-q*1.25,cy)]; d.line(pt+[pt[0]],fill=(92,108,146),width=5)
+    for i,(x,y) in enumerate(pt):
+        on=(i>0 and done>=i) or (i==0 and NB==4 and w>=.985); z=25; d.polygon([(x,y-z),(x+z,y),(x,y+z),(x-z,y)],fill=YEL if on else (50,60,88),outline=WHITE)
+    return im
 # ---------- 화면 글 ----------
 def head(d,i,o,lab,done=False):
     rr(d,(50,60,1030,230),fill=(10,14,28),out=(92,108,146)); b,s=o["카운트"]; b,s=((b+1,s) if o["결과"]=="볼" else (b,min(3,s+1)) if o["결과"] in("헛스윙","루킹 스트라이크") else (b,min(2,s+1)) if o["결과"]=="파울" else (b,s)) if done else (b,s); text(d,(84,116),f"{i+1}구",70,YEL,"lm"); text(d,(84,190),lab,38,CYAN,"lm")
@@ -195,6 +223,10 @@ def s_zone(t):
     text(d,(W/2,1660),"히트존 자료: "+HZ["자료"],28,GREY,sh=True); return im
 def s_pitch(i,u):
     q,ck,o=SH[i],CK_[i],PT[i]; t=ck(u); last=i==N-1; pov=("투수 1인칭",v_pit) if i%2==0 else ("타자 1인칭",v_bat); h=u-ck.uc
+    if last and NB and u>=ck.rn:
+        w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
+        if e>0: text(d,(W/2,1250),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
+        return im
     if ck.ub and u>=ck.ub: im=v_fly(q,t); lab="타구 추적"
     elif u<ck.u1: im=pov[1](q,t); lab=pov[0]
     else: im=v_ump(q,t); lab="주심 시점"
@@ -207,15 +239,15 @@ def s_pitch(i,u):
         c,col=CALL[o["결과"]]
         if not(ck.ub and u>=ck.ub):
             fk=last and not INP and h>1.5
-            if fk: c,col=(DR["최종결과"]+"!",RED if DR["최종결과"]=="삼진" else GRN); z=1+.8*(1-ease((h-1.5)/.16)); text(d,(W/2,1580),"확률대로 딱 한 번 뽑은 결과예요",42,CYAN,sh=True)
+            if fk: c,col=(DR["최종결과"]+"!",RED if DR["최종결과"]=="삼진" else GRN); z=1+.8*(1-ease((h-1.5)/.16)); text(d,(W/2,1580),ONCE,42,CYAN,sh=True)
             else: z=1+.8*(1-ease((h-.12)/.16))
             text(d,(W/2,1430 if o["결과"]!="안타" else 1470),c,int(190*z),col,sh=True,maxw=1000 if h>.3 else None)
             if h>.6 and why(o) and not (last and h>1.5): text(d,(W/2,1580),why(o),46,WHITE,sh=True)
-        if h>.45: card(im,o,h-.45)
+        if h>.45 and not(last and NB==4 and u>ck.ub+1.3): card(im,o,h-.45)      # 홈런은 공이 보이게 카드를 치운다
         if ck.ub and u>ck.ub+2.0:
             w=u-ck.ub-2.0; nmH=o.get("안타종류","") ; T_={"안타":(nmH and {"단타":"안타!"}.get(nmH,nmH+"!"),YEL)}.get(o["결과"],("아웃!",RED)); text(d,(W/2,1330),T_[0],int(230*(1+.8*(1-ease(w/.16)))),T_[1],sh=True)
-            if w>.6: text(d,(W/2,1480),f'안타 확률 {PROB["안타"]}%를 뚫었다!' if o["결과"]=="안타" else "",72,WHITE,sh=True,maxw=1000)
-            if w>.6: text(d,(W/2,1560),"확률대로 딱 한 번 뽑은 결과예요",42,CYAN,sh=True)
+            if w>.6: text(d,(W/2,1480),f'안타 확률 {PROB["안타"]}%를 뚫었다!' if o["결과"]=="안타" and not PICK else "",72,WHITE,sh=True,maxw=1000)
+            if w>.6: text(d,(W/2,1560),ONCE,42,CYAN,sh=True)
     return im
 GP={"안타":3,"땅볼 아웃":2,"뜬공 아웃":1}
 def s_fin(t):
@@ -225,7 +257,7 @@ def s_fin(t):
         if k>0:
             if on: rr(d,(74,y-60,1006,y+60),fill=(66,56,14),out=YEL,r=20,w=5)
             text(d,(100,y-14),l,46,YEL if on else WHITE,"lm"); text(d,(980,y-14),f"{v*k:.0f}%",62,YEL if on else (170,178,204),"rm"); d.rounded_rectangle((100,y+26,100+max(12,880*v/45*k),y+46),10,fill=YEL if on else (110,120,152))
-    if t>1.2: text(d,(W/2,1180),f"오늘 뽑힌 결말은 {'안타' if key==3 else e}!",84,YEL,sh=True,maxw=1000)
+    if t>1.2: text(d,(W/2,1180),f"오늘{' 고른' if PICK else ' 뽑힌'} 결말은 {(e if NB else '안타') if key==3 else e}!",84,YEL,sh=True,maxw=1000)
     if t>2.2: rr(d,(90,1290,990,1410),fill=YEL,out=YEL,r=56); text(d,(W/2,1350),MSG["마지막_질문"],60,(16,20,34),maxw=860)
     return im
 METR=[(m["제목"],dict(빨강=RED,하늘=CYAN,노랑=YEL)[m["색"]],m["줄"]) for m in E["지표"]]
@@ -248,7 +280,7 @@ def frame(t):
     elif t<ST_[-1]+HW: im=how((t-ST_[-1])*1.5)
     elif t<ST_[-1]+HW+FN: im=s_fin(t-ST_[-1]-HW)
     else: im=s_met(t-ST_[-1]-HW-FN)
-    text(ImageDraw.Draw(im),(W/2,1700 if t>=VS else 1660),"실제 기록 기반 가상 시뮬레이션 · 확률은 추정",28,GREY,sh=True); return im
+    D_=ImageDraw.Draw(im); text(D_,(W/2,1700 if t>=VS else 1660),"실제 기록 기반 가상 시뮬레이션 · 확률은 추정",28,GREY,sh=True); E.get("시험영상") and text(D_,(W/2,28),"시험 영상 · 실제 추첨 결과가 아니에요",32,(255,120,110),sh=True); return im
 def audio(path,sr=44100):
     import wave,soundfile as sf
     g=np.random.default_rng(3); n=int(DUR*sr); f=np.fft.rfftfreq(n,1/sr); c=np.fft.irfft(np.fft.rfft(g.standard_normal(n))*np.exp(-(np.log(np.maximum(f,1)/880)/.9)**2),n); c/=abs(c).max(); tt=np.arange(n)/sr; env=np.full(n,.13); y=np.zeros(n); e=np.arange(int(.6*sr))/sr; Nz=lambda:g.standard_normal(len(e))
@@ -270,14 +302,16 @@ def audio(path,sr=44100):
         if r=="헛스윙": add(tc-.1,wh)
         if not ck.ub: say(tc+.16,{"파울":"foul","헛스윙":"strike","루킹 스트라이크":"strike","볼":"ball"}.get(r,"out"))
         if i==N-1 and DR["최종결과"]=="삼진": say(tc+1.5,"out")
-        w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6 if r=="안타" else .6),0)*1.1),0)
-        if ck.ub: say(b+ck.ub+3.35,"homerun" if o.get("안타종류")=="홈런" else "safe" if r=="안타" else "out")
+        w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6+(RUN if i==N-1 else 0) if r=="안타" else .6),0)*1.1),0)
+        if i==N-1 and NB:
+            for j in range(1,NB): add(b+ck.rn+(RUN-.9)*j/(NB-1),.35*boom)
+        if ck.ub: say(b+(ck.rn+RUN-.85 if NB in(2,3) else ck.ub+3.35),"homerun" if o.get("안타종류")=="홈런" else "safe" if r=="안타" else "out")
     add(ST_[-1]+HW+1.2,.8*boom); add(ST_[-1]+HW+FN+.1,.5*boom); w=wave.open(path,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); duck=np.convolve(duck,np.ones(3000)/3000,"same"); z=np.tanh(y+c*env*1.5)*.6*duck+vo*.92; z=z/max(1,abs(z).max()/.97); w.writeframes((z*32767).astype("<i2").tobytes()); w.close()
 if __name__=="__main__":
     print("길이",round(DUR,1),"초 | 공",N,"개 |",DR["최종결과"])
     if A0[2]=="--still":
         L=[1.5]+([VS+3] if HZ else [])
-        for c,b in zip(CK_,ST_): L+=[b+c.u1*.8,b+c.uc,b+c.uc+1.2]+([b+c.ub+1.5,b+c.ub+3.6] if c.ub else [b+c.uc+2.5])
+        for c,b in zip(CK_,ST_): L+=[b+c.u1*.8,b+c.uc,b+c.uc+1.2]+([b+c.ub+1.5,b+c.ub+3.6]+([b+c.rn+RUN*z for z in(.05,.3,.6,.8,.97)] if NB and c is CK_[-1] else []) if c.ub else [b+c.uc+2.5])
         L+=[ST_[-1]+4,ST_[-1]+HW+3,DUR-1]
         for a in (L if A0[3]=="auto" else map(float,A0[3].split(","))): frame(a).save(f"{A0[4]}_{a:05.1f}.jpg",quality=90)
         sys.exit()

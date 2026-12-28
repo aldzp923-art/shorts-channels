@@ -92,7 +92,7 @@ def parts(T,kit,skip=()):
         add("c",H-B*.32,H+B*1.0,.055,.06,(196,148,92),n="bat"); add("c",H+B*1.0,H+B*1.7,.06,.105,(204,156,98),n="bat"); add("c",H+B*1.7,H+B*2.68,.108,.108,(210,162,104),n="bat")
     else:
         for sh,hd2,pl,g in((T["shR"],T["R"],V(-.8,.4,-.5) if T["t"]>-.4 else V(-.3,.3,-1),0),(T["shL"],T["G"],V(.5,-.2,-1),1)):
-            el=ik(sh,hd2,1.12,1.08,pl); add("c",sh,el,.27,.2,j,n="arm" if g else "thr"); add("c",el,hd2,.18,.13,SKIN,n="arm" if g else "thr"); add("s",hd2,.34 if g else .17,gl if g else SKIN,1.,n="arm" if g else "thr")
+            el=ik(sh,hd2,1.12,1.08,pl); add("c",sh,el,.27,.2,j,n="arm" if g else "thr"); add("c",el,hd2,.18,.13,SKIN,n="arm" if g else "thr"); add("s",hd2,.34 if g and gl else .17,gl if g and gl else SKIN,1.,n="arm" if g else "thr")
     return P
 def draw(art,cam,P):
     dep=lambda q:cam.to((q[1]+q[2])/2 if q[0]=="c" else q[1])[2]+(q[6] if q[0]=="c" and len(q)>6 else q[5] if q[0]=="s" and len(q)>5 else 0)
