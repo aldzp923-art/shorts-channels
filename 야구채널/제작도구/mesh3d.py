@@ -76,7 +76,7 @@ class Model:
                 r=.1 if s.fist[i]==1 else .17; cap=3.6 if s.fist[i]==1 else 1.9; th=np.clip((t-t0)/r,0,cap); ex=np.maximum(0,t-t0-cap*r); c=t>t0; hh=np.clip(h-np.median(h[t<t0]) if (t<t0).any() else h,-.09,.07); rr=r-hh; f_=(q@f)[:,None]*f
                 new=wr+f_+(t0+rr*np.sin(th)+ex*np.cos(th))[:,None]*d+(r-rr*np.cos(th)+ex*np.sin(th))[:,None]*n; p=s.P[mk]; p[c]=new[c]; s.P[mk]=p; nn=s.N[mk]; a,b=nn@d,nn@n; rot=(nn@f)[:,None]*f+(a*np.cos(th)-b*np.sin(th))[:,None]*d+(a*np.sin(th)+b*np.cos(th))[:,None]*n; nn[c]=rot[c]; s.N[mk]=nn
             s.grip[sd]=t0*d+r*n
-        s.part=np.where(w("Head","head","neck")>.5,2,np.where(w("Leg","Foot","Toe")+w("Hips")*.6>.5,1,0)); s.tl=s.part[s.tri].min(1); s.arm={sd:(w(sd+"Arm",sd+"ForeArm",sd+"Hand")>.75)[s.tri].all(1) for sd in("Left","Right")}; s.arm["Body"]=s.tl!=2
+        s.part=np.where(w("Head","head","neck")>.5,2,np.where(w("Leg","Foot","Toe")+w("Hips")*.6>.5,1,0)); s.tl=s.part[s.tri].min(1); s.arm={sd:(w(sd+"Arm",sd+"ForeArm",sd+"Hand")>.75)[s.tri].all(1) for sd in("Left","Right")}; [s.arm.__setitem__("e"+sd,(w(sd+"ForeArm",sd+"Hand")>.8)[s.tri].all(1)) for sd in("Left","Right")]
     def mirror(s):                                             # 좌우를 뒤집은 몸(귀 덮개·글러브가 반대쪽)
         o=object.__new__(Model); o.__dict__.update(s.__dict__); m=V(-1,1,1); sw=lambda n:n.replace("Left","@").replace("Right","Left").replace("@","Right"); o.P=s.P*m; o.N=s.N*m; ix=np.array([s.name.index(sw(n)) for n in s.name]); o.J=ix[s.J]; o.wm=s.wm[:,ix]; o.rest={sw(n):p*m for n,p in s.rest.items()}
         o.hand={sw(k):tuple(q*m for q in v) for k,v in s.hand.items()}; o.grip={sw(k):v*m for k,v in s.grip.items()}; o.arm={sw(k):v for k,v in s.arm.items()}; o.wr={}; return o
@@ -119,7 +119,7 @@ class Model:
                 tg=T["R" if c=="R" else "G"]; po=T.get("po"+c); po=po if po is not None else ((V(-.8,.4,-.5) if T["t"]>-.4 else V(-.3,.3,-1)) if c=="R" else V(.5,-.2,-1)); dd=nrm(tg-sh)
                 for _ in range(2): wr=tg-dd*np.linalg.norm(gp)*.9; el=ik(sh,wr,l1,l2,po); dd=nrm(wr-el)
                 q=nrm(-po+dd*(po@dd)); Rt=fr(dd,q)
-            limb(sd+"Arm",sd+"ForeArm",sd+"Hand",sh,el,wr,po,V(0,-1,0)); s.wr[sd]=(wr,Rt); O[sd+"Hand"]=O[sd+"Hand_End"]=M_(Rt,Hr,(g,g,g),wr,R[sd+"Hand"])
+            limb(sd+"Arm",sd+"ForeArm",sd+"Hand",sh,el,wr,po,V(0,-1,0)); s.wr[sd]=(wr,Rt,el); O[sd+"Hand"]=O[sd+"Hand_End"]=M_(Rt,Hr,(g,g,g),wr,R[sd+"Hand"])
         return np.array([O[n] for n in s.name])
     def pose(s,T,toe):
         B=s.bones(T,toe); X=np.zeros_like(s.P); N=np.zeros_like(s.N)
@@ -150,13 +150,16 @@ def glove_mesh(c,d,a,n):                                       # 글러브: 손�
     P=np.array(P); tri=np.array(tri,np.int64); N=np.zeros_like(P); f=np.cross(P[tri[:,1]]-P[tri[:,0]],P[tri[:,2]]-P[tri[:,0]]); [np.add.at(N,tri[:,i],f) for i in range(3)]; N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9; return P,N,np.array(uv,np.float32),tri
 def man(art,cam,mdl,T,toe,rule=None,wm=False,only=None,shadow=True,glove=False):
     """only: 보일 팔 목록(1인칭). wm: 세계 좌표에서 좌우 뒤집기"""
-    X,N=mdl.pose(T,toe); m=V(-1,1,1); X,N=(X*m,N*m) if wm else (X,N); tri=mdl.tri; tl=mdl.tl
+    X,N=mdl.pose(T,toe)
+    if only is not None:                                       # 1인칭 팔: 팔꿈치를 화면 아래로 끌어내려 잘린 면이 안 보이게
+        for o in only: sd=o[1:]; a,_,e=mdl.wr[sd]; g=1 if sd=="Right" else -1; E=cam.p+cam.R[0]*.75*g-cam.R[1]*1.7+cam.R[2]*.5; ix=np.unique(mdl.tri[mdl.arm[o]]); u=np.clip((X[ix]-a)@(e-a)/((e-a)@(e-a)),0,1.2); X[ix]+=(u**1.2)[:,None]*(E-e)
+    m=V(-1,1,1); X,N=(X*m,N*m) if wm else (X,N); tri=mdl.tri; tl=mdl.tl
     if only is not None: k=np.zeros(len(tri),bool); [k.__ior__(mdl.arm[o]) for o in only]; tri,tl=tri[k],tl[k]
     if not len(tri): return
     # 면마다 옷 겹을 고르므로 겹별로 점을 나눈다
     n=len(X); tx=mdl.tex(rule); uv=np.concatenate([np.column_stack([mdl.uv[:,0],(mdl.uv[:,1]+l)/3]) for l in range(3)]).astype(np.float32); X3,N3=np.tile(X,(3,1)),np.tile(N,(3,1)); tri=tri+(tl*n)[:,None]
     ex=None
-    if glove and "H" not in T and (only is None or "Left" in only or "Body" in only): w_,Rt=mdl.wr["Left"]; ex=glove_mesh(w_+Rt[:,0]*.36,Rt[:,0],Rt[:,1],Rt[:,2]*(1 if (mdl.hand["Left"][2]@np.cross(mdl.hand["Left"][0],mdl.hand["Left"][1]))>0 else -1)),GTEX,"+glove"
+    if glove and "H" not in T and (only is None or "eLeft" in only): w_,Rt,_=mdl.wr["Left"]; ex=glove_mesh(w_+Rt[:,0]*.36,Rt[:,0],Rt[:,1],Rt[:,2]*(1 if (mdl.hand["Left"][2]@np.cross(mdl.hand["Left"][0],mdl.hand["Left"][1]))>0 else -1)),GTEX,"+glove"
     if "H" in T:                                               # 배트는 몸과 같은 깊이 그림에 넣어 손에 제대로 쥐인다
         H,B=T["H"],T["B"]; H,B=(H*m,B*m) if wm else (H,B); ex=bat_mesh(H,B),BTEX[0],"+bat"
     if ex:

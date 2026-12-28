@@ -63,10 +63,11 @@ def _lod(l):                               # 멀리 볼 때 반짝거리지 않�
     return _PL[q]
 def world(cam,far):                       # far: 담장까지 거리(ft)
     F=cam.R[2]; q=2; kp=1 if PX<2000 or far>200 else 1/3; w,h=W//q,H//q; u=(np.arange(w)*q-cam.cx)/cam.f; v=-(np.arange(h)*q-cam.cy)/cam.f; U,VV=np.meshgrid(u,v); d=U[...,None]*cam.R[0]+VV[...,None]*cam.R[1]+F; az=np.arctan2(d[...,0],d[...,1]); el=np.arctan2(d[...,2],np.hypot(d[...,0],d[...,1])); e0=-math.atan(cam.p[2]/far)
-    mx=(az*PX*kp).astype(np.float32); my=(PH-1-(el-e0)*PX*kp).astype(np.float32)
+    mx=(az*PX*kp+(PW/4 if PX>2000 else 0)).astype(np.float32); my=(PH-1-(el-e0)*PX*kp).astype(np.float32)
     if PX<2000: im=cv2.remap(PANO,mx%PW,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LINEAR)
     else:                                  # 원래 해상도로 뽑고, 그림 위쪽은 밤하늘 색으로 잇는다
-        a0=mx[h//2,w//2]; mx=(mx-a0+PX*kp*math.pi)%(2*math.pi*PX*kp)-PX*kp*math.pi+a0; mx=cv2.resize(mx,(W,H),interpolation=cv2.INTER_LINEAR)%PW; my=cv2.resize(my,(W,H),interpolation=cv2.INTER_LINEAR); lod=PX*kp/cam.f; src=_lod(lod); sc=src.shape[0]/PH; im=cv2.remap(src,mx*sc,my*sc,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); k=np.clip((110-my)/260,0,1)[...,None]; im=(im*(1-k)+SKY*k).astype(np.uint8)
+        a0=float(mx[h//2,w//2]); mx=(mx-a0+PX*kp*math.pi)%(2*math.pi*PX*kp)-PX*kp*math.pi+a0; mx=cv2.resize(mx,(W,H),interpolation=cv2.INTER_LINEAR)%PW; my=cv2.resize(my,(W,H),interpolation=cv2.INTER_LINEAR); lod=PX*kp/cam.f; src=_lod(lod); sc=src.shape[0]/PH; im=cv2.remap(src,mx*sc,my*sc,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); k=np.clip((110-my)/260,0,1)[...,None]; im=(im*(1-k)+SKY*k).astype(np.uint8)
+        if kp<1: im=cv2.GaussianBlur(im,(0,0),4.5)     # 가까운 뒤쪽 관중석은 초점 밖으로
     Hm=np.array([[1/S,0,X0],[0,1/S,Y0],[0,0,1]],float); K3=np.array([[cam.f,0,cam.cx],[0,-cam.f,cam.cy],[0,0,1]],float); G=np.column_stack([cam.R[:,0],cam.R[:,1],-cam.R@cam.p]); M=K3@G@Hm
     # 카메라 뒤쪽 바닥이 접히지 않게 지평선 아래만 쓴다
     g=cv2.warpPerspective(GR,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=(60,92,150)); mk=cv2.resize((el<e0).astype(np.uint8)*255,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]/255.; im=(im*(1-mk)+g*mk).astype(np.uint8); return im
@@ -150,7 +151,7 @@ def zbox(d,cam,al=None):
 def v_pit(q,t):                           # 투수 눈: 던진 뒤 공을 따라 당겨 본다
     z=ease((t+.05)/.35); h=q.pt.pose(min(t,.05))["head"]; hd=V(.1+.25*h[0],h[1],h[2]+.15); f=3300+2500*z; tg=V(.5*(1-z),0,3.0); cam=Cam(hd,tg,f=f,cy=1010); hc=Cam(hd+V(.0,1.2,.1),hd+V(-.55,-3,-.55),f=1150,cy=1120); far=68
     bg=world(cam,far); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,q.bat(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
-    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("Body",)))
+    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("eLeft",)+(() if t>.0 else ("eRight",))))
     elif t<.09: L.append(lambda A:draw(A,hc,[p for p in parts(q.pt.pose(t),PKIT,skip=("head","body","leg")+(("thr",) if t>.02 else ())) if not(p[0]=="c" and p[5]==PKIT["jersey"])])) 
     im=compose(bg,cam,L); d=ImageDraw.Draw(im); zbox(d,cam)
     if t>=0: blk(im,cam,q.ball(t),9)
