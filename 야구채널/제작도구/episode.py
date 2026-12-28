@@ -133,7 +133,7 @@ def v_bat(q,t):                           # 타자 눈
     if t>0: blk(im,cam,b,12)
     return im
 def v_fly(q,t):                           # 타구를 따라가는 높은 카메라
-    s=t-q.tc; b=q.ball(t); e=q.fly(min(s,1.8)); u=ease(s/2.2); tg=V(b[0]*.75,max(60,b[1]*.8+30),b[2]*.35); cam=Cam((14,-62+30*u,46-6*u),tg,f=1500+500*u,cy=1190); bg=world(cam,400)
+    s=t-q.tc; b=q.ball(t); e=q.fly(min(s,1.8)); u=ease(s/2.2); tg=V(b[0]*.75,max(60,b[1]*.8+30),b[2]*.35); cam=Cam((14,-62+30*u,46-6*u),tg,f=1500+500*u,cy=1094); bg=world(cam,400)
     base=((-46,92),(-6,140),(46,92),(66,72),(-150,250),(0,318),(140,262))   # 유격·2루·1루 등 수비 위치
     GB=q.o["결과"]=="땅볼 아웃"; HR=q.o.get("안타종류")=="홈런"; lt=1.1 if GB else 2.9
     lf=min(range(0,4) if GB else range(4,7),key=lambda i:np.hypot(base[i][0]-q.fly(lt-.3)[0],base[i][1]-q.fly(lt-.3)[1]))
@@ -173,7 +173,7 @@ def v_run(w):                             # w: 0~1
         on=i==(0 if NB==4 and w>=.985 else min(3,int(done))); z=25; d.polygon([(x,y-z),(x+z,y),(x,y+z),(x-z,y)],fill=YEL if on else (50,60,88),outline=WHITE)
     return im
 # ---------- 화면 글 ----------
-TOP=260                                    # 아이폰 쇼츠 화면에서 위쪽이 잘리지 않는 시작 높이
+TOP=164                                    # 아이폰 쇼츠 화면에서 위쪽이 잘리지 않는 시작 높이
 def head(d,i,o,lab,done=False):
     rr(d,(50,TOP,1030,TOP+170),fill=(10,14,28),out=(92,108,146)); b,s=o["카운트"]; b,s=((b+1,s) if o["결과"]=="볼" else (b,min(3,s+1)) if o["결과"] in("헛스윙","루킹 스트라이크") else (b,min(2,s+1)) if o["결과"]=="파울" else (b,s)) if done else (b,s); text(d,(84,TOP+56),f"{i+1}구",70,YEL,"lm"); text(d,(84,TOP+130),lab,38,CYAN,"lm")
     for j,(l,n,m,c) in enumerate((("볼",b,3,GRN),("스트라이크",s,2,YEL))):
@@ -217,10 +217,10 @@ def s_zone(t):
         for c in range(3):
             k0=ease((t-.2-.09*(r*3+c))/.25)
             if k0<=0: continue
-            v=HZ["값"][r][c]; k=min(1,max(0,(v-.26)/.24)); col=mix((60,120,235),(240,54,40),k); X,Y=GX+c*180,550+r*180; m=90*(1-k0); d.rectangle((X+m,Y+m,X+180-m,Y+180-m),fill=col,outline=WHITE,width=5); text(d,(X+90,Y+90),f"{int(v*100+.5+1e-9)}%",66,WHITE,sh=True)
-    text(d,(GX+270,500),"몸쪽  ←  →  바깥쪽" if RH else "바깥쪽  ←  →  몸쪽",36,WHITE,sh=True)
+            v=HZ["값"][r][c]; k=min(1,max(0,(v-.26)/.24)); col=mix((60,120,235),(240,54,40),k); X,Y=GX+c*180,454+r*180; m=90*(1-k0); d.rectangle((X+m,Y+m,X+180-m,Y+180-m),fill=col,outline=WHITE,width=5); text(d,(X+90,Y+90),f"{int(v*100+.5+1e-9)}%",66,WHITE,sh=True)
+    text(d,(GX+270,404),"몸쪽  ←  →  바깥쪽" if RH else "바깥쪽  ←  →  몸쪽",36,WHITE,sh=True)
     if t>1.9:                              # 직구가 평균적으로 오는 자리
-        X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=550+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1150),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1225),"평균 여기로 와요",60,YEL,sh=True)
+        X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=454+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1054),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1129),"평균 여기로 와요",60,YEL,sh=True)
     text(d,(W/2,1660),"히트존 자료: "+HZ["자료"],28,GREY,sh=True); return im
 def s_pitch(i,u):
     q,ck,o=SH[i],CK_[i],PT[i]; t=ck(u); last=i==N-1; pov=("투수 1인칭",v_pit) if i%2==0 else ("타자 1인칭",v_bat); h=u-ck.uc

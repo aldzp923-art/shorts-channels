@@ -22,9 +22,9 @@ class Cards:
     def __init__(s,E):
         s.E=E; s.AM=avatar(E["투수"].get("사진"),"pitcher_sd_smirk.png",(142,30,34)); s.AK=avatar(E["타자"].get("사진"),"batter_sd_normal.png",(62,128,178))
     def versus(s,t):
-        E=s.E; m_=E["문구"]; im=Image.new("RGB",(W,H),(6,8,16)); k=ease(t/.28)*.35+.65 if t<.28 else 1; o=int((1-k)*W); T=Image.new("RGB",(W,H),(142,30,34)); T.paste(s.AM,(120-o,190)); B=Image.new("RGB",(W,H),(62,128,178)); B.paste(s.AK,(-190+o,740))
+        E=s.E; m_=E["문구"]; im=Image.new("RGB",(W,H),(6,8,16)); k=ease(t/.28)*.35+.65 if t<.28 else 1; o=int((1-k)*W); T=Image.new("RGB",(W,H),(142,30,34)); T.paste(s.AM,(120-o,94)); B=Image.new("RGB",(W,H),(62,128,178)); B.paste(s.AK,(-190+o,740))
         m=Image.new("L",(W,H),0); ImageDraw.Draw(m).polygon([(0,0),(W,0),(W,860),(0,1010)],fill=255); im=Image.composite(T,B,m); g=Image.new("L",(1,H)); g.putdata([int(200*max(0,min(1,(y-1400)/110))+150*max(0,1-y/260)) for y in range(H)]); im=Image.composite(Image.new("RGB",(W,H),(6,10,22)),im,g.resize((W,H))); d=ImageDraw.Draw(im); d.line((0,1010,W,860),fill=WHITE,width=12)
-        rr(d,(290,260,790,362),fill=YEL,out=YEL,r=50); text(d,(W/2,311),"오늘의 대결",62,(16,20,34))
+        rr(d,(290,164,790,266),fill=YEL,out=YEL,r=50); text(d,(W/2,215),"오늘의 대결",62,(16,20,34))
         text(d,(50,715),E["투수"]["이름"],84,WHITE,"lm",sh=True,maxw=560); text(d,(50,803),E["투수"]["별칭"],48,(255,214,150),"lm",sh=True,maxw=560)
         text(d,(1030,1130),E["타자"]["이름"],130,WHITE,"rm",sh=True); text(d,(1030,1235),E["타자"]["별칭"],60,YEL,"rm",sh=True,maxw=560); h=t-.55
         if h>=0: text(d,(W/2+20,945),"VS",int(210*(1+1.4*(1-ease(h/.15)))),(255,64,48),sh=True)
@@ -32,12 +32,12 @@ class Cards:
         if t>1.2: text(d,(W/2,1590),m_["첫화면_작은글"],50,WHITE,sh=True,maxw=1000)
         return shake(im,h,36)
     def how(s,t):
-        im=blurbg(200); d=ImageDraw.Draw(im); text(d,(W/2,305),"이 확률, 어떻게 나왔을까?",80,WHITE,sh=True,maxw=980)
+        im=blurbg(200); d=ImageDraw.Draw(im); text(d,(W/2,209),"이 확률, 어떻게 나왔을까?",80,WHITE,sh=True,maxw=980)
         for i,(q,c) in enumerate(zip(s.E["계산방법"],(RED,CYAN,YEL))):
             k=ease((t-.3-i*1.5)/.35)
             if k<=0: continue
-            y=380+i*370+(1-k)*60; rr(d,(50,y,1030,y+335),fill=(16,24,46),out=c,w=5); d.ellipse((85,y+40,175,y+130),fill=c); text(d,(130,y+85),str(i+1),58,(16,20,34)); text(d,(205,y+85),q["제목"],58,c,"lm",maxw=640 if i<2 else 780)
+            y=290+i*370+(1-k)*60; rr(d,(50,y,1030,y+335),fill=(16,24,46),out=c,w=5); d.ellipse((85,y+40,175,y+130),fill=c); text(d,(130,y+85),str(i+1),58,(16,20,34)); text(d,(205,y+85),q["제목"],58,c,"lm",maxw=640 if i<2 else 780)
             for j,l in enumerate(q["줄"]): text(d,(90,y+190+j*74),l,45,WHITE if j==0 else (206,214,232),"lm",maxw=900)
             if i<2: a=circ((s.AM if i==0 else s.AK).crop((160,60,920,820)),130,c); im.paste(a,(870,int(y+14)),a); d=ImageDraw.Draw(im)
-        if t>4.9: text(d,(W/2,1545),"정답이 아니라, 기록으로 해 본 예상이에요",50,YEL,sh=True,maxw=980)
+        if t>4.9: text(d,(W/2,1470),"정답이 아니라, 기록으로 해 본 예상이에요",50,YEL,sh=True,maxw=980)
         return im
