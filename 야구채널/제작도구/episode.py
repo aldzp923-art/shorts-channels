@@ -281,7 +281,7 @@ def frame(t):
     elif t<ST_[-1]+HW: im=how((t-ST_[-1])*1.5)
     elif t<ST_[-1]+HW+FN: im=s_fin(t-ST_[-1]-HW)
     else: im=s_met(t-ST_[-1]-HW-FN)
-    D_=ImageDraw.Draw(im); text(D_,(W/2,1700 if t>=VS else 1660),"실제 기록 기반 가상 시뮬레이션 · 확률은 추정",28,GREY,sh=True); E.get("시험영상") and text(D_,(W/2,1655),"시험 영상 · 실제 추첨 결과가 아니에요",32,(255,120,110),sh=True); return im
+    D_=ImageDraw.Draw(im); text(D_,(W/2,1700 if t>=VS else 1660),"실제 기록 기반 가상 시뮬레이션 · 확률은 추정",28,GREY,sh=True); E.get("시험영상") and text(D_,(W/2,1752),"시험 영상 · 실제 추첨 결과가 아니에요",32,(255,120,110),sh=True); return im
 def audio(path,sr=44100):
     import wave,soundfile as sf
     g=np.random.default_rng(3); n=int(DUR*sr); f=np.fft.rfftfreq(n,1/sr); c=np.fft.irfft(np.fft.rfft(g.standard_normal(n))*np.exp(-(np.log(np.maximum(f,1)/880)/.9)**2),n); c/=abs(c).max(); tt=np.arange(n)/sr; env=np.full(n,.13); y=np.zeros(n); e=np.arange(int(.6*sr))/sr; Nz=lambda:g.standard_normal(len(e))
