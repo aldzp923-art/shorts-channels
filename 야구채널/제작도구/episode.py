@@ -61,8 +61,8 @@ def _lod(l):                               # 멀리 볼 때 반짝거리지 않�
     while l>q*1.5 and q<8: q*=2
     if q not in _PL: _PL[q]=cv2.resize(PANO,None,fx=1/q,fy=1/q,interpolation=cv2.INTER_AREA)
     return _PL[q]
-def world(cam,far):                       # far: 담장까지 거리(ft)
-    F=cam.R[2]; q=2; kp=1 if PX<2000 or far>200 else 1/3; w,h=W//q,H//q; u=(np.arange(w)*q-cam.cx)/cam.f; v=-(np.arange(h)*q-cam.cy)/cam.f; U,VV=np.meshgrid(u,v); d=U[...,None]*cam.R[0]+VV[...,None]*cam.R[1]+F; az=np.arctan2(d[...,0],d[...,1]); el=np.arctan2(d[...,2],np.hypot(d[...,0],d[...,1])); e0=-math.atan(cam.p[2]/far)
+def world(cam,far,near=False):                       # far: 담장까지 거리(ft)
+    F=cam.R[2]; q=2; kp=1/3 if near and PX>2000 else 1; w,h=W//q,H//q; u=(np.arange(w)*q-cam.cx)/cam.f; v=-(np.arange(h)*q-cam.cy)/cam.f; U,VV=np.meshgrid(u,v); d=U[...,None]*cam.R[0]+VV[...,None]*cam.R[1]+F; az=np.arctan2(d[...,0],d[...,1]); el=np.arctan2(d[...,2],np.hypot(d[...,0],d[...,1])); e0=-math.atan(cam.p[2]/far)
     mx=(az*PX*kp+(PW/4 if PX>2000 else 0)).astype(np.float32); my=(PH-1-(el-e0)*PX*kp).astype(np.float32)
     if PX<2000: im=cv2.remap(PANO,mx%PW,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LINEAR)
     else:                                  # 원래 해상도로 뽑고, 그림 위쪽은 밤하늘 색으로 잇는다
@@ -150,7 +150,7 @@ def zbox(d,cam,al=None):
     c=[cam.pj((x,1.417,z))[:2] for x,z in((-.83,3.35),(.83,3.35),(.83,1.6),(-.83,1.6))]; d.line(c+[c[0]],fill=WHITE,width=4)
 def v_pit(q,t):                           # 투수 눈: 던진 뒤 공을 따라 당겨 본다
     z=ease((t+.05)/.35); h=q.pt.pose(min(t,.05))["head"]; hd=V(.1+.25*h[0],h[1],h[2]+.15); f=3300+2500*z; tg=V(.5*(1-z),0,3.0); cam=Cam(hd,tg,f=f,cy=1010); hc=Cam(hd+V(.0,1.2,.1),hd+V(-.55,-3,-.55),f=1150,cy=1120); far=68
-    bg=world(cam,far); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,q.bat(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
+    bg=world(cam,far,True); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,q.bat(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
     if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("eLeft",)+(() if t>.0 else ("eRight",))))
     elif t<.09: L.append(lambda A:draw(A,hc,[p for p in parts(q.pt.pose(t),PKIT,skip=("head","body","leg")+(("thr",) if t>.02 else ())) if not(p[0]=="c" and p[5]==PKIT["jersey"])])) 
     im=compose(bg,cam,L); d=ImageDraw.Draw(im); zbox(d,cam)
@@ -365,6 +365,7 @@ if __name__=="__main__":
         for a in (L if A0[3]=="auto" else map(float,A0[3].split(","))): frame(a).save(f"{A0[4]}_{a:05.1f}.jpg",quality=90)
         sys.exit()
     AF=["-af","loudnorm=I=-14:TP=-1.2:LRA=14","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart"]
+    if A0[2]=="--audio": audio(A0[3]); sys.exit()
     if A0[2]=="--sound":
         import tempfile; a=os.path.join(tempfile.mkdtemp(),"a.wav"); L=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",A0[3]],capture_output=True,text=True).stdout)
         if abs(L-DUR)>.2: sys.exit(f"영상 길이({L:.1f}초)가 이 편({DUR:.1f}초)과 다르다")
@@ -374,7 +375,7 @@ if __name__=="__main__":
         import tempfile; T=tempfile.mkdtemp(); q=lambda n:os.path.join(T,n); ps=[subprocess.Popen([sys.executable,os.path.abspath(__file__),EPF,q(f"{i}.mp4"),str(i)]) for i in(0,1)]; audio(q("a.wav"))
         if any([p.wait() for p in ps]): sys.exit("영상 토막 만들기 실패")
         open(q("l.txt"),"w").write("file '0.mp4'\nfile '1.mp4'\n"); sys.exit(subprocess.call(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",q("l.txt"),"-i",q("a.wav"),"-map","0:v","-map","1:a","-c:v","copy",*AF,out]))
-    i=int(A0[3]); a,b=cnt*i//2,cnt*(i+1)//2
+    i,n=map(int,(A0[3]+"/2").split("/")[:2]); a,b=cnt*i//n,cnt*(i+1)//n      # 토막 번호/토막 수
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-g","30",out],stdin=subprocess.PIPE)
     for i in range(a,b): ff.stdin.write(frame(i/30).tobytes())
     ff.stdin.close(); sys.exit(ff.wait())
