@@ -37,11 +37,11 @@ def ground():
     return im
 GR=ground(); _p=cv2.cvtColor(np.array(U.STAD),cv2.COLOR_RGB2BGR)[0:545]; _p=np.clip(_p*.9,0,255).astype(np.uint8); PANO=np.hstack([_p,_p[:,::-1]]*2); PX=1757*.8
 if os.path.isfile(U.STANDS): _p=cv2.imread(U.STANDS); PANO=np.hstack([_p,_p[:,::-1]]); PX=PANO.shape[1]*3/(2*math.pi)   # 한 바퀴에 세 번 이어 붙인다
-PH,PW=PANO.shape[:2]; PANO=np.hstack([PANO,PANO[:,:4]]); SKY=PANO[:30].mean((0,1)) if PX>2000 else None
+PH,PW=PANO.shape[:2]; PANO=np.hstack([PANO,PANO[:,:4]]); SKY=np.percentile(PANO[:40].reshape(-1,3),35,axis=0) if PX>2000 else None
 # ---------- 3D 선수 (assets/3d 에 모델이 있을 때만) ----------
 M3=None
 if all(os.path.isfile(os.path.join(U.D3,f)) for f in("batter.glb","pitcher.glb")):
-    import mesh3d as M3; MB=M3.Model(os.path.join(U.D3,"batter.glb"),1.06); MBm=MB.mirror(); MP=M3.Model(os.path.join(U.D3,"pitcher.glb"),1.0,(0,2))
+    import mesh3d as M3; MB=M3.Model(os.path.join(U.D3,"batter.glb"),1.06); MBm=MB.mirror(); MP=M3.Model(os.path.join(U.D3,"pitcher.glb"),1.0,(0,2),skin=1.45)
     same=lambda k,d:all(tuple(k[q])==tuple(d[q]) for q in("jersey","pants","cap")); RB=None if same(KIT,RED_KIT) else ((("red",KIT["jersey"]),),(("white",KIT["pants"]),("red",KIT["jersey"])),(("red",KIT["cap"]),)); RP=None if same(PKIT,CREAM) else ((("cream",PKIT["jersey"]),),(("cream",PKIT["pants"]),),(("navy",PKIT["cap"]),))
     RU=((("red",(46,50,62)),),(("white",(104,108,120)),("red",(30,32,40))),(("red",(26,28,36)),)); RC=((("cream",(38,56,112)),),(("cream",PKIT["pants"]),),(("navy",(34,46,96)),))
 def d_bat(A,cam,T):                        # 타석의 타자
@@ -69,7 +69,7 @@ def world(cam,far):                       # far: 담장까지 거리(ft)
         a0=mx[h//2,w//2]; mx=(mx-a0+PX*kp*math.pi)%(2*math.pi*PX*kp)-PX*kp*math.pi+a0; mx=cv2.resize(mx,(W,H),interpolation=cv2.INTER_LINEAR)%PW; my=cv2.resize(my,(W,H),interpolation=cv2.INTER_LINEAR); lod=PX*kp/cam.f; src=_lod(lod); sc=src.shape[0]/PH; im=cv2.remap(src,mx*sc,my*sc,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); k=np.clip((110-my)/260,0,1)[...,None]; im=(im*(1-k)+SKY*k).astype(np.uint8)
     Hm=np.array([[1/S,0,X0],[0,1/S,Y0],[0,0,1]],float); K3=np.array([[cam.f,0,cam.cx],[0,-cam.f,cam.cy],[0,0,1]],float); G=np.column_stack([cam.R[:,0],cam.R[:,1],-cam.R@cam.p]); M=K3@G@Hm
     # 카메라 뒤쪽 바닥이 접히지 않게 지평선 아래만 쓴다
-    g=cv2.warpPerspective(GR,M,(W,H),flags=cv2.INTER_LINEAR); mk=cv2.resize((el<e0).astype(np.uint8)*255,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]/255.; im=(im*(1-mk)+g*mk).astype(np.uint8); return im
+    g=cv2.warpPerspective(GR,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=(60,92,150)); mk=cv2.resize((el<e0).astype(np.uint8)*255,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]/255.; im=(im*(1-mk)+g*mk).astype(np.uint8); return im
 _w={}
 def wcache(key,cam,far):
     if key not in _w: _w[key]=world(cam,far)
@@ -150,7 +150,7 @@ def zbox(d,cam,al=None):
 def v_pit(q,t):                           # 투수 눈: 던진 뒤 공을 따라 당겨 본다
     z=ease((t+.05)/.35); h=q.pt.pose(min(t,.05))["head"]; hd=V(.1+.25*h[0],h[1],h[2]+.15); f=3300+2500*z; tg=V(.5*(1-z),0,3.0); cam=Cam(hd,tg,f=f,cy=1010); hc=Cam(hd+V(.0,1.2,.1),hd+V(-.55,-3,-.55),f=1150,cy=1120); far=68
     bg=world(cam,far); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,q.bat(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
-    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("Left",)+(() if t>.02 else ("Right",))))
+    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("Body",)))
     elif t<.09: L.append(lambda A:draw(A,hc,[p for p in parts(q.pt.pose(t),PKIT,skip=("head","body","leg")+(("thr",) if t>.02 else ())) if not(p[0]=="c" and p[5]==PKIT["jersey"])])) 
     im=compose(bg,cam,L); d=ImageDraw.Draw(im); zbox(d,cam)
     if t>=0: blk(im,cam,q.ball(t),9)

@@ -58,14 +58,14 @@ def cast(art,cam,P,tri,q=4,k=.5):
     if not len(ys): return
     ya,yb,xa,xb=ys.min(),ys.max()+1,xs.min(),xs.max()+1; a=cv2.resize(m[ya:yb,xa:xb],None,fx=q,fy=q,interpolation=cv2.INTER_LINEAR).astype(np.float32)[...,None]/255*k; art.s.flush(); R=art.a[ya*q:yb*q,xa*q:xb*q,:3]; R[:]=(R*(1-a[:R.shape[0],:R.shape[1]])).astype(np.uint8); art.s.mark_dirty()
 class Model:
-    def __init__(s,path,g=1.05,fist=(1,1)):
+    def __init__(s,path,g=1.05,fist=(1,1),skin=1.):
         b=open(path,"rb").read(); n=struct.unpack("<I",b[12:16])[0]; j=json.loads(b[20:20+n]); B=b[28+n:]; pr=j["meshes"][0]["primitives"][0]; A=pr["attributes"]
         def acc(i):
             a=j["accessors"][i]; v=j["bufferViews"][a["bufferView"]]; c={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4,"MAT4":16}[a["type"]]; d={5121:np.uint8,5123:np.uint16,5125:np.uint32,5126:np.float32}[a["componentType"]]; return np.frombuffer(B,d,a["count"]*c,v.get("byteOffset",0)+a.get("byteOffset",0)).reshape(-1,c)
         cv=lambda p:np.column_stack([-p[:,0],p[:,2],p[:,1]]).astype(float)                # 앞=+y, 왼쪽=-x, 위=+z
         s.P=cv(acc(A["POSITION"]))*FT; s.N=cv(acc(A["NORMAL"])); s.uv=acc(A["TEXCOORD_0"]).astype(np.float32); s.tri=acc(pr["indices"]).reshape(-1,3).astype(np.int64); s.J=acc(A["JOINTS_0"]).astype(int); s.W=acc(A["WEIGHTS_0"]).astype(float); s.W/=s.W.sum(1,keepdims=True)
         sk=j["skins"][0]; s.name=[j["nodes"][q]["name"] for q in sk["joints"]]; ib=acc(sk["inverseBindMatrices"]).reshape(-1,4,4).transpose(0,2,1); jp=cv(np.array([np.linalg.inv(m)[:3,3] for m in ib]))*FT; s.rest=dict(zip(s.name,jp)); s.g=g
-        s.wr={}; im=j["images"][0]; v=j["bufferViews"][im["bufferView"]]; s.img=cv2.imdecode(np.frombuffer(B,np.uint8,v["byteLength"],v.get("byteOffset",0)),1); s.fist=fist; s.tx={}; s.setup()
+        s.wr={}; im=j["images"][0]; v=j["bufferViews"][im["bufferView"]]; s.img=cv2.imdecode(np.frombuffer(B,np.uint8,v["byteLength"],v.get("byteOffset",0)),1); s.fist=fist; s.skin=skin; s.tx={}; s.setup()
     def setup(s):
         nm=s.name; s.pz=s.rest["LeftUpLeg"][2]; s.shz=(s.rest["LeftArm"][2]+s.rest["RightArm"][2])/2; s.grip={}; s.hand={}
         s.wm=np.zeros((len(s.P),len(nm))); [np.add.at(s.wm,(np.arange(len(s.P)),s.J[:,k]),s.W[:,k]) for k in range(4)]
@@ -76,10 +76,10 @@ class Model:
                 r=.1 if s.fist[i]==1 else .17; cap=3.6 if s.fist[i]==1 else 1.9; th=np.clip((t-t0)/r,0,cap); ex=np.maximum(0,t-t0-cap*r); c=t>t0; hh=np.clip(h-np.median(h[t<t0]) if (t<t0).any() else h,-.09,.07); rr=r-hh; f_=(q@f)[:,None]*f
                 new=wr+f_+(t0+rr*np.sin(th)+ex*np.cos(th))[:,None]*d+(r-rr*np.cos(th)+ex*np.sin(th))[:,None]*n; p=s.P[mk]; p[c]=new[c]; s.P[mk]=p; nn=s.N[mk]; a,b=nn@d,nn@n; rot=(nn@f)[:,None]*f+(a*np.cos(th)-b*np.sin(th))[:,None]*d+(a*np.sin(th)+b*np.cos(th))[:,None]*n; nn[c]=rot[c]; s.N[mk]=nn
             s.grip[sd]=t0*d+r*n
-        s.part=np.where(w("Head","head","neck")>.5,2,np.where(w("Leg","Foot","Toe")+w("Hips")*.6>.5,1,0)); s.tl=s.part[s.tri].min(1); s.arm={sd:(w(sd+"Arm",sd+"ForeArm",sd+"Hand")>.75)[s.tri].all(1) for sd in("Left","Right")}
+        s.part=np.where(w("Head","head","neck")>.5,2,np.where(w("Leg","Foot","Toe")+w("Hips")*.6>.5,1,0)); s.tl=s.part[s.tri].min(1); s.arm={sd:(w(sd+"Arm",sd+"ForeArm",sd+"Hand")>.75)[s.tri].all(1) for sd in("Left","Right")}; s.arm["Body"]=s.tl!=2
     def mirror(s):                                             # 좌우를 뒤집은 몸(귀 덮개·글러브가 반대쪽)
         o=object.__new__(Model); o.__dict__.update(s.__dict__); m=V(-1,1,1); sw=lambda n:n.replace("Left","@").replace("Right","Left").replace("@","Right"); o.P=s.P*m; o.N=s.N*m; ix=np.array([s.name.index(sw(n)) for n in s.name]); o.J=ix[s.J]; o.wm=s.wm[:,ix]; o.rest={sw(n):p*m for n,p in s.rest.items()}
-        o.hand={sw(k):tuple(q*m for q in v) for k,v in s.hand.items()}; o.grip={sw(k):v*m for k,v in s.grip.items()}; o.arm={sw(k):v for k,v in s.arm.items()}; return o
+        o.hand={sw(k):tuple(q*m for q in v) for k,v in s.hand.items()}; o.grip={sw(k):v*m for k,v in s.grip.items()}; o.arm={sw(k):v for k,v in s.arm.items()}; o.wr={}; return o
     def tex(s,rule):
         """rule: (몸, 다리, 머리)마다 [(어떤 색, 바꿀 색 RGB)]. 세 겹을 세로로 이어 붙인다"""
         k=repr(rule)
@@ -88,6 +88,7 @@ class Model:
             cl=dict(red=(r>70)&(g<.5*r)&(b<.55*r),white=(mx-mn<34)&(mx>120),cream=(mx>95)&(r-b>8)&(r-b<.36*r)&(r-g<.15*r),navy=(b>r+6)&(mx<130)); lay=[]
             for L in rule or ((),(),()):
                 t=s.img.astype(np.float32).copy()
+                if s.skin!=1: m=((r>45)&(r-b>.36*r)&(r-g>.12*r)).astype(np.float32); m=cv2.GaussianBlur(m,(0,0),1.5)[...,None]; t=t*(1-m)+np.clip(255*(t/255)**(1/s.skin),0,255)*m
                 for c,to in L:
                     m=cl[c]; m=cv2.GaussianBlur(m.astype(np.float32),(0,0),1.2)[...,None]; ref=max(20,np.percentile(lum[cl[c]],70)) if cl[c].any() else 128; t=t*(1-m)+np.clip((lum/ref)[...,None]*np.array(to[::-1]),0,255)*m
                 lay.append(t)
@@ -155,7 +156,7 @@ def man(art,cam,mdl,T,toe,rule=None,wm=False,only=None,shadow=True,glove=False):
     # 면마다 옷 겹을 고르므로 겹별로 점을 나눈다
     n=len(X); tx=mdl.tex(rule); uv=np.concatenate([np.column_stack([mdl.uv[:,0],(mdl.uv[:,1]+l)/3]) for l in range(3)]).astype(np.float32); X3,N3=np.tile(X,(3,1)),np.tile(N,(3,1)); tri=tri+(tl*n)[:,None]
     ex=None
-    if glove and "H" not in T and (only is None or "Left" in only): w_,Rt=mdl.wr["Left"]; ex=glove_mesh(w_+Rt[:,0]*.36,Rt[:,0],Rt[:,1],Rt[:,2]*(1 if (mdl.hand["Left"][2]@np.cross(mdl.hand["Left"][0],mdl.hand["Left"][1]))>0 else -1)),GTEX,"+glove"
+    if glove and "H" not in T and (only is None or "Left" in only or "Body" in only): w_,Rt=mdl.wr["Left"]; ex=glove_mesh(w_+Rt[:,0]*.36,Rt[:,0],Rt[:,1],Rt[:,2]*(1 if (mdl.hand["Left"][2]@np.cross(mdl.hand["Left"][0],mdl.hand["Left"][1]))>0 else -1)),GTEX,"+glove"
     if "H" in T:                                               # 배트는 몸과 같은 깊이 그림에 넣어 손에 제대로 쥐인다
         H,B=T["H"],T["B"]; H,B=(H*m,B*m) if wm else (H,B); ex=bat_mesh(H,B),BTEX[0],"+bat"
     if ex:
