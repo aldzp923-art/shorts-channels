@@ -125,14 +125,14 @@ class Model:
             rh=np.cross(rp,nrm(R[n3]-R[n1])); T["new"][n1]=h
             for x,y,p,q in((n1,n2,a,m),(n2,n3,m,b)): O[x]=M_(fr(q-p,h),fr(R[y]-R[x],rh),(np.linalg.norm(q-p)/np.linalg.norm(R[y]-R[x]),g,g),p,R[x])
         for sd,c in(("Left","L"),("Right","R")):
-            h=ap(O["Hips"],R[sd+"UpLeg"]); ft=T["f"+c]; ah=R[sd+"Foot"][2]*g; an=V(ft[0],ft[1],ft[2]-.15+ah); po=T["F"]*1.+nrm(ft-h)*.05+V(0,0,.1); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.05 for x,y in(("UpLeg","Leg"),("Leg","Foot"))]
+            h=ap(O["Hips"],R[sd+"UpLeg"]); ft=T["f"+c]; ah=R[sd+"Foot"][2]*g; an=V(ft[0],ft[1],ft[2]-.15+ah); po=T.get("poLeg"+c); po=po if po is not None else T["F"]*1.+nrm(ft-h)*.05+V(0,0,.1); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.05 for x,y in(("UpLeg","Leg"),("Leg","Foot"))]
             te=nrm(V(*toe)); lift=min(1,max(0,(ft[2]-.15)/1.25)); lift=lift*lift*(3-2*lift); back=-.35*nrm(V(te[0],te[1],0)); an=an-te*.12
             hx=hinge(T,sd+"UpLeg",an-h,po); kn=ik(h,an,l1,l2,np.cross(nrm(an-h),hx)); limb(sd+"UpLeg",sd+"Leg",sd+"Foot",h,kn,an,hx,V(0,1,0)); sn=nrm(an-kn); td=nrm(te*(1-lift)+nrm(np.cross(sn,hx)+sn*.45)*lift*1.6)      # 발을 들면 발끝이 정강이를 따라 자연스럽게 처진다
             rd=R[sd+"ToeBase"]-R[sd+"Foot"]; rd=V(rd[0],rd[1],0); O[sd+"Foot"]=M_(fr(td,np.cross(np.cross(te,UPv),td)),fr(rd,UPv),(g,g,g),an,R[sd+"Foot"]); O[sd+"ToeBase"]=O[sd+"Toe_end"]=O[sd+"Foot"]
             # 팔
             sh=ap(O["Spine"],R[sd+"Arm"]); d,f,n=s.hand[sd]; Hr=fr(d,f); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.08 for x,y in(("Arm","ForeArm"),("ForeArm","Hand"))]; gp=s.grip[sd]*g
             if "H" in T:
-                B=T["B"]; tg=T["H"]+(B*.24 if c=="L" else -B*.1); po=V(.4,-.6,-1) if c=="L" else V(-.3,.5,-1)
+                B=T["B"]; tg=T["H"]+(B*.24 if c=="L" else -B*.1); po=T.get("po"+c); po=po if po is not None else (V(.4,-.6,-1) if c=="L" else V(-.3,.5,-1))
                 gx=hinge(T,sd+"Grip",B,(tg-sh)*.5-nrm(po)*.45); T["new"][sd+"Grip"]=gx; Rt=fr(np.cross(B,gx),B); wr=tg-Rt@(Hr.T@gp); hx=hinge(T,sd+"Arm",wr-sh,po); el=ik(sh,wr,l1,l2,np.cross(nrm(wr-sh),hx))
             else:
                 tg=T["R" if c=="R" else "G"]; po=T.get("po"+c); po=po if po is not None else ((V(-.8,.4,-.5) if T["t"]>-.4 else V(-.3,.3,-1)) if c=="R" else V(.5,-.2,-1)); dd=nrm(tg-sh)
@@ -204,5 +204,5 @@ def run_pose(x,y,f,ph,amp=1.,g=1.05):
         a=math.radians(12+37*math.sin(ph+k))*amp; fx=math.radians(14+94*((1+math.cos(ph+k-.25))/2)**2.2)*amp+.06; d=lambda q:f*math.sin(q)-V(0,0,math.cos(q)); leg.append(d(a)*L1+d(a-fx)*L2)
     pz=_bob(amp,L1,L2,ph)+.57*g; pel=V(x,y,pz); up=nrm(f*.16*amp+V(0,0,1)); tw=.32*amp*math.sin(ph); F=f; S=nrm(f*math.cos(tw)+l*math.sin(tw)); ch=pel+up*1.62; T=dict(pel=pel,ch=ch,F=F,S=S,up=up,look=nrm(f+V(0,0,-.03)),t=-1); T["head"]=ch+f*(.1+.1*amp)+V(0,0,.74)
     for c,q,sg in(("L",leg[0],1),("R",leg[1],-1)):
-        F_=pel+l*.34*sg+q+V(0,0,-.57*g+.15); z=F_[2]-.15; F_[2]=.15+(z+math.sqrt(z*z+.012))/2; T["f"+c]=F_; sw=-math.sin(ph if sg>0 else ph+math.pi)*amp; sh=ch+nrm(V(-S[1],S[0],0))*.68*sg; ua=nrm(f*(.75*sw-.25*amp)+l*.22*sg+V(0,0,-1)); el=sh+ua*.85; fa=nrm(f*(.95+.3*sw)*amp+V(0,0,.55*amp+.35*sw*amp-1.1*(1-amp))-l*.25*sg*amp+l*.1*sg); T["G" if c=="L" else "R"]=el+fa*1.12; T["po"+c]=nrm(-f*1.+l*.35*sg-V(0,0,.35)); T["hin"]=dict(T.get("hin",{}),**{("Left" if c=="L" else "Right")+"Arm":-l,("Left" if c=="L" else "Right")+"UpLeg":np.cross(f,V(0,0,-1))})
+        F_=pel+l*.34*sg+q+V(0,0,-.57*g+.15); z=F_[2]-.15; F_[2]=.15+(z+math.sqrt(z*z+.012))/2; T["f"+c]=F_; sw=-math.sin(ph if sg>0 else ph+math.pi)*amp; sh=ch+nrm(V(-S[1],S[0],0))*.68*sg; ua=nrm(f*(.92*sw)+l*(.10*sg)*amp+V(0,0,-1.)); el=sh+ua*.88; fa=nrm(f*amp+V(0,0,.92*sw*amp-1.12*(1-amp))-l*.06*sg*amp); T["G" if c=="L" else "R"]=el+fa*1.30; T["po"+c]=nrm(-f*1.+l*.35*sg-V(0,0,.35)); T["hin"]=dict(T.get("hin",{}),**{("Left" if c=="L" else "Right")+"Arm":-l,("Left" if c=="L" else "Right")+"UpLeg":np.cross(f,V(0,0,-1))})
     return T,tuple(f)

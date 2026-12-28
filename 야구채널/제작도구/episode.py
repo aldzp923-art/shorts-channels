@@ -119,11 +119,12 @@ class Shot:
         return V(*s.a.pos(min(t,s.T+.02 if not s.hit else s.tc)))
     def bat(s,t): return s.bt.pose((t-s.tc)*1.+s.tau/s.sc if s.sw else (t-s.tc))
 SH=[Shot(o) for o in PT]; N=len(SH)
+PLAY_T=4.20                                 # 내야 땅볼 수비 시퀀스 길이(영상 초)
 class Clock:                              # 영상 시간 -> 경기 시간
     def __init__(s,q,last,hitlast):
         T,tc=q.T,q.tc; s.cut=tc*.62; a=1.35 if not last else 1.7; u1=a+s.cut*5.2; u2=u1+(tc-s.cut)*11; s.uc=u2; s.u1=u1
         s.k=[(0,-a),(a,0),(u1,s.cut),(u2,tc),(u2+.5,tc+.012),(u2+1.1,tc+.10),(u2+2.0,tc+.9)]
-        if hitlast: s.k=s.k[:-2]+[(u2+.95,tc+.08)]; s.ub=u2+.95; s.k+=[(s.ub+3.4,tc+4.4),(s.ub+4.8,tc+5.2)]; s.dur=s.ub+4.8
+        if hitlast: s.k=s.k[:-2]+[(u2+.95,tc+.08)]; s.ub=u2+.95; s.k+=[(s.ub+3.4,tc+4.4),(s.ub+4.8,tc+5.2)]; s.dur=s.ub+(PLAY_T if q.o["결과"]=="땅볼 아웃" else 4.8)
         else: s.ub=None; s.dur=u2+3.4
         s.x,s.y=zip(*s.k)
     def __call__(s,u): return float(np.interp(u,s.x,s.y))
@@ -295,6 +296,7 @@ def s_pitch(i,u):
         w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w,u-ck.rn); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
         if e>0: text(d,(W/2,1225),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
         return im
+    if last and o["결과"]=="땅볼 아웃" and u>=ck.ub: return s_play(q,u-ck.ub)
     if ck.ub and u>=ck.ub: im=v_fly(q,t); lab="타구 추적"
     elif u<ck.u1: im=pov[1](q,t); lab=pov[0]
     else: im=v_ump(q,t); lab="주심 시점"
@@ -342,6 +344,180 @@ def s_met(t):                             # 계산에 쓴 지표 총정리
     if t>1: text(d,(W/2,y+30),E["지표_참고글"],31,GREY,sh=True); text(d,(W/2,y+92),"화면을 멈추고 천천히 보세요",44,YEL,sh=True)
     if t>1: text(d,(W/2,y+150),"자료: "+E["자료"],26,GREY,sh=True)
     return im
+# ---------- 내야 땅볼 수비 플레이: 2루수 포구 → 1루 송구 → 1루수 포구 · 아웃 ----------
+# 타구 궤적(q.fly)·속도·방향·첫 바운드·결말 값은 하나도 바꾸지 않고, 그 공을 수비수가 받아 1루로 던지는 장면만 붙인다.
+_PS=K([(0.00,.08),(1.20,1.00),(1.55,1.10),(2.05,1.42),(2.95,1.82),(4.20,3.05)])   # 영상 시간 -> 경기 시간(타격 후 초)
+def play_s(tau): return float(np.ravel(_PS(min(PLAY_T,max(0.,tau))))[0])
+T_C2B,T_S2,T_REL,T_S3,T_C1B=1.20,1.55,2.05,2.85,2.95     # 영상 시간(수비 시퀀스 시작 기준): 포구·송구샷 전환·릴리스·1루샷 전환·1루 포구
+S_REL,S_C1B=1.42,1.82                                     # 릴리스·1루 포구 경기 시간(타격 후 초)
+def _ss(x): x=min(1.,max(0.,x)); return x*x*(3-2*x)
+_PQ=SH[-1]; _pb=_PQ.fly(1.00); PB=V(float(_pb[0]),float(_pb[1]),0.)
+F2H=nrm(V(-PB[0],-PB[1],0)); L2H=V(-F2H[1],F2H[0],0)                  # 포구 때 2루수가 보는 방향(홈 쪽)과 왼쪽
+F2T=nrm(V(63.64-PB[0],63.64-PB[1],0)); L2T=V(-F2T[1],F2T[0],0)        # 송구 방향(1루 쪽)
+BP=V(PB[0]-F2H[0]*2.00,PB[1]-F2H[1]*2.00,0.)                          # 포구 때 2루수 몸 중심
+P2B0=V(16.,111.,0.); R2B_DIR=nrm(BP-P2B0)                              # 2루수 출발 위치(1·2루 사이 오른쪽)
+P1A=V(62.71,64.87,0.)                                                  # 1루수 몸 중심(왼발은 베이스에)
+F1B=nrm(V(PB[0]-P1A[0],PB[1]-P1A[1],0)); L1B=V(-F1B[1],F1B[0],0)
+C1=V(P1A[0]+F1B[0]*2.50+L1B[0]*0.30,P1A[1]+F1B[1]*2.50+L1B[1]*0.30,3.30)  # 1루 글러브 포구 지점
+REL=V(BP[0]+F2T[0]*1.70+L2T[0]*0.15,BP[1]+F2T[1]*1.70+L2T[1]*0.15,5.45)   # 2루수 릴리스 지점
+def _throw_pos(g):                                                     # 송구 공의 경기 시간별 위치
+    u=min(1.,max(0.,(g-S_REL)/(S_C1B-S_REL))); P=REL+(C1-REL)*u; P[2]+=1.05*4*u*(1-u); return P
+def _basis(deg):
+    F=face(deg); return F,V(-F[1],F[0],0)
+def _pos2b(s):
+    u=1-(1-min(1.,max(0.,s)))**1.6; return P2B0[0]+(BP[0]-P2B0[0])*u,P2B0[1]+(BP[1]-P2B0[1])*u
+# 2루수: 뛰어 들어와 포구 → 일어나 pivot → 1루 송구 → 팔로스루
+# 값: pelz, 몸방향, 어깨방향, 기울기, 왼발 f/l/z, 오른발 f/l/z, 글러브 f/l/z, 오른손 f/l/z, 글러브팔 꺾임방향(l,f,위), 송구팔 꺾임방향(l,f,위)
+# 발·손의 f/l 은 포구 자리(BP)에서 홈 쪽(F2H)·2루수 왼쪽(L2H)으로 잰 거리(ft). 엉덩이 xy 는 _pos2b(s)를 따라간다.
+_K2B=K([
+ (0.56, 2.82, -78, -82, 0.30,  0.35, 0.50,0.15, -0.40,-0.45,0.55,  1.05, 0.40,2.70,  0.55,-0.50,2.80,  0.50, 0.00,-0.85, -0.35, 0.00,-0.90),
+ (0.72, 2.72, -88, -92, 0.40,  0.52, 0.46,0.15, -0.55,-0.48,0.30,  1.30, 0.30,2.20,  0.75,-0.45,2.35,  0.50, 0.00,-0.85, -0.35, 0.00,-0.90),
+ (0.86, 2.45,-100,-104, 0.80,  0.70, 0.42,0.15, -0.45,-0.50,0.30,  1.62, 0.24,1.35,  1.10,-0.30,1.50,  0.52, 0.02,-0.85, -0.38, 0.00,-0.90),
+ (0.94, 1.95,-104,-102, 1.75,  0.86, 0.42,0.15, -0.86,-0.50,0.15,  1.92, 0.32,0.50,  1.56,-0.12,0.80,  0.56, 0.05,-0.84, -0.42,-0.02,-0.88),
+ (1.00, 1.72,-106,-100, 2.25,  1.05, 0.42,0.15, -1.05,-0.52,0.15,  2.00, 0.32,0.20,  1.74,-0.06,0.60,  0.60, 0.05,-0.80, -0.45,-0.05,-0.85),
+ (1.06, 1.80,-104,-100, 2.15,  1.02, 0.42,0.15, -1.04,-0.52,0.15,  1.94, 0.30,0.32,  1.82, 0.00,0.50,  0.60, 0.05,-0.80, -0.45,-0.05,-0.85),
+ (1.16, 2.20, -98,-112, 1.20,  0.78, 0.40,0.15, -0.55,-0.36,0.34,  1.35, 0.28,1.45,  1.32,-0.42,1.55,  0.50, 0.00,-0.85, -0.75,-0.15,-0.45),
+ (1.26, 2.55, -84,-116, 0.60,  0.76, 0.40,0.15, -0.08, 0.25,0.38,  0.95, 0.30,3.15,  0.98,-0.62,3.05,  0.50, 0.00,-0.80, -0.85,-0.30,-0.05),
+ (1.34, 2.85, -62, -98, 0.32,  0.66, 0.42,0.15,  0.06, 0.80,0.15,  0.80, 0.32,3.90,  0.94,-0.35,4.55,  0.50, 0.00,-0.80, -0.85,-0.25, 0.30),
+ (1.42, 3.00, -42, -78, 0.22,  0.78, 0.36,0.26,  0.02, 1.04,0.15,  0.75, 0.35,4.10,  0.576,1.602,5.45, 0.50, 0.10,-0.80, -0.90,-0.10, 0.35),
+ (1.52, 2.98, -38, -60, 0.35,  0.76, 0.32,0.34,  0.02, 1.04,0.15,  0.70, 0.40,3.95,  1.05, 1.95,4.10,  0.50, 0.10,-0.80, -0.60, 0.40,-0.20),
+ (1.70, 2.90, -40, -46, 0.32,  0.62, 0.28,0.15,  0.04, 1.00,0.15,  0.55, 0.45,3.80,  1.15, 1.70,3.05,  0.50, 0.10,-0.80, -0.35, 0.45,-0.55),
+ (2.00, 2.95, -40, -42, 0.22,  0.48, 0.16,0.15,  0.06, 0.96,0.15,  0.50, 0.45,3.75,  0.55,-0.60,2.90,  0.50, 0.10,-0.80, -0.30, 0.20,-0.90),
+ (2.60, 3.05, -42, -42, 0.12,  0.36, 0.06,0.15,  0.20, 0.86,0.15,  0.50, 0.45,3.72,  0.45,-0.65,2.85,  0.50, 0.10,-0.80, -0.30, 0.20,-0.90)])
+def _p2b(s):
+    pelz,fd,sd,ln,ffl,fll,flz,ffr,flr,frz,gf,gl,gz,rf,rl,rz,ll,lf,lu,rl_,rf_,ru=_K2B(s); x,y=_pos2b(s)
+    F,L=_basis(fd); S=_basis(sd)[0]; up=nrm(F*ln+V(0,0,1)); pel=V(x,y,pelz); ch=pel+up*1.56
+    P_=lambda f_,l_,z_:V(x+F2H[0]*f_+L2H[0]*l_,y+F2H[1]*f_+L2H[1]*l_,z_)      # 포구 자리 기준(발이 땅에 붙어 있어도 미끄러지지 않는다)
+    if s<1.04: lt=_PQ.fly(s)
+    elif s<1.22: k=_ss((s-1.04)/.18); lt=_PQ.fly(1.04)*(1-k)+C1*k
+    else: lt=_throw_pos(s)
+    hd=ch+up*.42+F*.14
+    lk=nrm(lt-hd); wk=_ss((1.12-s)/.12)                                               # 공을 파고들 때 고개가 꺾여 묻히지 않게 앞쪽도 함께 본다
+    look=nrm(lk*(1-.45*wk)+nrm(F+V(0,0,-.55))*(.45*wk))
+    return dict(pel=pel,ch=ch,F=F,S=S,up=up,head=hd,look=look,fL=P_(ffl,fll,flz),fR=P_(ffr,flr,frz),G=P_(gf,gl,gz),R=P_(rf,rl,rz),poL=nrm(L*ll+F*lf+V(0,0,lu)),poR=nrm(L*rl_+F*rf_+V(0,0,ru)),poLegL=nrm(F+L*.55+V(0,0,.12)),poLegR=nrm(F-L*.55+V(0,0,.12)),t=-1)
+def _run2b(s):
+    x,y=_pos2b(s); T,toe=M3.run_pose(x,y,(float(R2B_DIR[0]),float(R2B_DIR[1])),11.5*s,1.0); return T
+def _mixT(Ta,Tb,k):
+    T={kk:(Ta[kk] if kk in Ta else Tb[kk])*(1-k)+Tb[kk]*k for kk in("pel","ch","F","S","up","head","look","fL","fR","G","R","poL","poR","poLegL","poLegR")}
+    for kk in("F","S","up","look","poL","poR","poLegL","poLegR"): T[kk]=nrm(T[kk])
+    T["t"]=-1.; return T
+def pose2B(s):
+    w=_ss((s-0.56)/0.30); Tf=_p2b(s)
+    if w<=0: return _run2b(s)
+    if w>=1: return Tf
+    return _mixT(_run2b(s),Tf,w)
+def _toe2b(s): return _toe(_basis(float(_K2B(s)[2]))[0])
+# 1루수: 베이스에 왼발을 붙이고 송구 쪽으로 몸을 뻗어 받는다
+# 값: pelz, 기울기, 왼발 f/l/z, 오른발 f/l/z, 글러브 f/l/z, 오른손 f/l/z, 글러브팔 꺾임방향(l,f,위), 오른팔 꺾임방향(l,f,위)
+_K1B=K([
+ (0.30, 3.00, 0.25, -1.50,0.30,0.15,  0.20,-0.30,0.15,  0.70, 0.32,3.35,  0.25,-0.55,2.90,  0.50, 0.05,-0.85, -0.35,-0.25,-0.88),
+ (1.00, 2.95, 0.30, -1.50,0.30,0.15,  0.22,-0.32,0.15,  0.75, 0.32,3.30,  0.28,-0.58,2.85,  0.50, 0.05,-0.85, -0.35,-0.25,-0.88),
+ (1.42, 2.86, 0.38, -1.50,0.30,0.15,  0.60,-0.32,0.30,  1.60, 0.32,3.30,  0.10,-0.75,2.80,  0.50, 0.05,-0.85, -0.35,-0.25,-0.88),
+ (1.62, 2.80, 0.42, -1.50,0.30,0.15,  1.36,-0.32,0.15,  2.30, 0.30,3.30, -0.45,-0.85,2.90,  0.50, 0.05,-0.85, -0.35,-0.30,-0.85),
+ (1.78, 2.72, 0.44, -1.50,0.30,0.15,  1.48,-0.30,0.15,  2.50, 0.30,3.30, -0.90,-1.05,3.00,  0.50, 0.05,-0.85, -0.35,-0.30,-0.85),
+ (1.86, 2.73, 0.45, -1.50,0.30,0.15,  1.48,-0.30,0.15,  2.48, 0.30,3.32, -0.95,-1.08,3.02,  0.50, 0.05,-0.85, -0.35,-0.30,-0.85),
+ (1.98, 2.79, 0.40, -1.50,0.30,0.15,  1.46,-0.30,0.15,  2.05, 0.30,3.60, -0.45,-0.85,2.95,  0.50, 0.05,-0.85, -0.35,-0.30,-0.85),
+ (2.10, 2.95, 0.28, -1.50,0.30,0.15,  1.20,-0.32,0.15,  1.25, 0.30,3.85,  0.00,-0.70,2.95,  0.50, 0.05,-0.85, -0.35,-0.25,-0.88),
+ (2.40, 3.05, 0.15, -1.50,0.30,0.15,  0.60,-0.32,0.15,  0.80, 0.32,3.55,  0.25,-0.58,2.95,  0.50, 0.05,-0.85, -0.35,-0.25,-0.88),
+ (3.05, 3.02, 0.10, -1.50,0.30,0.15,  0.35,-0.30,0.15,  0.65, 0.33,3.40,  0.28,-0.55,2.95,  0.50, 0.05,-0.85, -0.35,-0.25,-0.88)])
+def pose1B(s):
+    pelz,ln,ffl,fll,flz,ffr,flr,frz,gf,gl,gz,rf,rl,rz,ll,lf,lu,rl_,rf_,ru=_K1B(s)
+    F,L=F1B,L1B; up=nrm(F*ln+V(0,0,1)); pel=V(P1A[0],P1A[1],pelz); ch=pel+up*1.56
+    W_=lambda f_,l_,z_:V(pel[0]+F[0]*f_+L[0]*l_,pel[1]+F[1]*f_+L[1]*l_,z_)
+    if s<S_REL: lt=_PQ.fly(s)
+    elif s<S_C1B: lt=_throw_pos(s)
+    elif s<2.05: lt=C1
+    else:
+        k=_ss((s-2.05)/.25); rx,ry=runner_xy(s); lt=C1*(1-k)+V(rx,ry,4.6)*k
+    hd=ch+up*.42+F*.14
+    return dict(pel=pel,ch=ch,F=F,S=F,up=up,head=hd,look=nrm(lt-hd),fL=W_(ffl,fll,flz),fR=W_(ffr,flr,frz),G=W_(gf,gl,gz),R=W_(rf,rl,rz),poL=nrm(L*ll+F*lf+V(0,0,lu)),poR=nrm(L*rl_+F*rf_+V(0,0,ru)),poLegL=nrm(F+L*.45+V(0,0,.10)),poLegR=nrm(F-L*.45+V(0,0,.10)),t=-1)
+
+# 타자 주자 김도영: 홈 → 1루 전력 질주
+def _run_d(s): s=max(0.,s); return 29.5*(s-0.55*(1-math.exp(-s/0.55)))
+def runner_xy(s):
+    u=min(1.,_run_d(s)/90.0); off=2.8*_ss((u-0.45)/0.25); return 63.64*u+0.7071*off,63.64*u-0.7071*off
+def runner_T(s):
+    x,y=runner_xy(s); return M3.run_pose(x,y,(1.,1.),10.5*s+0.5,1.0)[0]
+if M3:
+    SM2B=M3.Smooth(MP,pose2B,(float(F2H[0]),float(F2H[1]),0.),a=0.05,b=3.10)
+    SM1B=M3.Smooth(MP,pose1B,(float(F1B[0]),float(F1B[1]),0.),a=0.05,b=3.10)
+_ST_CTX=[(-22.,124.),(-60.,86.)]                                       # 유격수·3루수(서서 보는 자세)
+def _toe(F): return (float(F[0]),float(F[1]),0.)
+def ball2b(s):                                                         # 2루수가 잡은 뒤 손→송구로 이어지는 공 위치
+    if s<=1.10: return SM2B(s)["G"]
+    if s<=1.24:
+        k=_ss((s-1.10)/.14); T=SM2B(s); return T["G"]*(1-k)+T["R"]*k
+    if s<=S_REL: return SM2B(s)["R"]
+    return _throw_pos(s)
+def _men3(A,cam,items):
+    for T,toe,mdl,rule in sorted(items,key=lambda m:-cam.to(m[0]["pel"])[2]):
+        M3.man(A,cam,mdl,T,toe,rule,glove=(mdl is MP))
+def _trail(A,cam,fn,g,n=14,dg=.012,col=(255,226,120),w=7):
+    pr=None
+    for i in range(n,0,-1):
+        s_=g-i*dg
+        if s_<0: continue
+        x,y,k,z=cam.pj(fn(s_))
+        if z<.6: continue
+        if pr is not None: A.poly([pr,(x,y)],col,.5*(1-i/n)+.12,w*(1-i/n*.7))
+        pr=(x,y)
+def _ttrail(A,cam,g,n=24):
+    pts=[cam.pj(_throw_pos(S_REL+(min(g,S_C1B)-S_REL)*i/n)) for i in range(n+1)]; pts=[(p[0],p[1]) for p in pts if p[3]>1]
+    for i in range(1,len(pts)): A.poly([pts[i-1],pts[i]],(255,226,120),.3+.55*i/len(pts),7)
+def _ball(d,cam,P,rmin=12,mult=1.6):
+    x,y,k,z=cam.pj(P)
+    if z>.5: ball(d,x,y,max(rmin,.121*k*mult))
+def _ctx(it):
+    for x,y in _ST_CTX:
+        d=nrm(V(-x,-y,0)); it.append((M3.run_pose(x,y,(float(d[0]),float(d[1])),0.,0.)[0],(float(d[0]),float(d[1]),0.),MP,RP))
+    return it
+def _shot1(q,tau):
+    s=play_s(tau)
+    if tau<0.95: cam=Cam((20.0,44.0,13.0),(27.0,94.0,1.8),f=1900,cy=1260); far=400      # ①-1 타구가 내야로 굴러온다
+    else: cam=Cam((20.0,70.0,11.5),(27.0,96.5,2.3),f=1720+200*_ss((tau-0.95)/0.55),cy=1210); far=400   # ①-2 포구 클로즈업
+    bg=world(cam,far)
+    it=[(SM2B(s),_toe2b(s),MP,RP),(SM1B(s),_toe(F1B),MP,RP)]; _ctx(it)
+    def men(A):
+        _trail(A,cam,q.fly,s,n=18,dg=.010)
+        _men3(A,cam,it)
+    im=compose(bg,cam,[men]); d=ImageDraw.Draw(im)
+    if s<0.99: _ball(d,cam,q.fly(s),12,1.7)
+    elif s<=1.10: _ball(d,cam,ball2b(s),11,1.6)
+    card(im,q.o,0.5+tau); head(d,2,q.o,"내야 포구",True)
+    return im
+def _shot2(q,tau):
+    s=play_s(tau); w=_ss((s-1.14)/0.46); tg=BP*(1-w)+C1*w; tg=V(tg[0],tg[1],2.6)
+    cam=Cam((8.0,-42.0,30.0),tg,f=2450,cy=1040); bg=world(cam,400)
+    it=[(SM2B(s),_toe2b(s),MP,RP),(SM1B(s),_toe(F1B),MP,RP),(runner_T(s),(0.7,0.7,0.),MB,None)]; _ctx(it)
+    def men(A):
+        if s>S_REL: _ttrail(A,cam,s)
+        elif s<=1.0: _trail(A,cam,q.fly,s,n=18,dg=.010)
+        _men3(A,cam,it)
+    im=compose(bg,cam,[men]); d=ImageDraw.Draw(im)
+    if s<=S_C1B: _ball(d,cam,ball2b(s),13,1.6)
+    head(d,2,q.o,"1루 송구",True)
+    if tau>T_REL:
+        u=tau-T_REL; text(d,(W/2,1560),"1루로 송구!",int(64*(1+.6*(1-ease(u/.16)))),YEL,sh=True)
+    return im
+def _shot3(q,tau):
+    s=play_s(tau); cam=Cam((88.0,92.0,10.0),(50.0,52.0,3.0),f=1700,cy=760); bg=world(cam,150)
+    it=[(SM2B(s),_toe2b(s),MP,RP),(SM1B(s),_toe(F1B),MP,RP),(runner_T(s),(0.7,0.7,0.),MB,None)]
+    def men(A):
+        if s<=S_C1B+0.02: _ttrail(A,cam,min(s,S_C1B))
+        _men3(A,cam,it)
+    im=compose(bg,cam,[men]); d=ImageDraw.Draw(im)
+    if s<S_C1B: _ball(d,cam,_throw_pos(s),14,1.6)
+    head(d,2,q.o,"1루 포구",True)
+    if tau>=T_C1B:
+        w=tau-T_C1B; text(d,(W/2,1230),"아웃!",int(220*(1+.8*(1-ease(w/.16)))),RED,sh=True)
+        if w>.25: text(d,(W/2,1400),"1루 송구 → 아웃!",56,WHITE,sh=True)
+        if w>.45: text(d,(W/2,1510),ONCE,42,CYAN,sh=True)
+    return im
+def s_play(q,tau):
+    if tau<T_S2: return _shot1(q,tau)
+    if tau<T_S3: return _shot2(q,tau)
+    return _shot3(q,tau)
+
 def frame(t):
     if t<VS: im=versus(t)
     elif t<VS+ZN: im=s_zone(t-VS)
@@ -374,7 +550,11 @@ def audio(path,sr=44100):
         w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6+(RUN+CW if i==N-1 else 0) if r=="안타" else .6),0)*1.1),0)
         if i==N-1 and NB:
             for j in range(1,NB): add(b+ck.rn+(RUN-.9)*j/(NB-1),.35*boom)
-        if ck.ub: say(b+(ck.rn+RUN-.85 if NB in(2,3) else ck.ub+3.35),"homerun" if o.get("안타종류")=="홈런" else "safe" if r=="안타" else "out")
+        if ck.ub:
+            if i==N-1 and r=="땅볼 아웃":
+                t0=b+ck.ub; add(t0+T_C2B,1.0*mitt); add(t0+T_C2B,.35*boom); add(t0+T_REL-.10,.55*wh); add(t0+T_C1B,1.1*mitt); add(t0+T_C1B,.35*boom); say(t0+T_C1B+.12,"out")
+                w2=tt-(t0+T_C1B+.1); env+=np.where(w2>0,.24*np.minimum(1,w2/.35)*np.exp(-np.maximum(w2-2.4,0)*1.1),0)
+            else: say(b+(ck.rn+RUN-.85 if NB in(2,3) else ck.ub+3.35),"homerun" if o.get("안타종류")=="홈런" else "safe" if r=="안타" else "out")
     add(ST_[-1]+HW+1.2,.8*boom); add(ST_[-1]+HW+FN+.1,.5*boom); w=wave.open(path,"wb"); w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr); duck=np.convolve(duck,np.ones(3000)/3000,"same"); z=np.tanh(y+c*env*1.5)*.6*duck+vo*.92; z=z/max(1,abs(z).max()/.97); w.writeframes((z*32767).astype("<i2").tobytes()); w.close()
 if __name__=="__main__":
     print("길이",round(DUR,1),"초 | 공",N,"개 |",DR["최종결과"])

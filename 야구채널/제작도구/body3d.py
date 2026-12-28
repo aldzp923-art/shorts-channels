@@ -47,7 +47,7 @@ class Batter:
         if t<=-.05: H=HND(t)
         elif t<=0: u=(t+.05)/.05; H=HND(-.05)*(1-u)+s.hc*u
         else: H=s.hc+AFT(t)
-        ph,ps=YP(t); T=torso(PEL(t),ph,ps,(-.16,.03 if t<-.1 else -.10,1)); T.update(H=H,B=B,fR=FTR(t),fL=V(3.15,-1.15,.15 if t<-.1 else min(.45,.15+(t+.1)*3)),t=t); T["head"]=T["ch"]+V(-.12,.12 if t<0 else .05,.72); T["look"]=nrm(V(-.55,1,-.05 if t<-.1 else -.35)); return T
+        ph,ps=YP(t); T=torso(PEL(t),ph,ps,(-.16,.03 if t<-.1 else -.10,1)); T.update(H=H,B=B,fR=FTR(t),fL=V(3.15,-1.15,.15 if t<-.1 else min(.45,.15+(t+.1)*3)),t=t); T["head"]=T["ch"]+V(-.12,.12 if t<0 else .05,.72); T["look"]=nrm(V(-.55,1,-.05 if t<-.1 else -.35)); ls=V(-T["S"][1],T["S"][0],0); T["poL"]=nrm(V(0,0,-1)+ls*.34-T["F"]*.04); T["poR"]=nrm(V(0,0,-1)-ls*.10+T["F"]*.16); return T
     def tip(s,t): q=s.pose(t); return q["H"]+q["B"]*2.75
 # ---------- 투수(우투) : 시간 0 = 공을 놓는 순간 ----------
 class Pitcher:
