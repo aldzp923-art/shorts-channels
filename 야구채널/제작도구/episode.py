@@ -50,10 +50,12 @@ def P_bat(q,t):                            # 관절이 이어지게 다듬은 �
     k=("b",id(q))
     if k not in _sm: _sm[k]=M3.Smooth(MBm,q.bat,RED_KIT["toe"])
     return _sm[k](t)
+def tuck(T,t):                             # 글러브가 어깨에 너무 붙어 팔꿈치가 튀지 않게 던진 뒤 가슴 앞으로 뺀다
+    g=lambda x:min(1,max(0,x))**2*(3-2*min(1,max(0,x))); T["G"]=T["G"]+V(.3,-.8,-.55)*g((t+.22)/.22)*(1-g((t-.45)/.5)); return T
 def P_pit(q,t):
     if not M3: return q.pt.pose(t)
     k=("p",id(q))
-    if k not in _sm: _sm[k]=M3.Smooth(MP,q.pt.pose,PKIT["toe"])
+    if k not in _sm: _sm[k]=M3.Smooth(MP,lambda s:tuck(q.pt.pose(s),s),PKIT["toe"])
     return _sm[k](t)
 def d_bat(A,cam,T):                        # 타석의 타자
     if M3: M3.man(A,cam,MBm,T,RED_KIT["toe"],RB,wm=MX<0)

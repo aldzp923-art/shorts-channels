@@ -127,13 +127,13 @@ class Model:
         for sd,c in(("Left","L"),("Right","R")):
             h=ap(O["Hips"],R[sd+"UpLeg"]); ft=T["f"+c]; ah=R[sd+"Foot"][2]*g; an=V(ft[0],ft[1],ft[2]-.15+ah); po=T["F"]*1.+nrm(ft-h)*.05+V(0,0,.1); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.05 for x,y in(("UpLeg","Leg"),("Leg","Foot"))]
             te=nrm(V(*toe)); lift=min(1,max(0,(ft[2]-.25)/.9)); back=-.35*nrm(V(te[0],te[1],0)); an=an-te*.12
-            hx=hinge(T,sd+"UpLeg",an-h,po); kn=ik(h,an,l1,l2,np.cross(nrm(an-h),hx)); limb(sd+"UpLeg",sd+"Leg",sd+"Foot",h,kn,an,hx,V(0,1,0)); sn=nrm(an-kn); tp=te-sn*(te@sn); td=nrm(te*(1-lift)+nrm(tp)*lift+V(0,0,-.35)*lift) if np.linalg.norm(tp)>.05 else te
-            rd=R[sd+"ToeBase"]-R[sd+"Foot"]; rd=V(rd[0],rd[1],0); O[sd+"Foot"]=M_(fr(td,UPv),fr(rd,UPv),(g,g,g),an,R[sd+"Foot"]); O[sd+"ToeBase"]=O[sd+"Toe_end"]=O[sd+"Foot"]
+            hx=hinge(T,sd+"UpLeg",an-h,po); kn=ik(h,an,l1,l2,np.cross(nrm(an-h),hx)); limb(sd+"UpLeg",sd+"Leg",sd+"Foot",h,kn,an,hx,V(0,1,0)); sn=nrm(an-kn); td=nrm(te*(1-lift)+nrm(np.cross(sn,hx)+sn*.45)*lift*1.6)      # 발을 들면 발끝이 정강이를 따라 자연스럽게 처진다
+            rd=R[sd+"ToeBase"]-R[sd+"Foot"]; rd=V(rd[0],rd[1],0); O[sd+"Foot"]=M_(fr(td,UPv*(1.05-lift)-np.cross(hx,td)*lift),fr(rd,UPv),(g,g,g),an,R[sd+"Foot"]); O[sd+"ToeBase"]=O[sd+"Toe_end"]=O[sd+"Foot"]
             # 팔
             sh=ap(O["Spine"],R[sd+"Arm"]); d,f,n=s.hand[sd]; Hr=fr(d,f); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.08 for x,y in(("Arm","ForeArm"),("ForeArm","Hand"))]; gp=s.grip[sd]*g
             if "H" in T:
-                B=T["B"]; tg=T["H"]+(B*.24 if c=="L" else -B*.1); po=V(.4,-.6,-1) if c=="L" else V(-.3,.5,-1); dd=nrm(tg-sh)
-                for _ in range(3): Rt=fr(np.cross(np.cross(B,dd),B),B); wr=tg-Rt@(Hr.T@gp); hx=hinge(T,sd+"Arm",wr-sh,po); el=ik(sh,wr,l1,l2,np.cross(nrm(wr-sh),hx)); dd=nrm(wr-el)
+                it=8; B=T["B"]; tg=T["H"]+(B*.24 if c=="L" else -B*.1); po=V(.4,-.6,-1) if c=="L" else V(-.3,.5,-1); dd=nrm(tg-sh)
+                for _ in range(it): Rt=fr(np.cross(np.cross(B,dd),B),B); wr=tg-Rt@(Hr.T@gp); hx=hinge(T,sd+"Arm",wr-sh,po); el=ik(sh,wr,l1,l2,np.cross(nrm(wr-sh),hx)); dd=nrm(dd+nrm(wr-el))
             else:
                 tg=T["R" if c=="R" else "G"]; po=T.get("po"+c); po=po if po is not None else ((V(-.8,.4,-.5) if T["t"]>-.4 else V(-.3,.3,-1)) if c=="R" else V(.5,-.2,-1)); dd=nrm(tg-sh)
                 for _ in range(3): wr=tg-dd*np.linalg.norm(gp)*.9; hx=hinge(T,sd+"Arm",wr-sh,po); el=ik(sh,wr,l1,l2,np.cross(nrm(wr-sh),hx)); dd=nrm(wr-el)
