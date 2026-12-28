@@ -28,7 +28,7 @@ description: 야구 채널 「오늘의 대결」 한 타석 쇼츠(투수·타�
 - 새 선수 얼굴은 정사각형 캐릭터 그림으로 만든다. 크레딧이 들면 David에게 먼저 묻는다. 구단 로고는 넣지 않는다.
 
 ## 2. 준비 (처음 한 번)
-- `pip install numpy pillow scipy opencv-python-headless cairocffi soundfile`, 그리고 `ffmpeg`.
+- `pip install numpy pillow scipy opencv-python-headless cairocffi soundfile numba`, 그리고 `ffmpeg`.
 - 굵은 한글 글꼴: Noto Sans CJK Black을 설치하거나 `공통도구/fonts/`에 두거나 환경변수 `BASEBALL_FONT`에 경로를 넣는다.
 - 리눅스에서 확인했다. 윈도우는 시험하지 않았다. `cairo` 오류가 나면 리눅스 샌드박스에서 만든다.
 
@@ -60,6 +60,7 @@ python3 episode.py ../편/2026-12-28_구자욱.json 구자욱_vs_미시오로스
 ## 편 설정에서 피클이 바꿔도 되는 칸
 | 칸 | 내용 |
 |---|---|
+| `타자.스윙폼` | 선수별 스윙폼 파일 경로(없으면 기본 스윙). `swing_sheet.py`로 확인한다 |
 | `투수.사진`, `타자.사진` | `assets/` 안의 파일 이름 |
 | `투수.유니폼`, `타자.유니폼` | `jersey`, `pants`, `cap` 색 `[빨강, 초록, 파랑]` |
 | `문구` | David가 승인한 글로만 바꾼다 |
