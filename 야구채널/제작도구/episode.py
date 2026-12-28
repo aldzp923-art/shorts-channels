@@ -12,6 +12,8 @@ from body3d import *
 from traj import Path
 import traj
 HERE=os.path.dirname(os.path.abspath(__file__)); EPF=os.path.abspath(A0[1]); E=json.load(open(EPF,encoding="utf-8")); _d=json.load(open(os.path.join(os.path.dirname(EPF),E["추첨파일"]),encoding="utf-8")); DR,PROB=_d["추첨"],_d["예상확률"]; PT=DR["투구"]
+if E["타자"].get("스윙폼"):                   # 선수별 스윙폼. 공 궤적·타구·확률은 바뀌지 않는다
+    import body3d; body3d.swing_set(json.load(open(os.path.join(os.path.dirname(EPF),E["타자"]["스윙폼"]),encoding="utf-8"))); AZ=body3d.AZ
 KEYK=dict(포심="FF",커터="FC",커브="CU",슬라이더="SL",체인지업="FF"); EASY=dict(포심="직구"); CD=U.Cards(E); versus,how=CD.versus,CD.how; MSG=E["문구"]; HZ=E.get("히트존")
 RH=E["타자"]["손"]=="우"; MX=-1 if RH else 1               # 우타자는 좌타자 몸을 좌우로 뒤집어 쓴다
 KIT=dict(RED_KIT,**{k:tuple(v) for k,v in E["타자"].get("유니폼",{}).items()}); PKIT=dict(CREAM,**{k:tuple(v) for k,v in E["투수"].get("유니폼",{}).items()})

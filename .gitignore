@@ -41,3 +41,9 @@ __pycache__/
 !야구채널/assets/stadium_pitch.jpg
 !야구채널/assets/koojawook_avatar.jpg
 !야구채널/assets/misiorowski_avatar.jpg
+
+# 야구 3D 재료 4개만 예외로 올린다 (2026-12-28 David 요청)
+!야구채널/assets/3d/batter.glb
+!야구채널/assets/3d/pitcher.glb
+!야구채널/assets/3d/stands.jpg
+!야구채널/assets/3d/crowd.mp4

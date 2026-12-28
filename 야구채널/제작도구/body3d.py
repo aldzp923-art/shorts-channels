@@ -23,6 +23,19 @@ AFT=K([(0,0,0,0),(.03,.45,.45,.05),(.08,1.1,.35,.6),(.18,1.75,-.5,1.35),(.35,1.8
 YP=K([(-1.2,182,184),(-.5,190,196),(-.20,184,196),(-.12,160,184),(-.05,122,146),(0,98,116),(.05,82,88),(.15,66,50),(.35,58,30),(.8,58,28)])
 PEL=K([(-1.2,3.35,-.1,3.05),(-.5,3.35,-.45,3.05),(-.20,3.3,.05,2.95),(-.05,3.25,.45,2.9),(0,3.25,.55,2.92),(.3,3.25,.7,3.0),(.8,3.25,.7,3.0)])
 FTR=K([(-1.2,3.05,.95,.15),(-.62,3.0,.9,.2),(-.42,3.0,.85,1.0),(-.24,2.95,1.75,.15),(.8,2.95,1.75,.15)])
+SW_KEYS=dict(배트="AZ",손="HND",따라돌기="AFT",몸통="YP",골반="PEL",앞발="FTR"); SW_WID=dict(배트=2,손=3,따라돌기=3,몸통=2,골반=3,앞발=3)
+def swing_set(d):
+    """선수별 스윙폼(데이터/스윙폼_*.json)을 넣는다. 공이 맞는 순간(-0.05~0.05초)의 배트는 타격 계산에 쓰이므로 바꿀 수 없다"""
+    for k,v in d.items():
+        if k not in SW_KEYS: continue
+        t=[r[0] for r in v]; old=globals()[SW_KEYS[k]]
+        if any(len(r)!=SW_WID[k]+1 or any(x is None for x in r) for r in v): raise SystemExit(f"[스윙폼] {k}: 칸 수가 {SW_WID[k]+1}개가 아니거나 빈칸이 있다. 모르는 값은 기본값을 그대로 둔다")
+        if any(b<=a for a,b in zip(t,t[1:])): raise SystemExit(f"[스윙폼] {k}: 시각이 앞에서 뒤로 커져야 한다")
+        if t[0]>old.a or t[-1]<old.b: raise SystemExit(f"[스윙폼] {k}: {old.a}초부터 {old.b}초까지 모두 있어야 한다")
+        new=K(v)
+        if k=="배트" and max(np.abs(new(x)-old(x)).max() for x in np.arange(-.05,.0501,.005))>3: raise SystemExit("[스윙폼] 배트: -0.05초부터 0.05초까지는 기본값을 그대로 둬야 한다")
+        if k in("손","따라돌기") and np.abs(new(0.)).max()>1e-6: raise SystemExit(f"[스윙폼] {k}: 0초 줄은 0, 0, 0 이어야 한다")
+        globals()[SW_KEYS[k]]=new
 class Batter:
     def __init__(s,barrel=(-.1,1.9,2.6),scale=1.,swing=True):   # barrel: 0초에 배트 중심이 있을 자리
         s.sc,s.sw=scale,swing; a,e=AZ(0); s.hc=V(*barrel)-s.bd(a,e)*2.25
