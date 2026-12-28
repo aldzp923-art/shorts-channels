@@ -126,7 +126,7 @@ class Model:
             for x,y,p,q in((n1,n2,a,m),(n2,n3,m,b)): O[x]=M_(fr(q-p,h),fr(R[y]-R[x],rh),(np.linalg.norm(q-p)/np.linalg.norm(R[y]-R[x]),g,g),p,R[x])
         for sd,c in(("Left","L"),("Right","R")):
             h=ap(O["Hips"],R[sd+"UpLeg"]); ft=T["f"+c]; ah=R[sd+"Foot"][2]*g; an=V(ft[0],ft[1],ft[2]-.15+ah); po=T["F"]*1.+nrm(ft-h)*.05+V(0,0,.1); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.05 for x,y in(("UpLeg","Leg"),("Leg","Foot"))]
-            te=nrm(V(*toe)); lift=min(1,max(0,(ft[2]-.25)/.9)); back=-.35*nrm(V(te[0],te[1],0)); an=an-te*.12
+            te=nrm(V(*toe)); lift=min(1,max(0,(ft[2]-.15)/1.25)); lift=lift*lift*(3-2*lift); back=-.35*nrm(V(te[0],te[1],0)); an=an-te*.12
             hx=hinge(T,sd+"UpLeg",an-h,po); kn=ik(h,an,l1,l2,np.cross(nrm(an-h),hx)); limb(sd+"UpLeg",sd+"Leg",sd+"Foot",h,kn,an,hx,V(0,1,0)); sn=nrm(an-kn); td=nrm(te*(1-lift)+nrm(np.cross(sn,hx)+sn*.45)*lift*1.6)      # 발을 들면 발끝이 정강이를 따라 자연스럽게 처진다
             rd=R[sd+"ToeBase"]-R[sd+"Foot"]; rd=V(rd[0],rd[1],0); O[sd+"Foot"]=M_(fr(td,np.cross(np.cross(te,UPv),td)),fr(rd,UPv),(g,g,g),an,R[sd+"Foot"]); O[sd+"ToeBase"]=O[sd+"Toe_end"]=O[sd+"Foot"]
             # 팔
