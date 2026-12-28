@@ -9,7 +9,10 @@ def A(n,alt):
     return Image.open(os.path.join(R.ASSETS,n))
 def cover(im,w,h):
     s=max(w/im.width,h/im.height); im=im.resize((round(im.width*s),round(im.height*s)),Image.LANCZOS); x=(im.width-w)//2; return im.crop((x,0,x+w,h))
-STAD=cover(A("stadium_pitch.jpg","stadium_bg2.png").convert("RGB"),W,H); g=Image.new("L",(1,H)); g.putdata([int(120*max(0,1-y/640)+190*max(0,min(1,(y-1660)/80))) for y in range(H)]); BG=Image.composite(Image.new("RGB",(W,H),(6,10,22)),STAD,g.resize((W,H)))
+STAD=cover(A("stadium_pitch.jpg","stadium_bg2.png").convert("RGB"),W,H); D3=os.environ.get("BASEBALL_3D") or os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","assets","3d"); STANDS=os.path.join(D3,"stands.jpg")
+if os.path.isfile(STANDS):                 # 선명한 관중석으로 위쪽을 바꾼다
+    _s=Image.open(STANDS).convert("RGB"); _k=.3; _s=_s.resize((int(_s.width*_k),int(_s.height*_k)),Image.LANCZOS); _x=(_s.width-W)//2; _t=Image.new("RGB",(W,545),_s.getpixel((_s.width//2,2))); _t.paste(_s.crop((_x,max(0,_s.height-545),_x+W,_s.height)),(0,max(0,545-_s.height))); STAD.paste(_t,(0,0))
+g=Image.new("L",(1,H)); g.putdata([int(120*max(0,1-y/640)+190*max(0,min(1,(y-1660)/80))) for y in range(H)]); BG=Image.composite(Image.new("RGB",(W,H),(6,10,22)),STAD,g.resize((W,H)))
 def avatar(n,alt,bg):                      # 투명 배경 그림이면 색을 깔아 정사각형으로
     im=A(n,alt).convert("RGBA"); s=max(im.size); o=Image.new("RGBA",(s,s),bg+(255,)); o.alpha_composite(im,((s-im.width)//2,s-im.height)); return o.convert("RGB").resize((1080,1080),Image.LANCZOS)
 def circ(im,s,col):

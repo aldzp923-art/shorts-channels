@@ -35,13 +35,42 @@ def ground():
     cv2.fillPoly(im,[np.array([px(-.71,1.417),px(.71,1.417),px(.71,.71),px(0,0),px(-.71,.71)])],(250,250,250)); cv2.rectangle(im,px(-1,60.2),px(1,60.8),(250,250,250),-1)
     for b in((63.6,63.6),(0,127.3),(-63.6,63.6)): cv2.rectangle(im,px(b[0]-.9,b[1]-.9),px(b[0]+.9,b[1]+.9),(250,250,250),-1)
     return im
-GR=ground(); _p=cv2.cvtColor(np.array(U.STAD),cv2.COLOR_RGB2BGR)[0:545]; _p=np.clip(_p*.9,0,255).astype(np.uint8); PANO=np.hstack([_p,_p[:,::-1]]*2); PH,PW=PANO.shape[:2]
-def world(cam,far):                       # far: 담장까지 거리(ft)
-    F=cam.R[2]; q=2; w,h=W//q,H//q; u=(np.arange(w)*q-cam.cx)/cam.f; v=-(np.arange(h)*q-cam.cy)/cam.f; U,VV=np.meshgrid(u,v); d=U[...,None]*cam.R[0]+VV[...,None]*cam.R[1]+F; az=np.arctan2(d[...,0],d[...,1]); el=np.arctan2(d[...,2],np.hypot(d[...,0],d[...,1])); e0=-math.atan(cam.p[2]/far)
-    mx=((az*1757*.8)%PW).astype(np.float32); my=(PH-1-(el-e0)*1757*.8*(400/far)**.0).astype(np.float32); im=cv2.remap(PANO,mx,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LINEAR)
+GR=ground(); _p=cv2.cvtColor(np.array(U.STAD),cv2.COLOR_RGB2BGR)[0:545]; _p=np.clip(_p*.9,0,255).astype(np.uint8); PANO=np.hstack([_p,_p[:,::-1]]*2); PX=1757*.8
+if os.path.isfile(U.STANDS): _p=cv2.imread(U.STANDS); PANO=np.hstack([_p,_p[:,::-1]]); PX=PANO.shape[1]*3/(2*math.pi)   # 한 바퀴에 세 번 이어 붙인다
+PH,PW=PANO.shape[:2]; PANO=np.hstack([PANO,PANO[:,:4]]); SKY=np.percentile(PANO[:40].reshape(-1,3),35,axis=0) if PX>2000 else None
+# ---------- 3D 선수 (assets/3d 에 모델이 있을 때만) ----------
+M3=None
+if all(os.path.isfile(os.path.join(U.D3,f)) for f in("batter.glb","pitcher.glb")):
+    import mesh3d as M3; MB=M3.Model(os.path.join(U.D3,"batter.glb"),1.06); MBm=MB.mirror(); MP=M3.Model(os.path.join(U.D3,"pitcher.glb"),1.0,(0,2),skin=1.45)
+    same=lambda k,d:all(tuple(k[q])==tuple(d[q]) for q in("jersey","pants","cap")); RB=None if same(KIT,RED_KIT) else ((("red",KIT["jersey"]),),(("white",KIT["pants"]),("red",KIT["jersey"])),(("red",KIT["cap"]),)); RP=None if same(PKIT,CREAM) else ((("cream",PKIT["jersey"]),),(("cream",PKIT["pants"]),),(("navy",PKIT["cap"]),))
+    RU=((("red",(46,50,62)),),(("white",(104,108,120)),("red",(30,32,40))),(("red",(26,28,36)),)); RC=((("cream",(38,56,112)),),(("cream",PKIT["pants"]),),(("navy",(34,46,96)),))
+def d_bat(A,cam,T):                        # 타석의 타자
+    if M3: M3.man(A,cam,MBm,T,RED_KIT["toe"],RB,wm=MX<0)
+    else: A.shadow(cam,(3.1*MX,.4,0),1.,1.55,.38); draw(A,cam,bparts(T))
+def d_pit(A,cam,T,only=None):
+    if M3: M3.man(A,cam,MP,T,PKIT["toe"],RP,only=only,shadow=only is None,glove=True)
+    else: A.shadow(cam,(0,58,0),2.2,1.6,.3); draw(A,cam,parts(T,PKIT))
+def d_back(A,cam):                         # 주심과 포수
+    if M3: M3.man(A,cam,MB,UM,(0,1,0),RU); M3.man(A,cam,MP,CR,(0,1,0),RC,glove=True)
+    else: A.shadow(cam,(0,-5,0),3,2,.35); draw(A,cam,parts(UM,BLK)); draw(A,cam,parts(CR,GEAR))
+def d_run(A,cam,x,y,f,ph,amp=1.,team="B"): # 뛰거나 서 있는 선수
+    T,to=M3.run_pose(x,y,f,ph,amp); M3.man(A,cam,(MB if RH else MBm) if team=="B" else MP,T,to,RB if team=="B" else RP,glove=team!="B")
+_PL={1:PANO}
+def _lod(l):                               # 멀리 볼 때 반짝거리지 않게 줄여 둔 그림
+    q=1
+    while l>q*1.5 and q<8: q*=2
+    if q not in _PL: _PL[q]=cv2.resize(PANO,None,fx=1/q,fy=1/q,interpolation=cv2.INTER_AREA)
+    return _PL[q]
+def world(cam,far,near=False):                       # far: 담장까지 거리(ft)
+    F=cam.R[2]; q=2; kp=1/3 if near and PX>2000 else 1; w,h=W//q,H//q; u=(np.arange(w)*q-cam.cx)/cam.f; v=-(np.arange(h)*q-cam.cy)/cam.f; U,VV=np.meshgrid(u,v); d=U[...,None]*cam.R[0]+VV[...,None]*cam.R[1]+F; az=np.arctan2(d[...,0],d[...,1]); el=np.arctan2(d[...,2],np.hypot(d[...,0],d[...,1])); e0=-math.atan(cam.p[2]/far)
+    mx=(az*PX*kp+(PW/4 if PX>2000 else 0)).astype(np.float32); my=(PH-1-(el-e0)*PX*kp).astype(np.float32)
+    if PX<2000: im=cv2.remap(PANO,mx%PW,my,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); im=cv2.resize(im,(W,H),interpolation=cv2.INTER_LINEAR)
+    else:                                  # 원래 해상도로 뽑고, 그림 위쪽은 밤하늘 색으로 잇는다
+        a0=float(mx[h//2,w//2]); mx=(mx-a0+PX*kp*math.pi)%(2*math.pi*PX*kp)-PX*kp*math.pi+a0; mx=cv2.resize(mx,(W,H),interpolation=cv2.INTER_LINEAR)%PW; my=cv2.resize(my,(W,H),interpolation=cv2.INTER_LINEAR); lod=PX*kp/cam.f; src=_lod(lod); sc=src.shape[0]/PH; im=cv2.remap(src,mx*sc,my*sc,cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE); k=np.clip((110-my)/260,0,1)[...,None]; im=(im*(1-k)+SKY*k).astype(np.uint8)
+        if kp<1: im=cv2.GaussianBlur(im,(0,0),4.5)     # 가까운 뒤쪽 관중석은 초점 밖으로
     Hm=np.array([[1/S,0,X0],[0,1/S,Y0],[0,0,1]],float); K3=np.array([[cam.f,0,cam.cx],[0,-cam.f,cam.cy],[0,0,1]],float); G=np.column_stack([cam.R[:,0],cam.R[:,1],-cam.R@cam.p]); M=K3@G@Hm
     # 카메라 뒤쪽 바닥이 접히지 않게 지평선 아래만 쓴다
-    g=cv2.warpPerspective(GR,M,(W,H),flags=cv2.INTER_LINEAR); mk=cv2.resize((el<e0).astype(np.uint8)*255,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]/255.; im=(im*(1-mk)+g*mk).astype(np.uint8); return im
+    g=cv2.warpPerspective(GR,M,(W,H),flags=cv2.INTER_LINEAR,borderValue=(60,92,150)); mk=cv2.resize((el<e0).astype(np.uint8)*255,(W,H),interpolation=cv2.INTER_LINEAR)[...,None]/255.; im=(im*(1-mk)+g*mk).astype(np.uint8); return im
 _w={}
 def wcache(key,cam,far):
     if key not in _w: _w[key]=world(cam,far)
@@ -85,7 +114,8 @@ class Clock:                              # 영상 시간 -> 경기 시간
     def __call__(s,u): return float(np.interp(u,s.x,s.y))
 INP=PT[-1]["결과"] in("안타","땅볼 아웃","뜬공 아웃"); CK_=[Clock(q,i==N-1,i==N-1 and INP) for i,q in enumerate(SH)]
 NB={"2루타":2,"3루타":3,"홈런":4}.get(PT[-1].get("안타종류"),0); RUN={0:0,2:3.6,3:5.6,4:8.2}[NB]      # 2루타 이상이면 1루를 지나 끝까지 뛰는 장면을 붙인다
-if NB: CK_[-1].rn=CK_[-1].ub+4.3; CK_[-1].dur=CK_[-1].rn+RUN
+CROWD=os.path.join(U.D3,"crowd.mp4"); CW=2.4 if NB==4 and os.path.isfile(CROWD) else 0
+if NB: CK_[-1].cw=CK_[-1].ub+4.1; CK_[-1].rn=CK_[-1].ub+4.3+CW; CK_[-1].dur=CK_[-1].rn+RUN
 PICK=E.get("결말")=="지정"; ONCE="확률로 뽑지 않고 직접 정한 결말이에요" if PICK else "확률대로 딱 한 번 뽑은 결과예요"
 VS,ZN,HW,FN,MT=2.8,(4.2 if HZ else 0),5.4,4.4,(8.0 if E.get("지표화면",True) else 0); ST_=[VS+ZN]
 for c in CK_: ST_.append(ST_[-1]+c.dur)
@@ -111,8 +141,8 @@ def compose(bg,cam,layers,after=None):
     A.s.flush(); return Image.fromarray(cv2.cvtColor(a[...,:3],cv2.COLOR_BGR2RGB))
 def v_ump(q,t,shake_=0):
     cam=UCAM; by=q.ball(t)[1]; bp=lambda A:(trails(A,cam,q,t),)
-    L=[lambda A:A.shadow(cam,(0,58,0),2.2,1.6,.3),lambda A:draw(A,cam,parts(q.pt.pose(t),PKIT))]
-    b=lambda A:(A.shadow(cam,(3.1*MX,.4,0),.95,1.5,.35),draw(A,cam,bparts(q.bat(t))))
+    L=[lambda A:d_pit(A,cam,q.pt.pose(t))]
+    b=lambda A:d_bat(A,cam,q.bat(t))
     L+= [bp,b] if by>2 else [b,bp]; im=compose(UMPBG,cam,L); d=ImageDraw.Draw(im); zbox(d,cam); x,y,k,z=cam.pj(q.ball(t)); 
     if z>.5 and t>=0: ball(d,x,y,max(9,.121*k*1.7))
     return im
@@ -120,15 +150,16 @@ def zbox(d,cam,al=None):
     c=[cam.pj((x,1.417,z))[:2] for x,z in((-.83,3.35),(.83,3.35),(.83,1.6),(-.83,1.6))]; d.line(c+[c[0]],fill=WHITE,width=4)
 def v_pit(q,t):                           # 투수 눈: 던진 뒤 공을 따라 당겨 본다
     z=ease((t+.05)/.35); h=q.pt.pose(min(t,.05))["head"]; hd=V(.1+.25*h[0],h[1],h[2]+.15); f=3300+2500*z; tg=V(.5*(1-z),0,3.0); cam=Cam(hd,tg,f=f,cy=1010); hc=Cam(hd+V(.0,1.2,.1),hd+V(-.55,-3,-.55),f=1150,cy=1120); far=68
-    bg=world(cam,far); L=[lambda A:A.shadow(cam,(0,-5,0),3,2,.35),lambda A:draw(A,cam,parts(UM,BLK)),lambda A:draw(A,cam,parts(CR,GEAR)),lambda A:A.shadow(cam,(3.1*MX,.4,0),1.1,1.6,.4),lambda A:draw(A,cam,bparts(q.bat(t))),lambda A:trails(A,cam,q,t) if t>0 else None]
-    if t<.09: L.append(lambda A:draw(A,hc,[p for p in parts(q.pt.pose(t),PKIT,skip=("head","body","leg")+(("thr",) if t>.02 else ())) if not(p[0]=="c" and p[5]==PKIT["jersey"])])) 
+    bg=world(cam,far,True); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,q.bat(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
+    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("eLeft",)+(() if t>.0 else ("eRight",))))
+    elif t<.09: L.append(lambda A:draw(A,hc,[p for p in parts(q.pt.pose(t),PKIT,skip=("head","body","leg")+(("thr",) if t>.02 else ())) if not(p[0]=="c" and p[5]==PKIT["jersey"])])) 
     im=compose(bg,cam,L); d=ImageDraw.Draw(im); zbox(d,cam)
     if t>=0: blk(im,cam,q.ball(t),9)
     elif t>-.5: x,y,k,z=hc.pj(q.ball(t)); z>.4 and ball(d,x,y,.13*k)
     return im
 def v_bat(q,t):                           # 타자 눈
     p=q.bat(t); hd=V(2.75*MX,.55,5.35); k=ease(t/.25) if t>0 else 0; b=q.ball(max(0,t)); tg=V(-.9,54,4.6)*(1-.45*k)+b*.45*k; f=5600-3300*k; cam=Cam(hd,tg,f=f,cy=1010); bg=world(cam,400)
-    L=[lambda A:A.shadow(cam,(0,57,0),2.4,1.6,.35),lambda A:draw(A,cam,parts(q.pt.pose(t),PKIT)),lambda A:trails(A,cam,q,t) if t>0 else None]
+    L=[lambda A:d_pit(A,cam,q.pt.pose(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
     im=compose(bg,cam,L); 
     if t>0: blk(im,cam,b,12)
     return im
@@ -140,9 +171,13 @@ def v_fly(q,t):                           # 타구를 따라가는 높은 카메
     def men(A):
         for i,(x,y) in enumerate(base):
             if i==lf: g=q.fly(lt); w=min(1,s/(lt-.1)); g=g*min(1,385/max(1,np.hypot(g[0],g[1]))); x,y=x+(g[0]-x)*w*.97,y+(g[1]-y)*w*.97
+            if M3: go=i==lf and s<lt-.1; g=q.fly(lt); d_run(A,cam,x,y,(g[0]-base[i][0],g[1]-base[i][1]) if go else (-x,-y),s*11,1. if go else 0.,"D"); continue
             r=math.sin(s*13) if i==lf and s<lt-.1 else 0; T=torso(V(x,y,3.2),270,270,(0,-.15,1)); T.update(R=V(x-.9,y-.7,3+r*.5),G=V(x+.9,y-.7,3-r*.5),fL=V(x+.45,y+r*1.1,.2+max(0,r)*.5),fR=V(x-.45,y-r*1.1,.2+max(0,-r)*.5),head=V(x,y-.2,5.6),look=V(0,-1,0),t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,PKIT))
         # 타자 주자
-        w=min(1,max(0,(s-.5)/4.1)); x,y=2.5*MX+(62-2.5*MX)*w,1+(62-1)*w; r=math.sin(s*15) if w<1 else 0; T=torso(V(x,y,3.2),45,45,(.12,.12,1)); T.update(R=V(x+.9,y-.2+r*.7,3.6),G=V(x-.4,y+.8-r*.7,3.6),fL=V(x-.4+r*1.2,y+.4+r*1.2,.2+max(0,r)*.7),fR=V(x+.4-r*1.2,y-.4-r*1.2,.2+max(0,-r)*.7),head=V(x+.2,y+.2,5.6),look=V(.7,.7,0),t=-1); K_=dict(KIT,glove=None,toe=(.7,.7,0)); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,K_))
+        w=min(1,max(0,(s-.5)/4.1)); x,y=2.5*MX+(62-2.5*MX)*w,1+(62-1)*w; r=math.sin(s*15) if w<1 else 0
+        if M3 and s>.45: d_run(A,cam,x,y,(1,1),s*11,1. if w<1 else 0.)
+        elif M3: d_bat(A,cam,q.bat(t))
+        T=torso(V(x,y,3.2),45,45,(.12,.12,1)); T.update(R=V(x+.9,y-.2+r*.7,3.6),G=V(x-.4,y+.8-r*.7,3.6),fL=V(x-.4+r*1.2,y+.4+r*1.2,.2+max(0,r)*.7),fR=V(x+.4-r*1.2,y-.4-r*1.2,.2+max(0,-r)*.7),head=V(x+.2,y+.2,5.6),look=V(.7,.7,0),t=-1); K_=dict(KIT,glove=None,toe=(.7,.7,0)); M3 or (A.shadow(cam,(x,y,0),1.8,1.4,.3),draw(A,cam,parts(T,K_)))
         pp=[cam.pj(q.fly(z)) for z in np.arange(0,s,.05)]; pp=[p[:2] for p in pp if p[3]>1]
         for i in range(1,len(pp)): A.poly([pp[i-1],pp[i]],(255,220,90),.35+.6*i/len(pp),7)
         A.shadow(cam,(b[0],b[1],0),1.2,1.2,.5)
@@ -153,6 +188,7 @@ _B=63.64; _c=[(0,0),(_B,_B),(0,2*_B),(-_B,_B),(0,0)]; _k=[]
 for a,b in zip(_c,_c[1:]): m=V(*a)/2+V(*b)/2; o_=m-V(0,_B); _k+=[a,tuple(m+o_/np.linalg.norm(o_)*5)]
 _k=np.array(_k+[_c[-1]],float); _sp=CubicSpline(np.arange(len(_k))/2,_k); _u=np.linspace(1,4,900); _xy=_sp(_u); _L=np.r_[0,np.cumsum(np.hypot(*np.diff(_xy,axis=0).T))]
 def runner(A,cam,x,y,f,ph,kit,amp=1.):
+    if M3: return d_run(A,cam,x,y,f,ph,amp,"D" if kit is PKIT else "B")
     f=V(f[0],f[1],0); f=f/np.linalg.norm(f); g=V(f[1],-f[0],0); r=math.sin(ph)*amp; P=V(x,y,0); a=math.degrees(math.atan2(f[1],f[0])); T=torso(P+V(0,0,3.2),a,a,tuple(f*.17+V(0,0,1)))
     T.update(R=P+g*.95+f*(.35+r*1.1)+V(0,0,3.7+r*.3),G=P-g*.95+f*(.35-r*1.1)+V(0,0,3.7-r*.3),fL=P-g*.4+f*r*1.7+V(0,0,.2+max(0,-r)*.9),fR=P+g*.4-f*r*1.7+V(0,0,.2+max(0,r)*.9),head=P+f*.28+V(0,0,5.6),look=f,t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,dict(kit,toe=(f[0],f[1],0))))
 def v_run(w):                             # w: 0~1
@@ -166,7 +202,7 @@ def v_run(w):                             # w: 0~1
             if k=="R": runner(A,cam,x,y,f,l*2*math.pi/12,dict(KIT,glove=None))
             elif k=="D": runner(A,cam,x,y,cp-V(x,y)+1e-3,0,PKIT,.0)
             else:                          # 홈에서 두 팔 들고 기다리는 동료
-                j=.35*abs(math.sin(w*40+x)); T=torso(V(x,y,3.2+j),90,90,(0,.05,1)); T.update(R=V(x+1.1,y+.4,7+j),G=V(x-1.1,y+.4,7+j),fL=V(x-.45,y,.2+j),fR=V(x+.45,y,.2+j),head=V(x,y+.15,5.6+j),look=V(0,1,0),t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,dict(KIT,glove=None,toe=(0,1,0))))
+                j=.35*abs(math.sin(w*40+x)); T=torso(V(x,y,3.2+j),90,90,(0,.05,1)); T.update(R=V(x+1.1,y+.4,7+j),G=V(x-1.1,y+.4,7+j),fL=V(x-.45,y,.2+j),fR=V(x+.45,y,.2+j),head=V(x,y+.15,5.6+j),look=V(0,1,0),t=-1); M3.man(A,cam,MB,dict(T,fL=T["fL"],poL=V(-.6,-.3,.2),poR=V(.6,-.3,.2)),(0,1,0),RB) if M3 else (A.shadow(cam,(x,y,0),1.8,1.4,.3),draw(A,cam,parts(T,dict(KIT,glove=None,toe=(0,1,0)))))
     im=compose(bg,cam,[men]); d=ImageDraw.Draw(im); done=1+float(np.interp(l,_L,_u))-1+1e-3
     cx,cy,q=540,1482,74; rr(d,(cx-190,cy-140,cx+190,cy+140),fill=(10,14,28),out=(92,108,146)); pt=[(cx,cy+q),(cx+q*1.25,cy),(cx,cy-q),(cx-q*1.25,cy)]; d.line(pt+[pt[0]],fill=(92,108,146),width=5)
     for i,(x,y) in enumerate(pt):
@@ -222,8 +258,20 @@ def s_zone(t):
     if t>1.9:                              # 직구가 평균적으로 오는 자리
         X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=454+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1054),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1129),"평균 여기로 와요",60,YEL,sh=True)
     text(d,(W/2,1660),"히트존 자료: "+HZ["자료"],28,GREY,sh=True); return im
+_cw=[]
+def crowd(t):                              # AI로 만든 관중 환호 영상(실제 경기 화면이 아니다)
+    if not _cw:
+        v=cv2.VideoCapture(CROWD); fps=v.get(5) or 24
+        while True:
+            ok,f=v.read()
+            if not ok: break
+            _cw.append(cv2.resize(f,(W,H),interpolation=cv2.INTER_CUBIC))
+        v.release(); _cw.append(fps)
+    fps=_cw[-1]; return Image.fromarray(cv2.cvtColor(_cw[min(len(_cw)-2,int((t+.6)*fps))],cv2.COLOR_BGR2RGB))
 def s_pitch(i,u):
     q,ck,o=SH[i],CK_[i],PT[i]; t=ck(u); last=i==N-1; pov=("투수 1인칭",v_pit) if i%2==0 else ("타자 1인칭",v_bat); h=u-ck.uc
+    if last and CW and ck.cw<=u<ck.rn:
+        im=crowd(u-ck.cw); d=ImageDraw.Draw(im); head(d,i,o,"관중석",True); text(d,(W/2,1010),"넘어갔다!",190,YEL,sh=True); return im
     if last and NB and u>=ck.rn:
         w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
         if e>0: text(d,(W/2,1225),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
@@ -303,7 +351,7 @@ def audio(path,sr=44100):
         if r=="헛스윙": add(tc-.1,wh)
         if not ck.ub: say(tc+.16,{"파울":"foul","헛스윙":"strike","루킹 스트라이크":"strike","볼":"ball"}.get(r,"out"))
         if i==N-1 and DR["최종결과"]=="삼진": say(tc+1.5,"out")
-        w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6+(RUN if i==N-1 else 0) if r=="안타" else .6),0)*1.1),0)
+        w=tt-tc-.15; am=.5 if r=="안타" else .14; env+=np.where(w>0,am*np.minimum(1,np.maximum(w,0)/.5)*np.exp(-np.maximum(w-(4.6+(RUN+CW if i==N-1 else 0) if r=="안타" else .6),0)*1.1),0)
         if i==N-1 and NB:
             for j in range(1,NB): add(b+ck.rn+(RUN-.9)*j/(NB-1),.35*boom)
         if ck.ub: say(b+(ck.rn+RUN-.85 if NB in(2,3) else ck.ub+3.35),"homerun" if o.get("안타종류")=="홈런" else "safe" if r=="안타" else "out")
@@ -317,6 +365,7 @@ if __name__=="__main__":
         for a in (L if A0[3]=="auto" else map(float,A0[3].split(","))): frame(a).save(f"{A0[4]}_{a:05.1f}.jpg",quality=90)
         sys.exit()
     AF=["-af","loudnorm=I=-14:TP=-1.2:LRA=14","-ar","48000","-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart"]
+    if A0[2]=="--audio": audio(A0[3]); sys.exit()
     if A0[2]=="--sound":
         import tempfile; a=os.path.join(tempfile.mkdtemp(),"a.wav"); L=float(subprocess.run(["ffprobe","-v","error","-show_entries","format=duration","-of","csv=p=0",A0[3]],capture_output=True,text=True).stdout)
         if abs(L-DUR)>.2: sys.exit(f"영상 길이({L:.1f}초)가 이 편({DUR:.1f}초)과 다르다")
@@ -326,7 +375,7 @@ if __name__=="__main__":
         import tempfile; T=tempfile.mkdtemp(); q=lambda n:os.path.join(T,n); ps=[subprocess.Popen([sys.executable,os.path.abspath(__file__),EPF,q(f"{i}.mp4"),str(i)]) for i in(0,1)]; audio(q("a.wav"))
         if any([p.wait() for p in ps]): sys.exit("영상 토막 만들기 실패")
         open(q("l.txt"),"w").write("file '0.mp4'\nfile '1.mp4'\n"); sys.exit(subprocess.call(["ffmpeg","-y","-loglevel","error","-f","concat","-safe","0","-i",q("l.txt"),"-i",q("a.wav"),"-map","0:v","-map","1:a","-c:v","copy",*AF,out]))
-    i=int(A0[3]); a,b=cnt*i//2,cnt*(i+1)//2
+    i,n=map(int,(A0[3]+"/2").split("/")[:2]); a,b=cnt*i//n,cnt*(i+1)//n      # 토막 번호/토막 수
     ff=subprocess.Popen(["ffmpeg","-y","-loglevel","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r","30","-i","-","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-g","30",out],stdin=subprocess.PIPE)
     for i in range(a,b): ff.stdin.write(frame(i/30).tobytes())
     ff.stdin.close(); sys.exit(ff.wait())
