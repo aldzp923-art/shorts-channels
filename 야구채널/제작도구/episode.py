@@ -245,7 +245,7 @@ def rows(o):
     elif "타구속도_kmh" in o:
         sp=o["방향각"]; w="1루 쪽" if sp>0 else "3루 쪽"; L.append(("타구 속도",k(o["타구속도_kmh"]),kbo(o,"타구속도_kmh",lambda v:f"{v}km")))
         if o["결과"]=="파울": L.append(("간 곳",w))
-        else: L.append(("날아간 거리",f'{o["첫낙하_m"]}m'))
+        else: L.append(("첫 바운드까지" if o["결과"]=="땅볼 아웃" else "비거리",f'{o["첫낙하_m"]}m'))
     return L
 CALL={"파울":("파울!",YEL),"헛스윙":("스트라이크!",RED),"루킹 스트라이크":("스트라이크!",RED),"볼":("볼!",GRN),"안타":("쳤다!",YEL),"땅볼 아웃":("쳤다!",YEL),"뜬공 아웃":("쳤다!",YEL)}; WHY={"헛스윙":"배트가 공을 놓쳤다","볼":"참았다","루킹 스트라이크":"지켜봤다"}
 def why(o):
@@ -257,7 +257,7 @@ def card(im,o,h):                           # 세 칸 표: 이름(왼쪽 맞춤)
         if h>.08*j:
             y=y0+22+p*j+p//2
             if j: d.line((84,y-p//2,996,y-p//2),fill=(36,45,74),width=2)
-            text(d,(88,y),q[0],38,GREY,"lm"); text(d,(X,y),q[1],46,WHITE if j else YEL,"rm",maxw=X-88-d.textlength(q[0],font=F(38))-16)
+            text(d,(88,y),q[0],38,GREY,"lm"); text(d,(X,y),q[1],46,WHITE if j and q[0]!="비거리" else YEL,"rm",maxw=X-88-d.textlength(q[0],font=F(38))-16)
             if len(q)>2 and q[2]: text(d,(X+18,y+3),q[2],28,(176,186,210),"lm",maxw=996-X-18)
     if mv and h>.4: text(d,(540,y0+hh-28),"움직임은 이 구종의 평균값 · KBO 움직임은 오른손 투수 평균",24,(150,160,186))
 def s_zone(t):
@@ -271,6 +271,10 @@ def s_zone(t):
     if t>1.9:                              # 직구가 평균적으로 오는 자리
         X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=454+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1054),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1129),"평균 여기로 와요",60,YEL,sh=True)
     text(d,(W/2,1660),"히트존 자료: "+HZ["자료"],28,GREY,sh=True); return im
+def far_m(q,ck,u):                         # 비거리(m): 공이 나아간 만큼 올라가다가 마지막에 추첨 파일의 값에 멈춘다
+    d=lambda t:float(np.hypot(*(q.fly(t-q.tc)[:2]-q.fly(0)[:2]))); e=d(ck(ck.ub+3.2)); return round(q.o["첫낙하_m"]*min(1,d(ck(u))/max(1e-6,e))) if u<ck.ub+3.2 else round(q.o["첫낙하_m"])
+def dist_box(d,m):
+    rr(d,(250,TOP+194,830,TOP+344),fill=(10,14,28),out=YEL); text(d,(292,TOP+270),"비거리",58,WHITE,"lm"); text(d,(790,TOP+268),f"{m}m",112,YEL,"rm")
 _cw=[]
 def crowd(t):                              # AI로 만든 관중 환호 영상(실제 경기 화면이 아니다)
     if not _cw:
@@ -284,7 +288,7 @@ def crowd(t):                              # AI로 만든 관중 환호 영상(�
 def s_pitch(i,u):
     q,ck,o=SH[i],CK_[i],PT[i]; t=ck(u); last=i==N-1; pov=("투수 1인칭",v_pit) if i%2==0 else ("타자 1인칭",v_bat); h=u-ck.uc
     if last and CW and ck.cw<=u<ck.rn:
-        im=crowd(u-ck.cw); d=ImageDraw.Draw(im); head(d,i,o,"관중석",True); text(d,(W/2,1010),"넘어갔다!",190,YEL,sh=True); return im
+        im=crowd(u-ck.cw); d=ImageDraw.Draw(im); head(d,i,o,"관중석",True); text(d,(W/2,1010),"넘어갔다!",190,YEL,sh=True); dist_box(d,round(o["첫낙하_m"])); return im
     if last and NB and u>=ck.rn:
         w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w,u-ck.rn); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
         if e>0: text(d,(W/2,1225),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
@@ -306,6 +310,7 @@ def s_pitch(i,u):
             text(d,(W/2,1430 if o["결과"]!="안타" else 1470),c,int(190*z),col,sh=True,maxw=1000 if h>.3 else None)
             if h>.6 and why(o) and not (last and h>1.5): text(d,(W/2,1580),why(o),46,WHITE,sh=True)
         if h>.45 and not(last and NB==4 and u>ck.ub+1.3): card(im,o,h-.45)      # 홈런은 공이 보이게 카드를 치운다
+        if last and NB==4 and u>ck.ub+1.3: dist_box(d,far_m(q,ck,u))
         if ck.ub and u>ck.ub+2.0:
             w=u-ck.ub-2.0; nmH=o.get("안타종류","") ; T_={"안타":(nmH and {"단타":"안타!"}.get(nmH,nmH+"!"),YEL)}.get(o["결과"],("아웃!",RED)); text(d,(W/2,1330),T_[0],int(230*(1+.8*(1-ease(w/.16)))),T_[1],sh=True)
             if w>.6: text(d,(W/2,1480),f'안타 확률 {PROB["안타"]}%를 뚫었다!' if o["결과"]=="안타" and not PICK else "",72,WHITE,sh=True,maxw=1000)
