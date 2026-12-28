@@ -267,11 +267,11 @@ def crowd(t):                              # AI로 만든 관중 환호 영상(�
             if not ok: break
             _cw.append(cv2.resize(f,(W,H),interpolation=cv2.INTER_CUBIC))
         v.release(); _cw.append(fps)
-    fps=_cw[-1]; return Image.fromarray(cv2.cvtColor(_cw[min(len(_cw)-2,int((t+.5)*fps))],cv2.COLOR_BGR2RGB))
+    fps=_cw[-1]; return Image.fromarray(cv2.cvtColor(_cw[min(len(_cw)-2,int((t+.6)*fps))],cv2.COLOR_BGR2RGB))
 def s_pitch(i,u):
     q,ck,o=SH[i],CK_[i],PT[i]; t=ck(u); last=i==N-1; pov=("투수 1인칭",v_pit) if i%2==0 else ("타자 1인칭",v_bat); h=u-ck.uc
     if last and CW and ck.cw<=u<ck.rn:
-        im=crowd(u-ck.cw); d=ImageDraw.Draw(im); head(d,i,o,"관중석",True); text(d,(W/2,1330),"넘어갔다!",190,YEL,sh=True); return im
+        im=crowd(u-ck.cw); d=ImageDraw.Draw(im); head(d,i,o,"관중석",True); text(d,(W/2,1010),"넘어갔다!",190,YEL,sh=True); return im
     if last and NB and u>=ck.rn:
         w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
         if e>0: text(d,(W/2,1225),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
