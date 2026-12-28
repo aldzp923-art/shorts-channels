@@ -133,7 +133,7 @@ def v_bat(q,t):                           # 타자 눈
     if t>0: blk(im,cam,b,12)
     return im
 def v_fly(q,t):                           # 타구를 따라가는 높은 카메라
-    s=t-q.tc; b=q.ball(t); e=q.fly(min(s,1.8)); u=ease(s/2.2); tg=V(b[0]*.75,max(60,b[1]*.8+30),b[2]*.35); cam=Cam((14,-62+30*u,46-6*u),tg,f=1500+500*u,cy=900); bg=world(cam,400)
+    s=t-q.tc; b=q.ball(t); e=q.fly(min(s,1.8)); u=ease(s/2.2); tg=V(b[0]*.75,max(60,b[1]*.8+30),b[2]*.35); cam=Cam((14,-62+30*u,46-6*u),tg,f=1500+500*u,cy=1190); bg=world(cam,400)
     base=((-46,92),(-6,140),(46,92),(66,72),(-150,250),(0,318),(140,262))   # 유격·2루·1루 등 수비 위치
     GB=q.o["결과"]=="땅볼 아웃"; HR=q.o.get("안타종류")=="홈런"; lt=1.1 if GB else 2.9
     lf=min(range(0,4) if GB else range(4,7),key=lambda i:np.hypot(base[i][0]-q.fly(lt-.3)[0],base[i][1]-q.fly(lt-.3)[1]))
@@ -168,15 +168,16 @@ def v_run(w):                             # w: 0~1
             else:                          # 홈에서 두 팔 들고 기다리는 동료
                 j=.35*abs(math.sin(w*40+x)); T=torso(V(x,y,3.2+j),90,90,(0,.05,1)); T.update(R=V(x+1.1,y+.4,7+j),G=V(x-1.1,y+.4,7+j),fL=V(x-.45,y,.2+j),fR=V(x+.45,y,.2+j),head=V(x,y+.15,5.6+j),look=V(0,1,0),t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,dict(KIT,glove=None,toe=(0,1,0))))
     im=compose(bg,cam,[men]); d=ImageDraw.Draw(im); done=1+float(np.interp(l,_L,_u))-1+1e-3
-    cx,cy,q=540,1500,74; rr(d,(cx-190,cy-140,cx+190,cy+140),fill=(10,14,28),out=(92,108,146)); pt=[(cx,cy+q),(cx+q*1.25,cy),(cx,cy-q),(cx-q*1.25,cy)]; d.line(pt+[pt[0]],fill=(92,108,146),width=5)
+    cx,cy,q=540,1482,74; rr(d,(cx-190,cy-140,cx+190,cy+140),fill=(10,14,28),out=(92,108,146)); pt=[(cx,cy+q),(cx+q*1.25,cy),(cx,cy-q),(cx-q*1.25,cy)]; d.line(pt+[pt[0]],fill=(92,108,146),width=5)
     for i,(x,y) in enumerate(pt):
-        on=(i>0 and done>=i) or (i==0 and NB==4 and w>=.985); z=25; d.polygon([(x,y-z),(x+z,y),(x,y+z),(x-z,y)],fill=YEL if on else (50,60,88),outline=WHITE)
+        on=i==(0 if NB==4 and w>=.985 else min(3,int(done))); z=25; d.polygon([(x,y-z),(x+z,y),(x,y+z),(x-z,y)],fill=YEL if on else (50,60,88),outline=WHITE)
     return im
 # ---------- 화면 글 ----------
+TOP=260                                    # 아이폰 쇼츠 화면에서 위쪽이 잘리지 않는 시작 높이
 def head(d,i,o,lab,done=False):
-    rr(d,(50,60,1030,230),fill=(10,14,28),out=(92,108,146)); b,s=o["카운트"]; b,s=((b+1,s) if o["결과"]=="볼" else (b,min(3,s+1)) if o["결과"] in("헛스윙","루킹 스트라이크") else (b,min(2,s+1)) if o["결과"]=="파울" else (b,s)) if done else (b,s); text(d,(84,116),f"{i+1}구",70,YEL,"lm"); text(d,(84,190),lab,38,CYAN,"lm")
+    rr(d,(50,TOP,1030,TOP+170),fill=(10,14,28),out=(92,108,146)); b,s=o["카운트"]; b,s=((b+1,s) if o["결과"]=="볼" else (b,min(3,s+1)) if o["결과"] in("헛스윙","루킹 스트라이크") else (b,min(2,s+1)) if o["결과"]=="파울" else (b,s)) if done else (b,s); text(d,(84,TOP+56),f"{i+1}구",70,YEL,"lm"); text(d,(84,TOP+130),lab,38,CYAN,"lm")
     for j,(l,n,m,c) in enumerate((("볼",b,3,GRN),("스트라이크",s,2,YEL))):
-        y=112+j*66; text(d,(790,y),l,38,WHITE,"rm")
+        y=TOP+52+j*66; text(d,(790,y),l,38,WHITE,"rm")
         for z in range(m): x=830+z*56; d.ellipse((x-19,y-19,x+19,y+19),fill=c if z<n else (50,60,88))
 nm=lambda o:EASY.get(o["구종"],o["구종"])
 MV=E.get("구종_움직임_cm",{}); KA=json.load(open(os.path.join(os.path.dirname(EPF),E["KBO평균파일"]),encoding="utf-8")) if E.get("KBO평균파일") else {}
@@ -201,7 +202,7 @@ CALL={"파울":("파울!",YEL),"헛스윙":("스트라이크!",RED),"루킹 스�
 def why(o):
     v=o.get("공이_배트보다_위_cm",0); return ("배트 위쪽에 맞은 공" if v>1 else "배트 아래쪽에 맞은 공" if v<-1 else "타이밍이 살짝 어긋난 공") if o["결과"]=="파울" else WHY.get(o["결과"])
 def card(im,o,h):                           # 세 칸 표: 이름(왼쪽 맞춤) | 값(오른쪽 맞춤) | KBO 평균(왼쪽 맞춤)
-    d=ImageDraw.Draw(im); L=rows(o); y0=258; mv=o["구종"] in MV; p=72 if len(L)<7 else 64; kb=any(len(q)>2 and q[2] for q in L); X=684 if kb else 990; hh=44+p*len(L)+(38 if mv else 0)
+    d=ImageDraw.Draw(im); L=rows(o); y0=TOP+198; mv=o["구종"] in MV; p=72 if len(L)<7 else 64; kb=any(len(q)>2 and q[2] for q in L); X=684 if kb else 990; hh=44+p*len(L)+(38 if mv else 0)
     rr(d,(50,y0,1030,y0+hh),fill=(10,14,28),out=(92,108,146))
     for j,q in enumerate(L):
         if h>.08*j:
@@ -211,21 +212,21 @@ def card(im,o,h):                           # 세 칸 표: 이름(왼쪽 맞춤)
             if len(q)>2 and q[2]: text(d,(X+18,y+3),q[2],28,(176,186,210),"lm",maxw=996-X-18)
     if mv and h>.4: text(d,(540,y0+hh-28),"움직임은 이 구종의 평균값 · KBO 움직임은 오른손 투수 평균",24,(150,160,186))
 def s_zone(t):
-    GX=470 if RH else 70; q=SH[0]; im=v_ump(q,-1.35); d=ImageDraw.Draw(im); rr(d,(50,60,1030,235),fill=(10,14,28),out=(92,108,146)); text(d,(W/2,118),f"{E['타자']['이름']}{HZ['조사']} 잘 치는 곳은?",74,YEL,maxw=920); text(d,(W/2,196),HZ["기준"]+" · 주심이 본 모습",36,WHITE)
+    GX=470 if RH else 70; q=SH[0]; im=v_ump(q,-1.35); d=ImageDraw.Draw(im); rr(d,(50,TOP,1030,TOP+175),fill=(10,14,28),out=(92,108,146)); text(d,(W/2,TOP+58),f"{E['타자']['이름']}{HZ['조사']} 잘 치는 곳은?",74,YEL,maxw=920); text(d,(W/2,TOP+136),HZ["기준"]+" · 주심이 본 모습",36,WHITE)
     for r in range(3):
         for c in range(3):
             k0=ease((t-.2-.09*(r*3+c))/.25)
             if k0<=0: continue
-            v=HZ["값"][r][c]; k=min(1,max(0,(v-.26)/.24)); col=mix((60,120,235),(240,54,40),k); X,Y=GX+c*180,400+r*180; m=90*(1-k0); d.rectangle((X+m,Y+m,X+180-m,Y+180-m),fill=col,outline=WHITE,width=5); text(d,(X+90,Y+90),f"{int(v*100+.5+1e-9)}%",66,WHITE,sh=True)
-    text(d,(GX+270,350),"몸쪽  ←  →  바깥쪽" if RH else "바깥쪽  ←  →  몸쪽",36,WHITE,sh=True)
+            v=HZ["값"][r][c]; k=min(1,max(0,(v-.26)/.24)); col=mix((60,120,235),(240,54,40),k); X,Y=GX+c*180,550+r*180; m=90*(1-k0); d.rectangle((X+m,Y+m,X+180-m,Y+180-m),fill=col,outline=WHITE,width=5); text(d,(X+90,Y+90),f"{int(v*100+.5+1e-9)}%",66,WHITE,sh=True)
+    text(d,(GX+270,500),"몸쪽  ←  →  바깥쪽" if RH else "바깥쪽  ←  →  몸쪽",36,WHITE,sh=True)
     if t>1.9:                              # 직구가 평균적으로 오는 자리
-        X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=400+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1010),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1085),"평균 여기로 와요",60,YEL,sh=True)
+        X=GX+540*(HZ["직구_평균위치"][0]+.83)/1.66; Y=550+540*(3.35-HZ["직구_평균위치"][1])/1.75; p=1+.12*math.sin(t*9); d.ellipse((X-62*p,Y-62*p,X+62*p,Y+62*p),outline=YEL,width=9); text(d,(GX+270,1150),HZ["직구문구"],60,YEL,sh=True); text(d,(GX+270,1225),"평균 여기로 와요",60,YEL,sh=True)
     text(d,(W/2,1660),"히트존 자료: "+HZ["자료"],28,GREY,sh=True); return im
 def s_pitch(i,u):
     q,ck,o=SH[i],CK_[i],PT[i]; t=ck(u); last=i==N-1; pov=("투수 1인칭",v_pit) if i%2==0 else ("타자 1인칭",v_bat); h=u-ck.uc
     if last and NB and u>=ck.rn:
         w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
-        if e>0: text(d,(W/2,1250),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
+        if e>0: text(d,(W/2,1225),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
         return im
     if ck.ub and u>=ck.ub: im=v_fly(q,t); lab="타구 추적"
     elif u<ck.u1: im=pov[1](q,t); lab=pov[0]
@@ -280,7 +281,7 @@ def frame(t):
     elif t<ST_[-1]+HW: im=how((t-ST_[-1])*1.5)
     elif t<ST_[-1]+HW+FN: im=s_fin(t-ST_[-1]-HW)
     else: im=s_met(t-ST_[-1]-HW-FN)
-    D_=ImageDraw.Draw(im); text(D_,(W/2,1700 if t>=VS else 1660),"실제 기록 기반 가상 시뮬레이션 · 확률은 추정",28,GREY,sh=True); E.get("시험영상") and text(D_,(W/2,28),"시험 영상 · 실제 추첨 결과가 아니에요",32,(255,120,110),sh=True); return im
+    D_=ImageDraw.Draw(im); text(D_,(W/2,1700 if t>=VS else 1660),"실제 기록 기반 가상 시뮬레이션 · 확률은 추정",28,GREY,sh=True); E.get("시험영상") and text(D_,(W/2,1655),"시험 영상 · 실제 추첨 결과가 아니에요",32,(255,120,110),sh=True); return im
 def audio(path,sr=44100):
     import wave,soundfile as sf
     g=np.random.default_rng(3); n=int(DUR*sr); f=np.fft.rfftfreq(n,1/sr); c=np.fft.irfft(np.fft.rfft(g.standard_normal(n))*np.exp(-(np.log(np.maximum(f,1)/880)/.9)**2),n); c/=abs(c).max(); tt=np.arange(n)/sr; env=np.full(n,.13); y=np.zeros(n); e=np.arange(int(.6*sr))/sr; Nz=lambda:g.standard_normal(len(e))
