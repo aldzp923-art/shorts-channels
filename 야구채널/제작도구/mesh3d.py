@@ -33,7 +33,7 @@ def raster(xy,iz,uv,sh,sp,tri,tex,col,zb,al):
 KEY=nrm(V(-.55,-.45,.9)); KEY2=nrm(V(.7,.35,.55)); SUN=nrm(V(-.28,-.2,1))      # 조명탑 두 방향과 그림자 방향
 def shade(P,N,eye):
     v=eye-P; v/=np.linalg.norm(v,axis=1,keepdims=True)+1e-9; f=np.sign((N*v).sum(1)); N=N*np.where(f==0,1,f)[:,None]; d=np.clip(N@KEY,0,1); e=np.clip(N@KEY2,0,1); up=N[:,2]*.5+.5
-    L=np.array([.40,.36,.33])*(.55+.75*up[:,None])+np.array([.60,.63,.66])*d[:,None]+np.array([.30,.27,.24])*e[:,None]; nv=np.clip((N*v).sum(1),0,1); rim=(1-nv)**3*26*(.3+.7*up)       # BGR
+    L=np.array([.40,.39,.40])*(.55+.75*up[:,None])+np.array([.62,.68,.74])*d[:,None]+np.array([.28,.28,.28])*e[:,None]; nv=np.clip((N*v).sum(1),0,1); rim=(1-nv)**3*26*(.3+.7*up)       # BGR
     hv=v+KEY; hv/=np.linalg.norm(hv,axis=1,keepdims=True)+1e-9; return L,rim+np.clip((N*hv).sum(1),0,1)**28*22
 def put(art,cam,P,N,uv,tri,tex,shadow=True,alpha=1.):
     """점·면을 카메라로 투영해 art 위에 얹는다"""
@@ -65,7 +65,7 @@ class Model:
         cv=lambda p:np.column_stack([-p[:,0],p[:,2],p[:,1]]).astype(float)                # 앞=+y, 왼쪽=-x, 위=+z
         s.P=cv(acc(A["POSITION"]))*FT; s.N=cv(acc(A["NORMAL"])); s.uv=acc(A["TEXCOORD_0"]).astype(np.float32); s.tri=acc(pr["indices"]).reshape(-1,3).astype(np.int64); s.J=acc(A["JOINTS_0"]).astype(int); s.W=acc(A["WEIGHTS_0"]).astype(float); s.W/=s.W.sum(1,keepdims=True)
         sk=j["skins"][0]; s.name=[j["nodes"][q]["name"] for q in sk["joints"]]; ib=acc(sk["inverseBindMatrices"]).reshape(-1,4,4).transpose(0,2,1); jp=cv(np.array([np.linalg.inv(m)[:3,3] for m in ib]))*FT; s.rest=dict(zip(s.name,jp)); s.g=g
-        im=j["images"][0]; v=j["bufferViews"][im["bufferView"]]; s.img=cv2.imdecode(np.frombuffer(B,np.uint8,v["byteLength"],v.get("byteOffset",0)),1); s.fist=fist; s.tx={}; s.setup()
+        s.wr={}; im=j["images"][0]; v=j["bufferViews"][im["bufferView"]]; s.img=cv2.imdecode(np.frombuffer(B,np.uint8,v["byteLength"],v.get("byteOffset",0)),1); s.fist=fist; s.tx={}; s.setup()
     def setup(s):
         nm=s.name; s.pz=s.rest["LeftUpLeg"][2]; s.shz=(s.rest["LeftArm"][2]+s.rest["RightArm"][2])/2; s.grip={}; s.hand={}
         s.wm=np.zeros((len(s.P),len(nm))); [np.add.at(s.wm,(np.arange(len(s.P)),s.J[:,k]),s.W[:,k]) for k in range(4)]
@@ -118,7 +118,7 @@ class Model:
                 tg=T["R" if c=="R" else "G"]; po=T.get("po"+c); po=po if po is not None else ((V(-.8,.4,-.5) if T["t"]>-.4 else V(-.3,.3,-1)) if c=="R" else V(.5,-.2,-1)); dd=nrm(tg-sh)
                 for _ in range(2): wr=tg-dd*np.linalg.norm(gp)*.9; el=ik(sh,wr,l1,l2,po); dd=nrm(wr-el)
                 q=nrm(-po+dd*(po@dd)); Rt=fr(dd,q)
-            limb(sd+"Arm",sd+"ForeArm",sd+"Hand",sh,el,wr,po,V(0,-1,0)); O[sd+"Hand"]=O[sd+"Hand_End"]=M_(Rt,Hr,(g,g,g),wr,R[sd+"Hand"])
+            limb(sd+"Arm",sd+"ForeArm",sd+"Hand",sh,el,wr,po,V(0,-1,0)); s.wr[sd]=(wr,Rt); O[sd+"Hand"]=O[sd+"Hand_End"]=M_(Rt,Hr,(g,g,g),wr,R[sd+"Hand"])
         return np.array([O[n] for n in s.name])
     def pose(s,T,toe):
         B=s.bones(T,toe); X=np.zeros_like(s.P); N=np.zeros_like(s.N)
@@ -134,24 +134,41 @@ def bat_mesh(H,B):
     for i in range(len(_pr)-1):
         for k in range(_n-1): q=i*_n+k; tri+=[(q,q+1,q+_n),(q+1,q+_n+1,q+_n)]
     return np.array(P),np.array(N),np.array(uv,np.float32),np.array(tri,np.int64)
-def man(art,cam,mdl,T,toe,rule=None,wm=False,only=None,shadow=True):
+_gt=np.zeros((128,128,3),np.float32); _gt[:]=(44,78,138); _gt+=(cv2.GaussianBlur(_r.normal(0,1,(128,128)).astype(np.float32),(0,0),1.5)*32)[...,None]
+for _q in range(6,128,16): _gt[:,_q:_q+2]*=.55
+_gt[60:64]*=.6; GTEX=np.clip(_gt,0,255)
+def glove_mesh(c,d,a,n):                                       # 글러브: 손가락 네 개와 엄지 주머니가 있는 납작한 가죽
+    P=[];uv=[];tri=[];A_,B_=36,12
+    for i in range(B_+1):
+        ph=math.pi*i/B_; z=math.cos(ph); r=math.sin(ph)**.7
+        for k in range(A_+1):
+            t=2*math.pi*k/A_; ct,st=math.cos(t),math.sin(t); lob=1+.07*math.cos(t*9)*(ct>.1)+(.16*math.exp(-((t-1.15)/.25)**2))-(.2*math.exp(-((t-.72)/.12)**2)); x=.47*r*ct*lob+.05; y=.37*r*st*lob; h=-.17*z if z>0 else -.04*z-.10*(1-min(1,r*1.15))*-1
+            h=(-.17*z) if z>0 else .10*(r**3); P.append(c+d*x+a*y+n*h); uv.append((k/A_,i/B_))
+    for i in range(B_):
+        for k in range(A_): q=i*(A_+1)+k; tri+=[(q,q+1,q+A_+1),(q+1,q+A_+2,q+A_+1)]
+    P=np.array(P); tri=np.array(tri,np.int64); N=np.zeros_like(P); f=np.cross(P[tri[:,1]]-P[tri[:,0]],P[tri[:,2]]-P[tri[:,0]]); [np.add.at(N,tri[:,i],f) for i in range(3)]; N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-9; return P,N,np.array(uv,np.float32),tri
+def man(art,cam,mdl,T,toe,rule=None,wm=False,only=None,shadow=True,glove=False):
     """only: 보일 팔 목록(1인칭). wm: 세계 좌표에서 좌우 뒤집기"""
     X,N=mdl.pose(T,toe); m=V(-1,1,1); X,N=(X*m,N*m) if wm else (X,N); tri=mdl.tri; tl=mdl.tl
     if only is not None: k=np.zeros(len(tri),bool); [k.__ior__(mdl.arm[o]) for o in only]; tri,tl=tri[k],tl[k]
     if not len(tri): return
     # 면마다 옷 겹을 고르므로 겹별로 점을 나눈다
     n=len(X); tx=mdl.tex(rule); uv=np.concatenate([np.column_stack([mdl.uv[:,0],(mdl.uv[:,1]+l)/3]) for l in range(3)]).astype(np.float32); X3,N3=np.tile(X,(3,1)),np.tile(N,(3,1)); tri=tri+(tl*n)[:,None]
+    ex=None
+    if glove and "H" not in T and (only is None or "Left" in only): w_,Rt=mdl.wr["Left"]; ex=glove_mesh(w_+Rt[:,0]*.36,Rt[:,0],Rt[:,1],Rt[:,2]*(1 if (mdl.hand["Left"][2]@np.cross(mdl.hand["Left"][0],mdl.hand["Left"][1]))>0 else -1)),GTEX,"+glove"
     if "H" in T:                                               # 배트는 몸과 같은 깊이 그림에 넣어 손에 제대로 쥐인다
-        H,B=T["H"],T["B"]; H,B=(H*m,B*m) if wm else (H,B); P,Nb,u,tr=bat_mesh(H,B); q=len(X3); h0=tx[0].shape[0]; k=repr(rule)+"+bat"
-        if k not in mdl.tx: mdl.tx[k]=[np.vstack([t,cv2.resize(BTEX[0],(t.shape[1],max(8,t.shape[0]//8)))]) for t in tx]
+        H,B=T["H"],T["B"]; H,B=(H*m,B*m) if wm else (H,B); ex=bat_mesh(H,B),BTEX[0],"+bat"
+    if ex:
+        (P,Nb,u,tr),et,ek=ex; q=len(X3); h0=tx[0].shape[0]; k=repr(rule)+ek
+        if k not in mdl.tx: mdl.tx[k]=[np.vstack([t,cv2.resize(et,(t.shape[1],max(8,t.shape[0]//8)))]) for t in tx]
         tx=mdl.tx[k]; r=8/9; uv=np.column_stack([uv[:,0],uv[:,1]*r]).astype(np.float32); u=np.column_stack([u[:,0],r+.004+u[:,1]*(1-r-.008)]).astype(np.float32); X3=np.vstack([X3,P]); N3=np.vstack([N3,Nb]); uv=np.vstack([uv,u]); tri=np.vstack([tri,tr+q])
     put(art,cam,X3,N3,uv,tri,tx,shadow)
 def run_pose(x,y,f,ph,amp=1.,g=1.05):
     """달리기 자세. amp 0이면 서 있는 자세"""
     f=nrm(V(f[0],f[1],0)); l=V(-f[1],f[0],0); L1,L2=1.27*g,1.3*g; leg=[]
     for k in(0,math.pi):
-        a=math.radians(12+44*math.sin(ph+k))*amp; fx=math.radians(14+92*max(0,math.cos(ph+k-.25))**1.3)*amp+.06; d=lambda q:f*math.sin(q)-V(0,0,math.cos(q)); leg.append(d(a)*L1+d(a-fx)*L2)
-    low=min(q[2] for q in leg); pz=-low+.57*g-.15+.15+amp*.10*abs(math.sin(ph)); pel=V(x,y,pz); up=nrm(f*.16*amp+V(0,0,1)); tw=.32*amp*math.sin(ph); F=f; S=nrm(f*math.cos(tw)+l*math.sin(tw)); ch=pel+up*1.62; T=dict(pel=pel,ch=ch,F=F,S=S,up=up,look=nrm(f+V(0,0,-.03)),t=-1); T["head"]=ch+f*(.1+.1*amp)+V(0,0,.74)
+        a=math.radians(12+37*math.sin(ph+k))*amp; fx=math.radians(14+92*max(0,math.cos(ph+k-.25))**1.3)*amp+.06; d=lambda q:f*math.sin(q)-V(0,0,math.cos(q)); leg.append(d(a)*L1+d(a-fx)*L2)
+    low=min(q[2] for q in leg); pz=-low+.57*g-.15+.15+amp*.42*max(0,abs(math.sin(ph))-.45); pel=V(x,y,pz); up=nrm(f*.16*amp+V(0,0,1)); tw=.32*amp*math.sin(ph); F=f; S=nrm(f*math.cos(tw)+l*math.sin(tw)); ch=pel+up*1.62; T=dict(pel=pel,ch=ch,F=F,S=S,up=up,look=nrm(f+V(0,0,-.03)),t=-1); T["head"]=ch+f*(.1+.1*amp)+V(0,0,.74)
     for c,q,sg in(("L",leg[0],1),("R",leg[1],-1)):
-        T["f"+c]=pel+l*.34*sg+q+V(0,0,-.57*g+.15); sw=-math.sin(ph if sg>0 else ph+math.pi)*amp; sh=ch+nrm(V(-S[1],S[0],0))*.68*sg; ua=nrm(f*(.75*sw-.25*amp)+l*.22*sg+V(0,0,-1)); el=sh+ua*.85; fa=nrm(f*(.95+.3*sw)*amp+V(0,0,.35*amp+.55*sw*amp-1.1*(1-amp))-l*.25*sg*amp+l*.1*sg); T["G" if c=="L" else "R"]=el+fa*1.12; T["po"+c]=nrm(-f*1.+l*.35*sg-V(0,0,.35))
+        T["f"+c]=pel+l*.34*sg+q+V(0,0,-.57*g+.15); sw=-math.sin(ph if sg>0 else ph+math.pi)*amp; sh=ch+nrm(V(-S[1],S[0],0))*.68*sg; ua=nrm(f*(.75*sw-.25*amp)+l*.22*sg+V(0,0,-1)); el=sh+ua*.85; fa=nrm(f*(.95+.3*sw)*amp+V(0,0,.55*amp+.35*sw*amp-1.1*(1-amp))-l*.25*sg*amp+l*.1*sg); T["G" if c=="L" else "R"]=el+fa*1.12; T["po"+c]=nrm(-f*1.+l*.35*sg-V(0,0,.35))
     return T,tuple(f)
