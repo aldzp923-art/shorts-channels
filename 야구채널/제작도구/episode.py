@@ -44,6 +44,17 @@ if all(os.path.isfile(os.path.join(U.D3,f)) for f in("batter.glb","pitcher.glb")
     import mesh3d as M3; MB=M3.Model(os.path.join(U.D3,"batter.glb"),1.06); MBm=MB.mirror(); MP=M3.Model(os.path.join(U.D3,"pitcher.glb"),1.0,(0,2),skin=1.45)
     same=lambda k,d:all(tuple(k[q])==tuple(d[q]) for q in("jersey","pants","cap")); RB=None if same(KIT,RED_KIT) else ((("red",KIT["jersey"]),),(("white",KIT["pants"]),("red",KIT["jersey"])),(("red",KIT["cap"]),)); RP=None if same(PKIT,CREAM) else ((("cream",PKIT["jersey"]),),(("cream",PKIT["pants"]),),(("navy",PKIT["cap"]),))
     RU=((("red",(46,50,62)),),(("white",(104,108,120)),("red",(30,32,40))),(("red",(26,28,36)),)); RC=((("cream",(38,56,112)),),(("cream",PKIT["pants"]),),(("navy",(34,46,96)),))
+_sm={}
+def P_bat(q,t):                            # 관절이 이어지게 다듬은 타자·투수 자세
+    if not M3: return q.bat(t)
+    k=("b",id(q))
+    if k not in _sm: _sm[k]=M3.Smooth(MBm,q.bat,RED_KIT["toe"])
+    return _sm[k](t)
+def P_pit(q,t):
+    if not M3: return q.pt.pose(t)
+    k=("p",id(q))
+    if k not in _sm: _sm[k]=M3.Smooth(MP,q.pt.pose,PKIT["toe"])
+    return _sm[k](t)
 def d_bat(A,cam,T):                        # 타석의 타자
     if M3: M3.man(A,cam,MBm,T,RED_KIT["toe"],RB,wm=MX<0)
     else: A.shadow(cam,(3.1*MX,.4,0),1.,1.55,.38); draw(A,cam,bparts(T))
@@ -141,8 +152,8 @@ def compose(bg,cam,layers,after=None):
     A.s.flush(); return Image.fromarray(cv2.cvtColor(a[...,:3],cv2.COLOR_BGR2RGB))
 def v_ump(q,t,shake_=0):
     cam=UCAM; by=q.ball(t)[1]; bp=lambda A:(trails(A,cam,q,t),)
-    L=[lambda A:d_pit(A,cam,q.pt.pose(t))]
-    b=lambda A:d_bat(A,cam,q.bat(t))
+    L=[lambda A:d_pit(A,cam,P_pit(q,t))]
+    b=lambda A:d_bat(A,cam,P_bat(q,t))
     L+= [bp,b] if by>2 else [b,bp]; im=compose(UMPBG,cam,L); d=ImageDraw.Draw(im); zbox(d,cam); x,y,k,z=cam.pj(q.ball(t)); 
     if z>.5 and t>=0: ball(d,x,y,max(9,.121*k*1.7))
     return im
@@ -150,8 +161,8 @@ def zbox(d,cam,al=None):
     c=[cam.pj((x,1.417,z))[:2] for x,z in((-.83,3.35),(.83,3.35),(.83,1.6),(-.83,1.6))]; d.line(c+[c[0]],fill=WHITE,width=4)
 def v_pit(q,t):                           # 투수 눈: 던진 뒤 공을 따라 당겨 본다
     z=ease((t+.05)/.35); h=q.pt.pose(min(t,.05))["head"]; hd=V(.1+.25*h[0],h[1],h[2]+.15); f=3300+2500*z; tg=V(.5*(1-z),0,3.0); cam=Cam(hd,tg,f=f,cy=1010); hc=Cam(hd+V(.0,1.2,.1),hd+V(-.55,-3,-.55),f=1150,cy=1120); far=68
-    bg=world(cam,far,True); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,q.bat(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
-    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,q.pt.pose(t),("eLeft",)+(() if t>.0 else ("eRight",))))
+    bg=world(cam,far,True); L=[lambda A:d_back(A,cam),lambda A:d_bat(A,cam,P_bat(q,t)),lambda A:trails(A,cam,q,t) if t>0 else None]
+    if M3 and t<.09: L.append(lambda A:d_pit(A,hc,P_pit(q,t),("eLeft",)+(() if t>.0 else ("eRight",))))
     elif t<.09: L.append(lambda A:draw(A,hc,[p for p in parts(q.pt.pose(t),PKIT,skip=("head","body","leg")+(("thr",) if t>.02 else ())) if not(p[0]=="c" and p[5]==PKIT["jersey"])])) 
     im=compose(bg,cam,L); d=ImageDraw.Draw(im); zbox(d,cam)
     if t>=0: blk(im,cam,q.ball(t),9)
@@ -159,7 +170,7 @@ def v_pit(q,t):                           # 투수 눈: 던진 뒤 공을 따라
     return im
 def v_bat(q,t):                           # 타자 눈
     p=q.bat(t); hd=V(2.75*MX,.55,5.35); k=ease(t/.25) if t>0 else 0; b=q.ball(max(0,t)); tg=V(-.9,54,4.6)*(1-.45*k)+b*.45*k; f=5600-3300*k; cam=Cam(hd,tg,f=f,cy=1010); bg=world(cam,400)
-    L=[lambda A:d_pit(A,cam,q.pt.pose(t)),lambda A:trails(A,cam,q,t) if t>0 else None]
+    L=[lambda A:d_pit(A,cam,P_pit(q,t)),lambda A:trails(A,cam,q,t) if t>0 else None]
     im=compose(bg,cam,L); 
     if t>0: blk(im,cam,b,12)
     return im
@@ -176,7 +187,7 @@ def v_fly(q,t):                           # 타구를 따라가는 높은 카메
         # 타자 주자
         w=min(1,max(0,(s-.5)/4.1)); x,y=2.5*MX+(62-2.5*MX)*w,1+(62-1)*w; r=math.sin(s*15) if w<1 else 0
         if M3 and s>.45: d_run(A,cam,x,y,(1,1),s*11,1. if w<1 else 0.)
-        elif M3: d_bat(A,cam,q.bat(t))
+        elif M3: d_bat(A,cam,P_bat(q,t))
         T=torso(V(x,y,3.2),45,45,(.12,.12,1)); T.update(R=V(x+.9,y-.2+r*.7,3.6),G=V(x-.4,y+.8-r*.7,3.6),fL=V(x-.4+r*1.2,y+.4+r*1.2,.2+max(0,r)*.7),fR=V(x+.4-r*1.2,y-.4-r*1.2,.2+max(0,-r)*.7),head=V(x+.2,y+.2,5.6),look=V(.7,.7,0),t=-1); K_=dict(KIT,glove=None,toe=(.7,.7,0)); M3 or (A.shadow(cam,(x,y,0),1.8,1.4,.3),draw(A,cam,parts(T,K_)))
         pp=[cam.pj(q.fly(z)) for z in np.arange(0,s,.05)]; pp=[p[:2] for p in pp if p[3]>1]
         for i in range(1,len(pp)): A.poly([pp[i-1],pp[i]],(255,220,90),.35+.6*i/len(pp),7)
@@ -191,7 +202,7 @@ def runner(A,cam,x,y,f,ph,kit,amp=1.):
     if M3: return d_run(A,cam,x,y,f,ph,amp,"D" if kit is PKIT else "B")
     f=V(f[0],f[1],0); f=f/np.linalg.norm(f); g=V(f[1],-f[0],0); r=math.sin(ph)*amp; P=V(x,y,0); a=math.degrees(math.atan2(f[1],f[0])); T=torso(P+V(0,0,3.2),a,a,tuple(f*.17+V(0,0,1)))
     T.update(R=P+g*.95+f*(.35+r*1.1)+V(0,0,3.7+r*.3),G=P-g*.95+f*(.35-r*1.1)+V(0,0,3.7-r*.3),fL=P-g*.4+f*r*1.7+V(0,0,.2+max(0,-r)*.9),fR=P+g*.4-f*r*1.7+V(0,0,.2+max(0,r)*.9),head=P+f*.28+V(0,0,5.6),look=f,t=-1); A.shadow(cam,(x,y,0),1.8,1.4,.3); draw(A,cam,parts(T,dict(kit,toe=(f[0],f[1],0))))
-def v_run(w):                             # w: 0~1
+def v_run(w,tm=0.):                             # w: 0~1
     end=_L[np.argmin(abs(_u-NB))]; l=end*(w if NB==4 else 1-(1-w)**1.25); at=lambda q:V(*[np.interp(q,_L,_xy[:,j]) for j in(0,1)]); p=at(l); f=at(min(end,l+4))-at(max(0,min(end,l+4)-6)); c=V(0,_B-4)
     o_=p-c; n=np.linalg.norm(o_); cp=p-o_/n*min(n,39); cam=Cam((cp[0],cp[1],10.5),(p[0],p[1],4.2),f=1500,cy=1010); bg=world(cam,400 if o_[1]>-20 else 400-300*min(1,(-20-o_[1])/25))
     fld=((-46,92),(-6,140),(46,92),(66,82),(-72,82),(-150,250),(0,318),(140,262)); F_=V(*(o_/n),0)
@@ -199,10 +210,10 @@ def v_run(w):                             # w: 0~1
         M=[((x,y),"D") for x,y in fld if np.hypot(x-p[0],y-p[1])>9]+([((4.5,-7),"T"),((-1,-9),"T"),((-6,-6),"T")] if NB==4 else [])
         M=[m for m in M if (V(*m[0])-cp)@F_[:2]>4]+[(tuple(p),"R")]
         for (x,y),k in sorted(M,key=lambda m:-((V(*m[0])-cp)@F_[:2])):
-            if k=="R": runner(A,cam,x,y,f,l*2*math.pi/12,dict(KIT,glove=None))
+            if k=="R": runner(A,cam,x,y,f,l*2*math.pi/(17 if M3 else 12),dict(KIT,glove=None),ease(max(0.,(end-l)/12)) if M3 else 1.)
             elif k=="D": runner(A,cam,x,y,cp-V(x,y)+1e-3,0,PKIT,.0)
             else:                          # 홈에서 두 팔 들고 기다리는 동료
-                j=.35*abs(math.sin(w*40+x)); T=torso(V(x,y,3.2+j),90,90,(0,.05,1)); T.update(R=V(x+1.1,y+.4,7+j),G=V(x-1.1,y+.4,7+j),fL=V(x-.45,y,.2+j),fR=V(x+.45,y,.2+j),head=V(x,y+.15,5.6+j),look=V(0,1,0),t=-1); M3.man(A,cam,MB,dict(T,fL=T["fL"],poL=V(-.6,-.3,.2),poR=V(.6,-.3,.2)),(0,1,0),RB) if M3 else (A.shadow(cam,(x,y,0),1.8,1.4,.3),draw(A,cam,parts(T,dict(KIT,glove=None,toe=(0,1,0)))))
+                j=.35*(.5-.5*math.cos(tm*9+x)); T=torso(V(x,y,3.2+j),90,90,(0,.05,1)); T.update(R=V(x+1.1,y+.4,7+j),G=V(x-1.1,y+.4,7+j),fL=V(x-.45,y,.2+j),fR=V(x+.45,y,.2+j),head=V(x,y+.15,5.6+j),look=V(0,1,0),t=-1); M3.man(A,cam,MB,dict(T,fL=T["fL"],poL=V(-.6,-.3,.2),poR=V(.6,-.3,.2)),(0,1,0),RB) if M3 else (A.shadow(cam,(x,y,0),1.8,1.4,.3),draw(A,cam,parts(T,dict(KIT,glove=None,toe=(0,1,0)))))
     im=compose(bg,cam,[men]); d=ImageDraw.Draw(im); done=1+float(np.interp(l,_L,_u))-1+1e-3
     cx,cy,q=540,1482,74; rr(d,(cx-190,cy-140,cx+190,cy+140),fill=(10,14,28),out=(92,108,146)); pt=[(cx,cy+q),(cx+q*1.25,cy),(cx,cy-q),(cx-q*1.25,cy)]; d.line(pt+[pt[0]],fill=(92,108,146),width=5)
     for i,(x,y) in enumerate(pt):
@@ -273,7 +284,7 @@ def s_pitch(i,u):
     if last and CW and ck.cw<=u<ck.rn:
         im=crowd(u-ck.cw); d=ImageDraw.Draw(im); head(d,i,o,"관중석",True); text(d,(W/2,1010),"넘어갔다!",190,YEL,sh=True); return im
     if last and NB and u>=ck.rn:
-        w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
+        w=min(1,(u-ck.rn)/(RUN-.9)); im=v_run(w,u-ck.rn); d=ImageDraw.Draw(im); head(d,i,o,"베이스 도는 중 · 빠르게 보기",True); e=u-ck.rn-(RUN-.9)
         if e>0: text(d,(W/2,1225),"홈인!" if NB==4 else f"{NB}루 도착!",int(200*(1+.8*(1-ease(e/.16)))),YEL,sh=True)
         return im
     if ck.ub and u>=ck.ub: im=v_fly(q,t); lab="타구 추적"

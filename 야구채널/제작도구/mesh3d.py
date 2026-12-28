@@ -8,6 +8,23 @@ def fr(d,s):
     a=nrm(d); b=s-a*(s@a); n=np.linalg.norm(b)
     if n<1e-4: b=V(.3,.5,.8); b=b-a*(b@a); n=np.linalg.norm(b)
     b=b/n; return np.column_stack([a,b,np.cross(a,b)])
+def hinge(T,k,u,pole):
+    """팔꿈치·무릎이 접히는 축. 바로 앞 순간의 축을 이어받아서 관절이 갑자기 뒤집히지 않는다"""
+    u=nrm(u); q=np.cross(pole,u); c=np.linalg.norm(q)/(np.linalg.norm(pole)+1e-9)
+    if k in T.get("hin",()): h=T["hin"][k]; return nrm(h-u*(h@u))
+    st=T.get("st")
+    if st is None or k not in st: return nrm(q)
+    h=st[k]; h=nrm(h-u*(h@u)); q=nrm(q); a=math.atan2(np.cross(h,q)@u,h@q); a=max(-STEP,min(STEP,a*.12))*min(1,c*1.6); return nrm(h*math.cos(a)+np.cross(u,h)*math.sin(a))
+HZ_=240; STEP=math.radians(3.2)              # 1/240초마다 최대 3.2도까지만 원하는 쪽으로 돌아간다
+class Smooth:
+    """자세 함수 fn(t)를 미리 훑어 관절 축을 매끄럽게 이어 둔다. 어느 시각을 먼저 그려도 결과가 같다"""
+    def __init__(s,mdl,fn,toe,a=-1.75,b=1.75):
+        s.fn,s.t=fn,np.arange(a,b,1/HZ_); st={}; R=[]
+        for t in s.t: T=dict(fn(t),st=st); mdl.bones(T,toe); st=T["new"]; R.append(st)
+        s.h={}
+        for k in R[0]:
+            H=np.array([r[k] for r in R]); n=9; w=np.hanning(n+2)[1:-1]; w/=w.sum(); H=np.column_stack([np.convolve(np.pad(H[:,i],n//2,mode="edge"),w,"valid") for i in range(3)]); s.h[k]=H/np.linalg.norm(H,axis=1,keepdims=True)
+    def __call__(s,t): return dict(s.fn(t),hin={k:V(*[np.interp(t,s.t,H[:,i]) for i in range(3)]) for k,H in s.h.items()})
 def M_(Rt,Rr,sc,o_t,o_r): A=Rt@np.diag(sc)@Rr.T; return np.column_stack([A,o_t-A@o_r])
 @njit(cache=True,fastmath=True)
 def raster(xy,iz,uv,sh,sp,tri,tex,col,zb,al):
@@ -103,23 +120,25 @@ class Model:
         ap=lambda M,p:M[:,:3]@p+M[:,3]
         lk=T["look"]; hr=(R["Head"]+R["head_end"])/2; hu=nrm(up*.5+V(0,0,1)); hu=nrm(hu-lk*(hu@lk)); Hm=M_(fr(hu,np.cross(UPv,lk)),RT,(g,g,g),T["head"],V(0,hr[1],hr[2])); O["Head"]=O["head_end"]=O["headfront"]=Hm
         nb,nt=ap(O["Spine"],R["neck"]),ap(Hm,R["Head"]); O["neck"]=M_(fr(nt-nb,left(T["S"])),fr(R["Head"]-R["neck"],V(-1,0,0)),(np.linalg.norm(nt-nb)/np.linalg.norm(R["Head"]-R["neck"]),g,g),nb,R["neck"])
-        def limb(n1,n2,n3,a,m,b,pole,rp,extra=()):
-            for x,y,p,q in((n1,n2,a,m),(n2,n3,m,b)): O[x]=M_(fr(q-p,pole),fr(R[y]-R[x],rp),(np.linalg.norm(q-p)/np.linalg.norm(R[y]-R[x]),g,g),p,R[x])
+        T["new"]={}
+        def limb(n1,n2,n3,a,m,b,h,rp):                          # 두 뼈 모두 접히는 축을 기준으로 돌려서 비틀림이 이어진다
+            rh=np.cross(rp,nrm(R[n3]-R[n1])); T["new"][n1]=h
+            for x,y,p,q in((n1,n2,a,m),(n2,n3,m,b)): O[x]=M_(fr(q-p,h),fr(R[y]-R[x],rh),(np.linalg.norm(q-p)/np.linalg.norm(R[y]-R[x]),g,g),p,R[x])
         for sd,c in(("Left","L"),("Right","R")):
             h=ap(O["Hips"],R[sd+"UpLeg"]); ft=T["f"+c]; ah=R[sd+"Foot"][2]*g; an=V(ft[0],ft[1],ft[2]-.15+ah); po=T["F"]*1.+nrm(ft-h)*.05+V(0,0,.1); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.05 for x,y in(("UpLeg","Leg"),("Leg","Foot"))]
             te=nrm(V(*toe)); lift=min(1,max(0,(ft[2]-.25)/.9)); back=-.35*nrm(V(te[0],te[1],0)); an=an-te*.12
-            kn=ik(h,an,l1,l2,po); limb(sd+"UpLeg",sd+"Leg",sd+"Foot",h,kn,an,po,V(0,1,0)); sn=nrm(an-kn); tp=te-sn*(te@sn); td=nrm(te*(1-lift)+nrm(tp)*lift+V(0,0,-.35)*lift) if np.linalg.norm(tp)>.05 else te
+            hx=hinge(T,sd+"UpLeg",an-h,po); kn=ik(h,an,l1,l2,np.cross(nrm(an-h),hx)); limb(sd+"UpLeg",sd+"Leg",sd+"Foot",h,kn,an,hx,V(0,1,0)); sn=nrm(an-kn); tp=te-sn*(te@sn); td=nrm(te*(1-lift)+nrm(tp)*lift+V(0,0,-.35)*lift) if np.linalg.norm(tp)>.05 else te
             rd=R[sd+"ToeBase"]-R[sd+"Foot"]; rd=V(rd[0],rd[1],0); O[sd+"Foot"]=M_(fr(td,UPv),fr(rd,UPv),(g,g,g),an,R[sd+"Foot"]); O[sd+"ToeBase"]=O[sd+"Toe_end"]=O[sd+"Foot"]
             # 팔
             sh=ap(O["Spine"],R[sd+"Arm"]); d,f,n=s.hand[sd]; Hr=fr(d,f); l1,l2=[np.linalg.norm(R[sd+x]-R[sd+y])*g*1.08 for x,y in(("Arm","ForeArm"),("ForeArm","Hand"))]; gp=s.grip[sd]*g
             if "H" in T:
                 B=T["B"]; tg=T["H"]+(B*.24 if c=="L" else -B*.1); po=V(.4,-.6,-1) if c=="L" else V(-.3,.5,-1); dd=nrm(tg-sh)
-                for _ in range(3): Rt=fr(np.cross(np.cross(B,dd),B),B); wr=tg-Rt@(Hr.T@gp); el=ik(sh,wr,l1,l2,po); dd=nrm(wr-el)
+                for _ in range(3): Rt=fr(np.cross(np.cross(B,dd),B),B); wr=tg-Rt@(Hr.T@gp); hx=hinge(T,sd+"Arm",wr-sh,po); el=ik(sh,wr,l1,l2,np.cross(nrm(wr-sh),hx)); dd=nrm(wr-el)
             else:
                 tg=T["R" if c=="R" else "G"]; po=T.get("po"+c); po=po if po is not None else ((V(-.8,.4,-.5) if T["t"]>-.4 else V(-.3,.3,-1)) if c=="R" else V(.5,-.2,-1)); dd=nrm(tg-sh)
-                for _ in range(2): wr=tg-dd*np.linalg.norm(gp)*.9; el=ik(sh,wr,l1,l2,po); dd=nrm(wr-el)
-                q=nrm(-po+dd*(po@dd)); Rt=fr(dd,q)
-            limb(sd+"Arm",sd+"ForeArm",sd+"Hand",sh,el,wr,po,V(0,-1,0)); s.wr[sd]=(wr,Rt,el); O[sd+"Hand"]=O[sd+"Hand_End"]=M_(Rt,Hr,(g,g,g),wr,R[sd+"Hand"])
+                for _ in range(3): wr=tg-dd*np.linalg.norm(gp)*.9; hx=hinge(T,sd+"Arm",wr-sh,po); el=ik(sh,wr,l1,l2,np.cross(nrm(wr-sh),hx)); dd=nrm(wr-el)
+                a_=nrm(R[sd+"Hand"]-R[sd+"ForeArm"]); rh=np.cross(V(0,-1,0),nrm(R[sd+"Hand"]-R[sd+"Arm"])); Rt=fr(dd,hx)@fr(a_,rh).T@Hr      # 손은 팔뚝을 그대로 따라간다
+            limb(sd+"Arm",sd+"ForeArm",sd+"Hand",sh,el,wr,hx,V(0,-1,0)); s.wr[sd]=(wr,Rt,el); O[sd+"Hand"]=O[sd+"Hand_End"]=M_(Rt,Hr,(g,g,g),wr,R[sd+"Hand"])
         return np.array([O[n] for n in s.name])
     def pose(s,T,toe):
         B=s.bones(T,toe); X=np.zeros_like(s.P); N=np.zeros_like(s.N)
@@ -167,12 +186,23 @@ def man(art,cam,mdl,T,toe,rule=None,wm=False,only=None,shadow=True,glove=False):
         if k not in mdl.tx: mdl.tx[k]=[np.vstack([t,cv2.resize(et,(t.shape[1],max(8,t.shape[0]//8)))]) for t in tx]
         tx=mdl.tx[k]; r=8/9; uv=np.column_stack([uv[:,0],uv[:,1]*r]).astype(np.float32); u=np.column_stack([u[:,0],r+.004+u[:,1]*(1-r-.008)]).astype(np.float32); X3=np.vstack([X3,P]); N3=np.vstack([N3,Nb]); uv=np.vstack([uv,u]); tri=np.vstack([tri,tr+q])
     put(art,cam,X3,N3,uv,tri,tx,shadow)
+_bb={}
+def _bob(amp,L1,L2,ph):                                        # 골반 높이: 디딘 발에 맞추되 물결처럼 매끄럽게 오르내린다
+    k=(round(L1,3),)
+    if k not in _bb:
+        q=np.linspace(0,2*math.pi,96,endpoint=False); v=[]
+        for p in q:
+            z=[]
+            for e in(0,math.pi): a=math.radians(12+37*math.sin(p+e)); fx=math.radians(14+94*((1+math.cos(p+e-.25))/2)**2.2)+.06; z.append(math.cos(a)*L1+math.cos(a-fx)*L2)
+            v.append(max(z))
+        v=np.array(v); _bb[k]=(v.mean()+.05,2*(v*np.cos(2*q)).mean()*.75,2*(v*np.sin(2*q)).mean()*.75)
+    m,c,s=_bb[k]; stand=L1+math.cos(.06)*L2; return stand*(1-amp)+amp*(m+c*math.cos(2*ph)+s*math.sin(2*ph))
 def run_pose(x,y,f,ph,amp=1.,g=1.05):
     """달리기 자세. amp 0이면 서 있는 자세"""
     f=nrm(V(f[0],f[1],0)); l=V(-f[1],f[0],0); L1,L2=1.27*g,1.3*g; leg=[]
     for k in(0,math.pi):
-        a=math.radians(12+37*math.sin(ph+k))*amp; fx=math.radians(14+92*max(0,math.cos(ph+k-.25))**1.3)*amp+.06; d=lambda q:f*math.sin(q)-V(0,0,math.cos(q)); leg.append(d(a)*L1+d(a-fx)*L2)
-    low=min(q[2] for q in leg); pz=-low+.57*g-.15+.15+amp*.42*max(0,abs(math.sin(ph))-.45); pel=V(x,y,pz); up=nrm(f*.16*amp+V(0,0,1)); tw=.32*amp*math.sin(ph); F=f; S=nrm(f*math.cos(tw)+l*math.sin(tw)); ch=pel+up*1.62; T=dict(pel=pel,ch=ch,F=F,S=S,up=up,look=nrm(f+V(0,0,-.03)),t=-1); T["head"]=ch+f*(.1+.1*amp)+V(0,0,.74)
+        a=math.radians(12+37*math.sin(ph+k))*amp; fx=math.radians(14+94*((1+math.cos(ph+k-.25))/2)**2.2)*amp+.06; d=lambda q:f*math.sin(q)-V(0,0,math.cos(q)); leg.append(d(a)*L1+d(a-fx)*L2)
+    pz=_bob(amp,L1,L2,ph)+.57*g; pel=V(x,y,pz); up=nrm(f*.16*amp+V(0,0,1)); tw=.32*amp*math.sin(ph); F=f; S=nrm(f*math.cos(tw)+l*math.sin(tw)); ch=pel+up*1.62; T=dict(pel=pel,ch=ch,F=F,S=S,up=up,look=nrm(f+V(0,0,-.03)),t=-1); T["head"]=ch+f*(.1+.1*amp)+V(0,0,.74)
     for c,q,sg in(("L",leg[0],1),("R",leg[1],-1)):
-        T["f"+c]=pel+l*.34*sg+q+V(0,0,-.57*g+.15); sw=-math.sin(ph if sg>0 else ph+math.pi)*amp; sh=ch+nrm(V(-S[1],S[0],0))*.68*sg; ua=nrm(f*(.75*sw-.25*amp)+l*.22*sg+V(0,0,-1)); el=sh+ua*.85; fa=nrm(f*(.95+.3*sw)*amp+V(0,0,.55*amp+.35*sw*amp-1.1*(1-amp))-l*.25*sg*amp+l*.1*sg); T["G" if c=="L" else "R"]=el+fa*1.12; T["po"+c]=nrm(-f*1.+l*.35*sg-V(0,0,.35))
+        F_=pel+l*.34*sg+q+V(0,0,-.57*g+.15); z=F_[2]-.15; F_[2]=.15+(z+math.sqrt(z*z+.012))/2; T["f"+c]=F_; sw=-math.sin(ph if sg>0 else ph+math.pi)*amp; sh=ch+nrm(V(-S[1],S[0],0))*.68*sg; ua=nrm(f*(.75*sw-.25*amp)+l*.22*sg+V(0,0,-1)); el=sh+ua*.85; fa=nrm(f*(.95+.3*sw)*amp+V(0,0,.55*amp+.35*sw*amp-1.1*(1-amp))-l*.25*sg*amp+l*.1*sg); T["G" if c=="L" else "R"]=el+fa*1.12; T["po"+c]=nrm(-f*1.+l*.35*sg-V(0,0,.35)); T["hin"]=dict(T.get("hin",{}),**{("Left" if c=="L" else "Right")+"Arm":-l,("Left" if c=="L" else "Right")+"UpLeg":np.cross(f,V(0,0,-1))})
     return T,tuple(f)
