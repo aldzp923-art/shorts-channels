@@ -16,7 +16,8 @@ class Model:
         s.r=odds(B["삼진율"]*a["MLB_삼진배수"])/odds(a["리그_삼진율"]); s.h=h*a["인플레이안타_배수"]
         g,l,f=B["땅볼"]*.76,B["직선타"]*.33,B["뜬공"]*.80; s.gs=g/(g+l+f)                     # 타구 종류별 아웃 비율
     def adj(s,p): return inv(odds(p)*s.r)
-    def pitch(s,p,k):                                                                          # 공 하나의 결과 확률
+    def mixat(s,b,k): return s.M2 if k==2 else s.M0                                            # 카운트별 구종 배분(이 모델은 2스트라이크 전후 2구간)
+    def pitch(s,p,k,b=0):                                                                          # 공 하나의 결과 확률
         sw=s.sw[k==2]; w=s.adj((s.two if k==2 else s.all)[p][1]); cs=(1-sw)*(s.c*.6 if k==2 else s.c); ip=sw*(1-w)*(1-s.f)
         return dict(zip(RES,(sw*w,sw*(1-w)*s.f,ip*(1-s.h)*s.gs,ip*(1-s.h)*(1-s.gs),ip*s.h,cs,1-sw-cs)))
     def pa(s,c,h):                                                                             # 삼진/볼넷/안타/범타
@@ -44,7 +45,7 @@ class Model:
                 if res not in("볼","루킹 스트라이크") and d<.35: return x,z
         b=k=0; L=[]
         while True:
-            M=s.M2 if k==2 else s.M0; p=KS[g.choice(5,p=[M[x] for x in KS])]; pr=s.pitch(p,k); ps=np.array(list(pr.values())); res=RES[g.choice(7,p=ps/ps.sum())]; x,z=loc(p,res)
+            M=s.mixat(b,k); p=KS[g.choice(5,p=[M[x] for x in KS])]; pr=s.pitch(p,k,b); ps=np.array(list(pr.values())); res=RES[g.choice(7,p=ps/ps.sum())]; x,z=loc(p,res)
             o=dict(번호=len(L)+1,구종=NM[p],카운트=[b,k],결과=res,확률={a:round(100*v) for a,v in pr.items()},구속_kmh=round((q[p]["구속"]+g.standard_normal())*1.609344,1),회전수_rpm=int(round(q[p]["회전"]+80*g.standard_normal())),도착_x=round(x,2),도착_z=round(z,2))
             if res not in("볼","루킹 스트라이크"):
                 n=NM[p] if NM[p] in K.P else "커브"; c=K.contact(n,Q[n],two=k==2); la=c["la"]; F=c["fair"]
