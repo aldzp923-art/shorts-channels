@@ -1,0 +1,1527 @@
+{
+  "meta": {
+    "name": "battery_summary",
+    "generated_at": "2026-12-29 18:34 KST",
+    "source": {
+      "pitch_log": "Baseball Savant Statcast Search CSV (regular season 2025-2026, team filter per team-season)",
+      "people": "MLB Stats API /api/v1/people/{id}",
+      "statcast_pitch_total": 19950
+    },
+    "metric_definitions_ref": "DATASET_README.md §4 / pitch_calling_12count_battery_tier.json meta.metric_definitions",
+    "note": "Raw empirical counts/shares only (no EB). Batteries with small n are reported as-is."
+  },
+  "batteries": [
+    {
+      "pitcher_id": "554430",
+      "pitcher_name": "Zack Wheeler",
+      "pitcher_throws": "R",
+      "catcher_id": "592663",
+      "catcher_name": "J.T. Realmuto",
+      "is_primary_catcher": true,
+      "total_pitches": 4755,
+      "pitcher_total_pitches": 5043,
+      "share_of_pitcher_pitches_pct": 94.3,
+      "years": {
+        "2025": 2394,
+        "2026": 2361
+      },
+      "metrics_all": {
+        "n": 4755,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 9.1,
+          "FC": 9.6,
+          "FF": 38.6,
+          "FS": 12.7,
+          "SI": 16.0,
+          "SL": 0.0,
+          "ST": 13.9
+        },
+        "ff_pct": 38.6,
+        "breaking_pct": 23.1,
+        "breaking_out_zone_pct": 15.1,
+        "zone_pct": 46.4,
+        "mean_plate_dist": 1.132,
+        "mean_plate_x": 0.015,
+        "mean_plate_z": 2.332,
+        "swing_pct": 50.3,
+        "whiff_pct": 14.2,
+        "whiff_per_swing_pct": 28.2,
+        "chase_pct": 33.7,
+        "denominators": {
+          "n_mix": 4755,
+          "n_zone": 4755,
+          "n_out_of_zone": 2551,
+          "n_swings": 2392,
+          "n_coords": 4755
+        }
+      },
+      "vs_L": {
+        "n": 2839,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 14.4,
+          "FC": 16.1,
+          "FF": 43.4,
+          "FS": 16.7,
+          "SI": 3.7,
+          "SL": 0.0,
+          "ST": 5.7
+        },
+        "ff_pct": 43.4,
+        "breaking_pct": 20.2,
+        "breaking_out_zone_pct": 14.5,
+        "zone_pct": 45.2,
+        "mean_plate_dist": 1.145,
+        "mean_plate_x": 0.01,
+        "mean_plate_z": 2.34,
+        "swing_pct": 50.9,
+        "whiff_pct": 14.3,
+        "whiff_per_swing_pct": 28.1,
+        "chase_pct": 32.2,
+        "denominators": {
+          "n_mix": 2839,
+          "n_zone": 2839,
+          "n_out_of_zone": 1557,
+          "n_swings": 1446,
+          "n_coords": 2839
+        }
+      },
+      "vs_R": {
+        "n": 1916,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 1.3,
+          "FC": 0.1,
+          "FF": 31.5,
+          "FS": 6.8,
+          "SI": 34.3,
+          "SL": 0.0,
+          "ST": 26.0
+        },
+        "ff_pct": 31.5,
+        "breaking_pct": 27.3,
+        "breaking_out_zone_pct": 16.1,
+        "zone_pct": 48.1,
+        "mean_plate_dist": 1.114,
+        "mean_plate_x": 0.022,
+        "mean_plate_z": 2.32,
+        "swing_pct": 49.4,
+        "whiff_pct": 14.0,
+        "whiff_per_swing_pct": 28.3,
+        "chase_pct": 36.0,
+        "denominators": {
+          "n_mix": 1916,
+          "n_zone": 1916,
+          "n_out_of_zone": 994,
+          "n_swings": 946,
+          "n_coords": 1916
+        }
+      }
+    },
+    {
+      "pitcher_id": "694973",
+      "pitcher_name": "Paul Skenes",
+      "pitcher_throws": "R",
+      "catcher_id": "680779",
+      "catcher_name": "Henry Davis",
+      "is_primary_catcher": true,
+      "total_pitches": 5490,
+      "pitcher_total_pitches": 5887,
+      "share_of_pitcher_pitches_pct": 93.3,
+      "years": {
+        "2025": 2693,
+        "2026": 2797
+      },
+      "metrics_all": {
+        "n": 5490,
+        "mix_pct": {
+          "CH": 12.1,
+          "CU": 2.6,
+          "FC": 0.0,
+          "FF": 40.2,
+          "FS": 11.0,
+          "SI": 11.1,
+          "SL": 6.7,
+          "ST": 16.4
+        },
+        "ff_pct": 40.2,
+        "breaking_pct": 25.7,
+        "breaking_out_zone_pct": 13.0,
+        "zone_pct": 48.7,
+        "mean_plate_dist": 1.1,
+        "mean_plate_x": -0.107,
+        "mean_plate_z": 2.323,
+        "swing_pct": 50.3,
+        "whiff_pct": 13.5,
+        "whiff_per_swing_pct": 26.8,
+        "chase_pct": 31.6,
+        "denominators": {
+          "n_mix": 5490,
+          "n_zone": 5490,
+          "n_out_of_zone": 2818,
+          "n_swings": 2761,
+          "n_coords": 5490
+        }
+      },
+      "vs_L": {
+        "n": 3101,
+        "mix_pct": {
+          "CH": 16.5,
+          "CU": 4.2,
+          "FC": 0.0,
+          "FF": 45.5,
+          "FS": 14.4,
+          "SI": 4.8,
+          "SL": 6.1,
+          "ST": 8.5
+        },
+        "ff_pct": 45.5,
+        "breaking_pct": 18.8,
+        "breaking_out_zone_pct": 10.0,
+        "zone_pct": 47.5,
+        "mean_plate_dist": 1.108,
+        "mean_plate_x": -0.262,
+        "mean_plate_z": 2.347,
+        "swing_pct": 51.1,
+        "whiff_pct": 14.4,
+        "whiff_per_swing_pct": 28.2,
+        "chase_pct": 31.0,
+        "denominators": {
+          "n_mix": 3101,
+          "n_zone": 3101,
+          "n_out_of_zone": 1628,
+          "n_swings": 1584,
+          "n_coords": 3101
+        }
+      },
+      "vs_R": {
+        "n": 2389,
+        "mix_pct": {
+          "CH": 6.3,
+          "CU": 0.5,
+          "FC": 0.0,
+          "FF": 33.4,
+          "FS": 6.6,
+          "SI": 19.2,
+          "SL": 7.5,
+          "ST": 26.6
+        },
+        "ff_pct": 33.4,
+        "breaking_pct": 34.6,
+        "breaking_out_zone_pct": 16.9,
+        "zone_pct": 50.2,
+        "mean_plate_dist": 1.09,
+        "mean_plate_x": 0.095,
+        "mean_plate_z": 2.293,
+        "swing_pct": 49.3,
+        "whiff_pct": 12.3,
+        "whiff_per_swing_pct": 25.0,
+        "chase_pct": 32.5,
+        "denominators": {
+          "n_mix": 2389,
+          "n_zone": 2389,
+          "n_out_of_zone": 1190,
+          "n_swings": 1177,
+          "n_coords": 2389
+        }
+      }
+    },
+    {
+      "pitcher_id": "694819",
+      "pitcher_name": "Jacob Misiorowski",
+      "pitcher_throws": "R",
+      "catcher_id": "661388",
+      "catcher_name": "William Contreras",
+      "is_primary_catcher": true,
+      "total_pitches": 2981,
+      "pitcher_total_pitches": 3814,
+      "share_of_pitcher_pitches_pct": 78.2,
+      "years": {
+        "2025": 852,
+        "2026": 2129
+      },
+      "metrics_all": {
+        "n": 2981,
+        "mix_pct": {
+          "CH": 2.7,
+          "CU": 11.0,
+          "FC": 10.3,
+          "FF": 59.7,
+          "FS": 0.0,
+          "SI": 0.1,
+          "SL": 16.1,
+          "ST": 0.0
+        },
+        "ff_pct": 59.7,
+        "breaking_pct": 27.2,
+        "breaking_out_zone_pct": 14.1,
+        "zone_pct": 51.9,
+        "mean_plate_dist": 1.055,
+        "mean_plate_x": 0.151,
+        "mean_plate_z": 2.539,
+        "swing_pct": 51.1,
+        "whiff_pct": 16.5,
+        "whiff_per_swing_pct": 32.2,
+        "chase_pct": 34.1,
+        "denominators": {
+          "n_mix": 2980,
+          "n_zone": 2980,
+          "n_out_of_zone": 1433,
+          "n_swings": 1523,
+          "n_coords": 2980
+        }
+      },
+      "vs_L": {
+        "n": 1639,
+        "mix_pct": {
+          "CH": 4.6,
+          "CU": 13.5,
+          "FC": 11.0,
+          "FF": 61.5,
+          "FS": 0.0,
+          "SI": 0.1,
+          "SL": 9.3,
+          "ST": 0.0
+        },
+        "ff_pct": 61.5,
+        "breaking_pct": 22.8,
+        "breaking_out_zone_pct": 11.9,
+        "zone_pct": 52.6,
+        "mean_plate_dist": 1.055,
+        "mean_plate_x": 0.003,
+        "mean_plate_z": 2.576,
+        "swing_pct": 53.4,
+        "whiff_pct": 19.9,
+        "whiff_per_swing_pct": 37.3,
+        "chase_pct": 36.3,
+        "denominators": {
+          "n_mix": 1638,
+          "n_zone": 1638,
+          "n_out_of_zone": 777,
+          "n_swings": 875,
+          "n_coords": 1638
+        }
+      },
+      "vs_R": {
+        "n": 1342,
+        "mix_pct": {
+          "CH": 0.4,
+          "CU": 8.0,
+          "FC": 9.5,
+          "FF": 57.5,
+          "FS": 0.0,
+          "SI": 0.1,
+          "SL": 24.5,
+          "ST": 0.0
+        },
+        "ff_pct": 57.5,
+        "breaking_pct": 32.6,
+        "breaking_out_zone_pct": 16.8,
+        "zone_pct": 51.1,
+        "mean_plate_dist": 1.057,
+        "mean_plate_x": 0.333,
+        "mean_plate_z": 2.494,
+        "swing_pct": 48.3,
+        "whiff_pct": 12.3,
+        "whiff_per_swing_pct": 25.5,
+        "chase_pct": 31.4,
+        "denominators": {
+          "n_mix": 1342,
+          "n_zone": 1342,
+          "n_out_of_zone": 656,
+          "n_swings": 648,
+          "n_coords": 1342
+        }
+      }
+    },
+    {
+      "pitcher_id": "669373",
+      "pitcher_name": "Tarik Skubal",
+      "pitcher_throws": "L",
+      "catcher_id": "693307",
+      "catcher_name": "Dillon Dingler",
+      "is_primary_catcher": true,
+      "total_pitches": 3606,
+      "pitcher_total_pitches": 5206,
+      "share_of_pitcher_pitches_pct": 69.3,
+      "years": {
+        "2025": 2348,
+        "2026": 1258
+      },
+      "metrics_all": {
+        "n": 3606,
+        "mix_pct": {
+          "CH": 29.0,
+          "CU": 3.1,
+          "FC": 0.0,
+          "FF": 31.8,
+          "FS": 0.1,
+          "SI": 22.6,
+          "SL": 13.5,
+          "ST": 0.0
+        },
+        "ff_pct": 31.8,
+        "breaking_pct": 16.6,
+        "breaking_out_zone_pct": 8.1,
+        "zone_pct": 53.0,
+        "mean_plate_dist": 1.052,
+        "mean_plate_x": 0.074,
+        "mean_plate_z": 2.381,
+        "swing_pct": 54.6,
+        "whiff_pct": 16.8,
+        "whiff_per_swing_pct": 30.8,
+        "chase_pct": 35.5,
+        "denominators": {
+          "n_mix": 3605,
+          "n_zone": 3605,
+          "n_out_of_zone": 1693,
+          "n_swings": 1968,
+          "n_coords": 3605
+        }
+      },
+      "vs_L": {
+        "n": 689,
+        "mix_pct": {
+          "CH": 19.4,
+          "CU": 2.9,
+          "FC": 0.0,
+          "FF": 22.8,
+          "FS": 0.3,
+          "SI": 42.1,
+          "SL": 12.5,
+          "ST": 0.0
+        },
+        "ff_pct": 22.8,
+        "breaking_pct": 15.4,
+        "breaking_out_zone_pct": 6.8,
+        "zone_pct": 60.4,
+        "mean_plate_dist": 0.962,
+        "mean_plate_x": -0.134,
+        "mean_plate_z": 2.381,
+        "swing_pct": 54.6,
+        "whiff_pct": 14.5,
+        "whiff_per_swing_pct": 26.6,
+        "chase_pct": 33.7,
+        "denominators": {
+          "n_mix": 689,
+          "n_zone": 689,
+          "n_out_of_zone": 273,
+          "n_swings": 376,
+          "n_coords": 689
+        }
+      },
+      "vs_R": {
+        "n": 2917,
+        "mix_pct": {
+          "CH": 31.2,
+          "CU": 3.1,
+          "FC": 0.0,
+          "FF": 34.0,
+          "FS": 0.0,
+          "SI": 17.9,
+          "SL": 13.8,
+          "ST": 0.0
+        },
+        "ff_pct": 34.0,
+        "breaking_pct": 16.8,
+        "breaking_out_zone_pct": 8.4,
+        "zone_pct": 51.3,
+        "mean_plate_dist": 1.073,
+        "mean_plate_x": 0.123,
+        "mean_plate_z": 2.381,
+        "swing_pct": 54.6,
+        "whiff_pct": 17.3,
+        "whiff_per_swing_pct": 31.8,
+        "chase_pct": 35.8,
+        "denominators": {
+          "n_mix": 2916,
+          "n_zone": 2916,
+          "n_out_of_zone": 1420,
+          "n_swings": 1592,
+          "n_coords": 2916
+        }
+      }
+    },
+    {
+      "pitcher_id": "694819",
+      "pitcher_name": "Jacob Misiorowski",
+      "pitcher_throws": "R",
+      "catcher_id": "596142",
+      "catcher_name": "Gary Sánchez",
+      "is_primary_catcher": false,
+      "total_pitches": 520,
+      "pitcher_total_pitches": 3814,
+      "share_of_pitcher_pitches_pct": 13.6,
+      "years": {
+        "2025": 0,
+        "2026": 520
+      },
+      "metrics_all": {
+        "n": 520,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 14.3,
+          "FC": 12.1,
+          "FF": 67.6,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 6.0,
+          "ST": 0.0
+        },
+        "ff_pct": 67.6,
+        "breaking_pct": 20.2,
+        "breaking_out_zone_pct": 12.1,
+        "zone_pct": 47.8,
+        "mean_plate_dist": 1.117,
+        "mean_plate_x": 0.065,
+        "mean_plate_z": 2.656,
+        "swing_pct": 52.5,
+        "whiff_pct": 18.5,
+        "whiff_per_swing_pct": 35.2,
+        "chase_pct": 33.6,
+        "denominators": {
+          "n_mix": 519,
+          "n_zone": 519,
+          "n_out_of_zone": 271,
+          "n_swings": 273,
+          "n_coords": 519
+        }
+      },
+      "vs_L": {
+        "n": 325,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 16.9,
+          "FC": 12.9,
+          "FF": 66.8,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 3.4,
+          "ST": 0.0
+        },
+        "ff_pct": 66.8,
+        "breaking_pct": 20.3,
+        "breaking_out_zone_pct": 13.2,
+        "zone_pct": 44.9,
+        "mean_plate_dist": 1.116,
+        "mean_plate_x": -0.074,
+        "mean_plate_z": 2.706,
+        "swing_pct": 52.6,
+        "whiff_pct": 20.6,
+        "whiff_per_swing_pct": 39.2,
+        "chase_pct": 34.1,
+        "denominators": {
+          "n_mix": 325,
+          "n_zone": 325,
+          "n_out_of_zone": 179,
+          "n_swings": 171,
+          "n_coords": 325
+        }
+      },
+      "vs_R": {
+        "n": 195,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 9.8,
+          "FC": 10.8,
+          "FF": 69.1,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 10.3,
+          "ST": 0.0
+        },
+        "ff_pct": 69.1,
+        "breaking_pct": 20.1,
+        "breaking_out_zone_pct": 10.3,
+        "zone_pct": 52.6,
+        "mean_plate_dist": 1.118,
+        "mean_plate_x": 0.297,
+        "mean_plate_z": 2.572,
+        "swing_pct": 52.3,
+        "whiff_pct": 14.9,
+        "whiff_per_swing_pct": 28.4,
+        "chase_pct": 32.6,
+        "denominators": {
+          "n_mix": 194,
+          "n_zone": 194,
+          "n_out_of_zone": 92,
+          "n_swings": 102,
+          "n_coords": 194
+        }
+      }
+    },
+    {
+      "pitcher_id": "669373",
+      "pitcher_name": "Tarik Skubal",
+      "pitcher_throws": "L",
+      "catcher_id": "668670",
+      "catcher_name": "Jake Rogers",
+      "is_primary_catcher": false,
+      "total_pitches": 675,
+      "pitcher_total_pitches": 5206,
+      "share_of_pitcher_pitches_pct": 13.0,
+      "years": {
+        "2025": 501,
+        "2026": 174
+      },
+      "metrics_all": {
+        "n": 675,
+        "mix_pct": {
+          "CH": 31.1,
+          "CU": 4.9,
+          "FC": 0.0,
+          "FF": 31.1,
+          "FS": 0.0,
+          "SI": 22.4,
+          "SL": 10.5,
+          "ST": 0.0
+        },
+        "ff_pct": 31.1,
+        "breaking_pct": 15.4,
+        "breaking_out_zone_pct": 5.6,
+        "zone_pct": 53.9,
+        "mean_plate_dist": 1.041,
+        "mean_plate_x": 0.107,
+        "mean_plate_z": 2.337,
+        "swing_pct": 52.6,
+        "whiff_pct": 15.1,
+        "whiff_per_swing_pct": 28.7,
+        "chase_pct": 36.3,
+        "denominators": {
+          "n_mix": 675,
+          "n_zone": 675,
+          "n_out_of_zone": 311,
+          "n_swings": 355,
+          "n_coords": 675
+        }
+      },
+      "vs_L": {
+        "n": 164,
+        "mix_pct": {
+          "CH": 18.9,
+          "CU": 3.0,
+          "FC": 0.0,
+          "FF": 12.8,
+          "FS": 0.0,
+          "SI": 50.0,
+          "SL": 15.2,
+          "ST": 0.0
+        },
+        "ff_pct": 12.8,
+        "breaking_pct": 18.3,
+        "breaking_out_zone_pct": 6.1,
+        "zone_pct": 61.6,
+        "mean_plate_dist": 0.98,
+        "mean_plate_x": 0.042,
+        "mean_plate_z": 2.359,
+        "swing_pct": 50.6,
+        "whiff_pct": 9.1,
+        "whiff_per_swing_pct": 18.1,
+        "chase_pct": 28.6,
+        "denominators": {
+          "n_mix": 164,
+          "n_zone": 164,
+          "n_out_of_zone": 63,
+          "n_swings": 83,
+          "n_coords": 164
+        }
+      },
+      "vs_R": {
+        "n": 511,
+        "mix_pct": {
+          "CH": 35.0,
+          "CU": 5.5,
+          "FC": 0.0,
+          "FF": 37.0,
+          "FS": 0.0,
+          "SI": 13.5,
+          "SL": 9.0,
+          "ST": 0.0
+        },
+        "ff_pct": 37.0,
+        "breaking_pct": 14.5,
+        "breaking_out_zone_pct": 5.5,
+        "zone_pct": 51.5,
+        "mean_plate_dist": 1.061,
+        "mean_plate_x": 0.128,
+        "mean_plate_z": 2.33,
+        "swing_pct": 53.2,
+        "whiff_pct": 17.0,
+        "whiff_per_swing_pct": 32.0,
+        "chase_pct": 38.3,
+        "denominators": {
+          "n_mix": 511,
+          "n_zone": 511,
+          "n_out_of_zone": 248,
+          "n_swings": 272,
+          "n_coords": 511
+        }
+      }
+    },
+    {
+      "pitcher_id": "669373",
+      "pitcher_name": "Tarik Skubal",
+      "pitcher_throws": "L",
+      "catcher_id": "669257",
+      "catcher_name": "Will Smith",
+      "is_primary_catcher": false,
+      "total_pitches": 447,
+      "pitcher_total_pitches": 5206,
+      "share_of_pitcher_pitches_pct": 8.6,
+      "years": {
+        "2025": 0,
+        "2026": 447
+      },
+      "metrics_all": {
+        "n": 447,
+        "mix_pct": {
+          "CH": 21.5,
+          "CU": 6.9,
+          "FC": 0.0,
+          "FF": 46.1,
+          "FS": 0.0,
+          "SI": 11.2,
+          "SL": 14.3,
+          "ST": 0.0
+        },
+        "ff_pct": 46.1,
+        "breaking_pct": 21.3,
+        "breaking_out_zone_pct": 9.4,
+        "zone_pct": 51.9,
+        "mean_plate_dist": 1.063,
+        "mean_plate_x": 0.106,
+        "mean_plate_z": 2.343,
+        "swing_pct": 52.6,
+        "whiff_pct": 15.0,
+        "whiff_per_swing_pct": 28.5,
+        "chase_pct": 35.8,
+        "denominators": {
+          "n_mix": 447,
+          "n_zone": 447,
+          "n_out_of_zone": 215,
+          "n_swings": 235,
+          "n_coords": 447
+        }
+      },
+      "vs_L": {
+        "n": 91,
+        "mix_pct": {
+          "CH": 16.5,
+          "CU": 3.3,
+          "FC": 0.0,
+          "FF": 28.6,
+          "FS": 0.0,
+          "SI": 38.5,
+          "SL": 13.2,
+          "ST": 0.0
+        },
+        "ff_pct": 28.6,
+        "breaking_pct": 16.5,
+        "breaking_out_zone_pct": 5.5,
+        "zone_pct": 54.9,
+        "mean_plate_dist": 1.002,
+        "mean_plate_x": 0.073,
+        "mean_plate_z": 2.33,
+        "swing_pct": 54.9,
+        "whiff_pct": 16.5,
+        "whiff_per_swing_pct": 30.0,
+        "chase_pct": 48.8,
+        "denominators": {
+          "n_mix": 91,
+          "n_zone": 91,
+          "n_out_of_zone": 41,
+          "n_swings": 50,
+          "n_coords": 91
+        }
+      },
+      "vs_R": {
+        "n": 356,
+        "mix_pct": {
+          "CH": 22.8,
+          "CU": 7.9,
+          "FC": 0.0,
+          "FF": 50.6,
+          "FS": 0.0,
+          "SI": 4.2,
+          "SL": 14.6,
+          "ST": 0.0
+        },
+        "ff_pct": 50.6,
+        "breaking_pct": 22.5,
+        "breaking_out_zone_pct": 10.4,
+        "zone_pct": 51.1,
+        "mean_plate_dist": 1.079,
+        "mean_plate_x": 0.114,
+        "mean_plate_z": 2.346,
+        "swing_pct": 52.0,
+        "whiff_pct": 14.6,
+        "whiff_per_swing_pct": 28.1,
+        "chase_pct": 32.8,
+        "denominators": {
+          "n_mix": 356,
+          "n_zone": 356,
+          "n_out_of_zone": 174,
+          "n_swings": 185,
+          "n_coords": 356
+        }
+      }
+    },
+    {
+      "pitcher_id": "669373",
+      "pitcher_name": "Tarik Skubal",
+      "pitcher_throws": "L",
+      "catcher_id": "666163",
+      "catcher_name": "Ben Rortvedt",
+      "is_primary_catcher": false,
+      "total_pitches": 312,
+      "pitcher_total_pitches": 5206,
+      "share_of_pitcher_pitches_pct": 6.0,
+      "years": {
+        "2025": 0,
+        "2026": 312
+      },
+      "metrics_all": {
+        "n": 312,
+        "mix_pct": {
+          "CH": 27.6,
+          "CU": 4.8,
+          "FC": 0.0,
+          "FF": 38.1,
+          "FS": 0.0,
+          "SI": 14.7,
+          "SL": 14.7,
+          "ST": 0.0
+        },
+        "ff_pct": 38.1,
+        "breaking_pct": 19.6,
+        "breaking_out_zone_pct": 7.4,
+        "zone_pct": 45.5,
+        "mean_plate_dist": 1.066,
+        "mean_plate_x": 0.095,
+        "mean_plate_z": 2.334,
+        "swing_pct": 54.8,
+        "whiff_pct": 15.1,
+        "whiff_per_swing_pct": 27.5,
+        "chase_pct": 38.8,
+        "denominators": {
+          "n_mix": 312,
+          "n_zone": 312,
+          "n_out_of_zone": 170,
+          "n_swings": 171,
+          "n_coords": 312
+        }
+      },
+      "vs_L": {
+        "n": 46,
+        "mix_pct": {
+          "CH": 17.4,
+          "CU": 8.7,
+          "FC": 0.0,
+          "FF": 26.1,
+          "FS": 0.0,
+          "SI": 32.6,
+          "SL": 15.2,
+          "ST": 0.0
+        },
+        "ff_pct": 26.1,
+        "breaking_pct": 23.9,
+        "breaking_out_zone_pct": 17.4,
+        "zone_pct": 56.5,
+        "mean_plate_dist": 1.022,
+        "mean_plate_x": -0.068,
+        "mean_plate_z": 2.242,
+        "swing_pct": 50.0,
+        "whiff_pct": 15.2,
+        "whiff_per_swing_pct": 30.4,
+        "chase_pct": 30.0,
+        "denominators": {
+          "n_mix": 46,
+          "n_zone": 46,
+          "n_out_of_zone": 20,
+          "n_swings": 23,
+          "n_coords": 46
+        }
+      },
+      "vs_R": {
+        "n": 266,
+        "mix_pct": {
+          "CH": 29.3,
+          "CU": 4.1,
+          "FC": 0.0,
+          "FF": 40.2,
+          "FS": 0.0,
+          "SI": 11.7,
+          "SL": 14.7,
+          "ST": 0.0
+        },
+        "ff_pct": 40.2,
+        "breaking_pct": 18.8,
+        "breaking_out_zone_pct": 5.6,
+        "zone_pct": 43.6,
+        "mean_plate_dist": 1.074,
+        "mean_plate_x": 0.123,
+        "mean_plate_z": 2.35,
+        "swing_pct": 55.6,
+        "whiff_pct": 15.0,
+        "whiff_per_swing_pct": 27.0,
+        "chase_pct": 40.0,
+        "denominators": {
+          "n_mix": 266,
+          "n_zone": 266,
+          "n_out_of_zone": 150,
+          "n_swings": 148,
+          "n_coords": 266
+        }
+      }
+    },
+    {
+      "pitcher_id": "554430",
+      "pitcher_name": "Zack Wheeler",
+      "pitcher_throws": "R",
+      "catcher_id": "665561",
+      "catcher_name": "Rafael Marchán",
+      "is_primary_catcher": false,
+      "total_pitches": 288,
+      "pitcher_total_pitches": 5043,
+      "share_of_pitcher_pitches_pct": 5.7,
+      "years": {
+        "2025": 0,
+        "2026": 288
+      },
+      "metrics_all": {
+        "n": 288,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 9.0,
+          "FC": 9.4,
+          "FF": 30.9,
+          "FS": 13.9,
+          "SI": 19.8,
+          "SL": 0.0,
+          "ST": 17.0
+        },
+        "ff_pct": 30.9,
+        "breaking_pct": 26.0,
+        "breaking_out_zone_pct": 18.4,
+        "zone_pct": 37.2,
+        "mean_plate_dist": 1.213,
+        "mean_plate_x": 0.061,
+        "mean_plate_z": 2.178,
+        "swing_pct": 50.7,
+        "whiff_pct": 15.3,
+        "whiff_per_swing_pct": 30.1,
+        "chase_pct": 39.2,
+        "denominators": {
+          "n_mix": 288,
+          "n_zone": 288,
+          "n_out_of_zone": 181,
+          "n_swings": 146,
+          "n_coords": 288
+        }
+      },
+      "vs_L": {
+        "n": 156,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 16.0,
+          "FC": 17.3,
+          "FF": 37.2,
+          "FS": 19.9,
+          "SI": 8.3,
+          "SL": 0.0,
+          "ST": 1.3
+        },
+        "ff_pct": 37.2,
+        "breaking_pct": 17.3,
+        "breaking_out_zone_pct": 14.1,
+        "zone_pct": 33.3,
+        "mean_plate_dist": 1.208,
+        "mean_plate_x": -0.028,
+        "mean_plate_z": 2.272,
+        "swing_pct": 55.1,
+        "whiff_pct": 17.9,
+        "whiff_per_swing_pct": 32.6,
+        "chase_pct": 44.2,
+        "denominators": {
+          "n_mix": 156,
+          "n_zone": 156,
+          "n_out_of_zone": 104,
+          "n_swings": 86,
+          "n_coords": 156
+        }
+      },
+      "vs_R": {
+        "n": 132,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 0.8,
+          "FC": 0.0,
+          "FF": 23.5,
+          "FS": 6.8,
+          "SI": 33.3,
+          "SL": 0.0,
+          "ST": 35.6
+        },
+        "ff_pct": 23.5,
+        "breaking_pct": 36.4,
+        "breaking_out_zone_pct": 23.5,
+        "zone_pct": 41.7,
+        "mean_plate_dist": 1.219,
+        "mean_plate_x": 0.166,
+        "mean_plate_z": 2.067,
+        "swing_pct": 45.5,
+        "whiff_pct": 12.1,
+        "whiff_per_swing_pct": 26.7,
+        "chase_pct": 32.5,
+        "denominators": {
+          "n_mix": 132,
+          "n_zone": 132,
+          "n_out_of_zone": 77,
+          "n_swings": 60,
+          "n_coords": 132
+        }
+      }
+    },
+    {
+      "pitcher_id": "694973",
+      "pitcher_name": "Paul Skenes",
+      "pitcher_throws": "R",
+      "catcher_id": "682848",
+      "catcher_name": "Endy Rodríguez",
+      "is_primary_catcher": false,
+      "total_pitches": 303,
+      "pitcher_total_pitches": 5887,
+      "share_of_pitcher_pitches_pct": 5.1,
+      "years": {
+        "2025": 210,
+        "2026": 93
+      },
+      "metrics_all": {
+        "n": 303,
+        "mix_pct": {
+          "CH": 4.6,
+          "CU": 3.6,
+          "FC": 0.0,
+          "FF": 34.3,
+          "FS": 17.8,
+          "SI": 13.9,
+          "SL": 12.5,
+          "ST": 13.2
+        },
+        "ff_pct": 34.3,
+        "breaking_pct": 29.4,
+        "breaking_out_zone_pct": 14.5,
+        "zone_pct": 48.8,
+        "mean_plate_dist": 1.066,
+        "mean_plate_x": -0.063,
+        "mean_plate_z": 2.365,
+        "swing_pct": 49.5,
+        "whiff_pct": 13.9,
+        "whiff_per_swing_pct": 28.0,
+        "chase_pct": 29.7,
+        "denominators": {
+          "n_mix": 303,
+          "n_zone": 303,
+          "n_out_of_zone": 155,
+          "n_swings": 150,
+          "n_coords": 303
+        }
+      },
+      "vs_L": {
+        "n": 152,
+        "mix_pct": {
+          "CH": 8.6,
+          "CU": 3.3,
+          "FC": 0.0,
+          "FF": 46.1,
+          "FS": 20.4,
+          "SI": 3.9,
+          "SL": 9.9,
+          "ST": 7.9
+        },
+        "ff_pct": 46.1,
+        "breaking_pct": 21.1,
+        "breaking_out_zone_pct": 9.9,
+        "zone_pct": 48.0,
+        "mean_plate_dist": 1.055,
+        "mean_plate_x": -0.165,
+        "mean_plate_z": 2.405,
+        "swing_pct": 49.3,
+        "whiff_pct": 13.2,
+        "whiff_per_swing_pct": 26.7,
+        "chase_pct": 26.6,
+        "denominators": {
+          "n_mix": 152,
+          "n_zone": 152,
+          "n_out_of_zone": 79,
+          "n_swings": 75,
+          "n_coords": 152
+        }
+      },
+      "vs_R": {
+        "n": 151,
+        "mix_pct": {
+          "CH": 0.7,
+          "CU": 4.0,
+          "FC": 0.0,
+          "FF": 22.5,
+          "FS": 15.2,
+          "SI": 23.8,
+          "SL": 15.2,
+          "ST": 18.5
+        },
+        "ff_pct": 22.5,
+        "breaking_pct": 37.7,
+        "breaking_out_zone_pct": 19.2,
+        "zone_pct": 49.7,
+        "mean_plate_dist": 1.077,
+        "mean_plate_x": 0.039,
+        "mean_plate_z": 2.324,
+        "swing_pct": 49.7,
+        "whiff_pct": 14.6,
+        "whiff_per_swing_pct": 29.3,
+        "chase_pct": 32.9,
+        "denominators": {
+          "n_mix": 151,
+          "n_zone": 151,
+          "n_out_of_zone": 76,
+          "n_swings": 75,
+          "n_coords": 151
+        }
+      }
+    },
+    {
+      "pitcher_id": "694819",
+      "pitcher_name": "Jacob Misiorowski",
+      "pitcher_throws": "R",
+      "catcher_id": "643376",
+      "catcher_name": "Danny Jansen",
+      "is_primary_catcher": false,
+      "total_pitches": 166,
+      "pitcher_total_pitches": 3814,
+      "share_of_pitcher_pitches_pct": 4.4,
+      "years": {
+        "2025": 166,
+        "2026": 0
+      },
+      "metrics_all": {
+        "n": 166,
+        "mix_pct": {
+          "CH": 4.2,
+          "CU": 22.9,
+          "FC": 0.0,
+          "FF": 59.6,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 13.3,
+          "ST": 0.0
+        },
+        "ff_pct": 59.6,
+        "breaking_pct": 36.1,
+        "breaking_out_zone_pct": 18.1,
+        "zone_pct": 53.0,
+        "mean_plate_dist": 1.063,
+        "mean_plate_x": 0.202,
+        "mean_plate_z": 2.64,
+        "swing_pct": 42.2,
+        "whiff_pct": 9.6,
+        "whiff_per_swing_pct": 22.9,
+        "chase_pct": 21.8,
+        "denominators": {
+          "n_mix": 166,
+          "n_zone": 166,
+          "n_out_of_zone": 78,
+          "n_swings": 70,
+          "n_coords": 166
+        }
+      },
+      "vs_L": {
+        "n": 60,
+        "mix_pct": {
+          "CH": 10.0,
+          "CU": 31.7,
+          "FC": 0.0,
+          "FF": 56.7,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 1.7,
+          "ST": 0.0
+        },
+        "ff_pct": 56.7,
+        "breaking_pct": 33.3,
+        "breaking_out_zone_pct": 18.3,
+        "zone_pct": 55.0,
+        "mean_plate_dist": 1.025,
+        "mean_plate_x": -0.121,
+        "mean_plate_z": 2.616,
+        "swing_pct": 43.3,
+        "whiff_pct": 11.7,
+        "whiff_per_swing_pct": 26.9,
+        "chase_pct": 22.2,
+        "denominators": {
+          "n_mix": 60,
+          "n_zone": 60,
+          "n_out_of_zone": 27,
+          "n_swings": 26,
+          "n_coords": 60
+        }
+      },
+      "vs_R": {
+        "n": 106,
+        "mix_pct": {
+          "CH": 0.9,
+          "CU": 17.9,
+          "FC": 0.0,
+          "FF": 61.3,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 19.8,
+          "ST": 0.0
+        },
+        "ff_pct": 61.3,
+        "breaking_pct": 37.7,
+        "breaking_out_zone_pct": 17.9,
+        "zone_pct": 51.9,
+        "mean_plate_dist": 1.084,
+        "mean_plate_x": 0.385,
+        "mean_plate_z": 2.654,
+        "swing_pct": 41.5,
+        "whiff_pct": 8.5,
+        "whiff_per_swing_pct": 20.5,
+        "chase_pct": 21.6,
+        "denominators": {
+          "n_mix": 106,
+          "n_zone": 106,
+          "n_out_of_zone": 51,
+          "n_swings": 44,
+          "n_coords": 106
+        }
+      }
+    },
+    {
+      "pitcher_id": "694819",
+      "pitcher_name": "Jacob Misiorowski",
+      "pitcher_throws": "R",
+      "catcher_id": "606992",
+      "catcher_name": "Eric Haase",
+      "is_primary_catcher": false,
+      "total_pitches": 147,
+      "pitcher_total_pitches": 3814,
+      "share_of_pitcher_pitches_pct": 3.9,
+      "years": {
+        "2025": 147,
+        "2026": 0
+      },
+      "metrics_all": {
+        "n": 147,
+        "mix_pct": {
+          "CH": 6.2,
+          "CU": 8.2,
+          "FC": 0.0,
+          "FF": 61.6,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 24.0,
+          "ST": 0.0
+        },
+        "ff_pct": 61.6,
+        "breaking_pct": 32.2,
+        "breaking_out_zone_pct": 11.0,
+        "zone_pct": 57.5,
+        "mean_plate_dist": 0.996,
+        "mean_plate_x": 0.098,
+        "mean_plate_z": 2.672,
+        "swing_pct": 48.3,
+        "whiff_pct": 10.9,
+        "whiff_per_swing_pct": 22.5,
+        "chase_pct": 24.2,
+        "denominators": {
+          "n_mix": 146,
+          "n_zone": 146,
+          "n_out_of_zone": 62,
+          "n_swings": 71,
+          "n_coords": 146
+        }
+      },
+      "vs_L": {
+        "n": 90,
+        "mix_pct": {
+          "CH": 10.0,
+          "CU": 7.8,
+          "FC": 0.0,
+          "FF": 61.1,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 21.1,
+          "ST": 0.0
+        },
+        "ff_pct": 61.1,
+        "breaking_pct": 28.9,
+        "breaking_out_zone_pct": 11.1,
+        "zone_pct": 51.1,
+        "mean_plate_dist": 1.077,
+        "mean_plate_x": -0.051,
+        "mean_plate_z": 2.669,
+        "swing_pct": 44.4,
+        "whiff_pct": 13.3,
+        "whiff_per_swing_pct": 30.0,
+        "chase_pct": 15.9,
+        "denominators": {
+          "n_mix": 90,
+          "n_zone": 90,
+          "n_out_of_zone": 44,
+          "n_swings": 40,
+          "n_coords": 90
+        }
+      },
+      "vs_R": {
+        "n": 57,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 8.9,
+          "FC": 0.0,
+          "FF": 62.5,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 28.6,
+          "ST": 0.0
+        },
+        "ff_pct": 62.5,
+        "breaking_pct": 37.5,
+        "breaking_out_zone_pct": 10.7,
+        "zone_pct": 67.9,
+        "mean_plate_dist": 0.867,
+        "mean_plate_x": 0.337,
+        "mean_plate_z": 2.677,
+        "swing_pct": 54.4,
+        "whiff_pct": 7.0,
+        "whiff_per_swing_pct": 12.9,
+        "chase_pct": 44.4,
+        "denominators": {
+          "n_mix": 56,
+          "n_zone": 56,
+          "n_out_of_zone": 18,
+          "n_swings": 31,
+          "n_coords": 56
+        }
+      }
+    },
+    {
+      "pitcher_id": "669373",
+      "pitcher_name": "Tarik Skubal",
+      "pitcher_throws": "L",
+      "catcher_id": "676439",
+      "catcher_name": "Hunter Feduccia",
+      "is_primary_catcher": false,
+      "total_pitches": 166,
+      "pitcher_total_pitches": 5206,
+      "share_of_pitcher_pitches_pct": 3.2,
+      "years": {
+        "2025": 0,
+        "2026": 166
+      },
+      "metrics_all": {
+        "n": 166,
+        "mix_pct": {
+          "CH": 37.3,
+          "CU": 4.8,
+          "FC": 0.0,
+          "FF": 28.9,
+          "FS": 0.0,
+          "SI": 19.9,
+          "SL": 9.0,
+          "ST": 0.0
+        },
+        "ff_pct": 28.9,
+        "breaking_pct": 13.9,
+        "breaking_out_zone_pct": 6.0,
+        "zone_pct": 51.2,
+        "mean_plate_dist": 1.005,
+        "mean_plate_x": 0.141,
+        "mean_plate_z": 2.313,
+        "swing_pct": 54.2,
+        "whiff_pct": 13.3,
+        "whiff_per_swing_pct": 24.4,
+        "chase_pct": 35.8,
+        "denominators": {
+          "n_mix": 166,
+          "n_zone": 166,
+          "n_out_of_zone": 81,
+          "n_swings": 90,
+          "n_coords": 166
+        }
+      },
+      "vs_L": {
+        "n": 57,
+        "mix_pct": {
+          "CH": 28.1,
+          "CU": 8.8,
+          "FC": 0.0,
+          "FF": 29.8,
+          "FS": 0.0,
+          "SI": 31.6,
+          "SL": 1.8,
+          "ST": 0.0
+        },
+        "ff_pct": 29.8,
+        "breaking_pct": 10.5,
+        "breaking_out_zone_pct": 3.5,
+        "zone_pct": 63.2,
+        "mean_plate_dist": 0.883,
+        "mean_plate_x": 0.091,
+        "mean_plate_z": 2.326,
+        "swing_pct": 61.4,
+        "whiff_pct": 15.8,
+        "whiff_per_swing_pct": 25.7,
+        "chase_pct": 38.1,
+        "denominators": {
+          "n_mix": 57,
+          "n_zone": 57,
+          "n_out_of_zone": 21,
+          "n_swings": 35,
+          "n_coords": 57
+        }
+      },
+      "vs_R": {
+        "n": 109,
+        "mix_pct": {
+          "CH": 42.2,
+          "CU": 2.8,
+          "FC": 0.0,
+          "FF": 28.4,
+          "FS": 0.0,
+          "SI": 13.8,
+          "SL": 12.8,
+          "ST": 0.0
+        },
+        "ff_pct": 28.4,
+        "breaking_pct": 15.6,
+        "breaking_out_zone_pct": 7.3,
+        "zone_pct": 45.0,
+        "mean_plate_dist": 1.068,
+        "mean_plate_x": 0.167,
+        "mean_plate_z": 2.306,
+        "swing_pct": 50.5,
+        "whiff_pct": 11.9,
+        "whiff_per_swing_pct": 23.6,
+        "chase_pct": 35.0,
+        "denominators": {
+          "n_mix": 109,
+          "n_zone": 109,
+          "n_out_of_zone": 60,
+          "n_swings": 55,
+          "n_coords": 109
+        }
+      }
+    },
+    {
+      "pitcher_id": "694973",
+      "pitcher_name": "Paul Skenes",
+      "pitcher_throws": "R",
+      "catcher_id": "663698",
+      "catcher_name": "Joey Bart",
+      "is_primary_catcher": false,
+      "total_pitches": 94,
+      "pitcher_total_pitches": 5887,
+      "share_of_pitcher_pitches_pct": 1.6,
+      "years": {
+        "2025": 94,
+        "2026": 0
+      },
+      "metrics_all": {
+        "n": 94,
+        "mix_pct": {
+          "CH": 10.6,
+          "CU": 0.0,
+          "FC": 0.0,
+          "FF": 37.2,
+          "FS": 41.5,
+          "SI": 2.1,
+          "SL": 6.4,
+          "ST": 2.1
+        },
+        "ff_pct": 37.2,
+        "breaking_pct": 8.5,
+        "breaking_out_zone_pct": 3.2,
+        "zone_pct": 57.4,
+        "mean_plate_dist": 1.036,
+        "mean_plate_x": -0.165,
+        "mean_plate_z": 2.31,
+        "swing_pct": 54.3,
+        "whiff_pct": 14.9,
+        "whiff_per_swing_pct": 27.5,
+        "chase_pct": 25.0,
+        "denominators": {
+          "n_mix": 94,
+          "n_zone": 94,
+          "n_out_of_zone": 40,
+          "n_swings": 51,
+          "n_coords": 94
+        }
+      },
+      "vs_L": {
+        "n": 61,
+        "mix_pct": {
+          "CH": 16.4,
+          "CU": 0.0,
+          "FC": 0.0,
+          "FF": 44.3,
+          "FS": 37.7,
+          "SI": 0.0,
+          "SL": 1.6,
+          "ST": 0.0
+        },
+        "ff_pct": 44.3,
+        "breaking_pct": 1.6,
+        "breaking_out_zone_pct": 0.0,
+        "zone_pct": 57.4,
+        "mean_plate_dist": 1.041,
+        "mean_plate_x": -0.292,
+        "mean_plate_z": 2.394,
+        "swing_pct": 59.0,
+        "whiff_pct": 19.7,
+        "whiff_per_swing_pct": 33.3,
+        "chase_pct": 26.9,
+        "denominators": {
+          "n_mix": 61,
+          "n_zone": 61,
+          "n_out_of_zone": 26,
+          "n_swings": 36,
+          "n_coords": 61
+        }
+      },
+      "vs_R": {
+        "n": 33,
+        "mix_pct": {
+          "CH": 0.0,
+          "CU": 0.0,
+          "FC": 0.0,
+          "FF": 24.2,
+          "FS": 48.5,
+          "SI": 6.1,
+          "SL": 15.2,
+          "ST": 6.1
+        },
+        "ff_pct": 24.2,
+        "breaking_pct": 21.2,
+        "breaking_out_zone_pct": 9.1,
+        "zone_pct": 57.6,
+        "mean_plate_dist": 1.028,
+        "mean_plate_x": 0.07,
+        "mean_plate_z": 2.155,
+        "swing_pct": 45.5,
+        "whiff_pct": 6.1,
+        "whiff_per_swing_pct": 13.3,
+        "chase_pct": 21.4,
+        "denominators": {
+          "n_mix": 33,
+          "n_zone": 33,
+          "n_out_of_zone": 14,
+          "n_swings": 15,
+          "n_coords": 33
+        }
+      }
+    }
+  ]
+}

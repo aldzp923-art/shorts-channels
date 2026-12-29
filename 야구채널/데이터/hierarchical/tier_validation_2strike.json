@@ -1,0 +1,3796 @@
+{
+  "meta": {
+    "generated_at": "2026-12-29 18:34 KST",
+    "two_strike_counts": [
+      "0-2",
+      "1-2",
+      "2-2",
+      "3-2"
+    ],
+    "tiers": [
+      "A",
+      "B",
+      "C"
+    ],
+    "method": "raw empirical shares (no EB) from the same Statcast pitch log",
+    "note": "Descriptive comparison only. Pitch-level observations are not independent (same plate appearance), and cells can be small — read n with every number."
+  },
+  "pooled_4_pitchers": {
+    "two_strike_overall": {
+      "A": {
+        "n": 2783,
+        "mix_pct": {
+          "CH": 15.9,
+          "CU": 9.2,
+          "FC": 2.3,
+          "FF": 42.2,
+          "FS": 6.1,
+          "SI": 8.9,
+          "SL": 7.9,
+          "ST": 7.5
+        },
+        "ff_pct": 42.2,
+        "breaking_pct": 24.6,
+        "breaking_out_zone_pct": 15.4,
+        "zone_pct": 43.9,
+        "mean_plate_dist": 1.205,
+        "mean_plate_x": 0.024,
+        "mean_plate_z": 2.314,
+        "swing_pct": 61.3,
+        "whiff_pct": 17.7,
+        "whiff_per_swing_pct": 28.9,
+        "chase_pct": 39.9,
+        "denominators": {
+          "n_mix": 2783,
+          "n_zone": 2783,
+          "n_out_of_zone": 1561,
+          "n_swings": 1705,
+          "n_coords": 2783
+        }
+      },
+      "B": {
+        "n": 2096,
+        "mix_pct": {
+          "CH": 17.0,
+          "CU": 8.1,
+          "FC": 2.7,
+          "FF": 39.3,
+          "FS": 6.3,
+          "SI": 9.2,
+          "SL": 7.7,
+          "ST": 9.7
+        },
+        "ff_pct": 39.3,
+        "breaking_pct": 25.5,
+        "breaking_out_zone_pct": 15.3,
+        "zone_pct": 44.2,
+        "mean_plate_dist": 1.193,
+        "mean_plate_x": 0.065,
+        "mean_plate_z": 2.31,
+        "swing_pct": 64.0,
+        "whiff_pct": 17.0,
+        "whiff_per_swing_pct": 26.6,
+        "chase_pct": 44.7,
+        "denominators": {
+          "n_mix": 2096,
+          "n_zone": 2096,
+          "n_out_of_zone": 1169,
+          "n_swings": 1342,
+          "n_coords": 2096
+        }
+      },
+      "C": {
+        "n": 1596,
+        "mix_pct": {
+          "CH": 17.5,
+          "CU": 9.3,
+          "FC": 1.8,
+          "FF": 43.1,
+          "FS": 5.9,
+          "SI": 8.3,
+          "SL": 6.5,
+          "ST": 7.6
+        },
+        "ff_pct": 43.1,
+        "breaking_pct": 23.4,
+        "breaking_out_zone_pct": 14.4,
+        "zone_pct": 41.5,
+        "mean_plate_dist": 1.204,
+        "mean_plate_x": 0.062,
+        "mean_plate_z": 2.367,
+        "swing_pct": 62.6,
+        "whiff_pct": 19.0,
+        "whiff_per_swing_pct": 30.3,
+        "chase_pct": 45.1,
+        "denominators": {
+          "n_mix": 1596,
+          "n_zone": 1596,
+          "n_out_of_zone": 934,
+          "n_swings": 999,
+          "n_coords": 1596
+        }
+      },
+      "A_minus_C": {
+        "n_A": 2783,
+        "n_C": 1596,
+        "zone_pct": 2.4,
+        "ff_pct": -0.9,
+        "breaking_pct": 1.2,
+        "breaking_out_zone_pct": 1.0,
+        "mean_plate_dist": 0.001,
+        "mean_plate_x": -0.038,
+        "mean_plate_z": -0.053,
+        "swing_pct": -1.3,
+        "whiff_pct": -1.3,
+        "whiff_per_swing_pct": -1.4,
+        "chase_pct": -5.2
+      }
+    },
+    "by_count": {
+      "0-2": {
+        "A": {
+          "n": 621,
+          "mix_pct": {
+            "CH": 15.0,
+            "CU": 10.3,
+            "FC": 1.1,
+            "FF": 48.6,
+            "FS": 4.3,
+            "SI": 6.8,
+            "SL": 6.8,
+            "ST": 7.1
+          },
+          "ff_pct": 48.6,
+          "breaking_pct": 24.2,
+          "breaking_out_zone_pct": 17.6,
+          "zone_pct": 32.7,
+          "mean_plate_dist": 1.4,
+          "mean_plate_x": 0.097,
+          "mean_plate_z": 2.344,
+          "swing_pct": 48.6,
+          "whiff_pct": 14.7,
+          "whiff_per_swing_pct": 30.1,
+          "chase_pct": 30.6,
+          "denominators": {
+            "n_mix": 621,
+            "n_zone": 621,
+            "n_out_of_zone": 418,
+            "n_swings": 302,
+            "n_coords": 621
+          }
+        },
+        "B": {
+          "n": 533,
+          "mix_pct": {
+            "CH": 18.9,
+            "CU": 8.4,
+            "FC": 1.9,
+            "FF": 41.7,
+            "FS": 5.8,
+            "SI": 5.6,
+            "SL": 8.8,
+            "ST": 8.8
+          },
+          "ff_pct": 41.7,
+          "breaking_pct": 26.1,
+          "breaking_out_zone_pct": 17.8,
+          "zone_pct": 34.0,
+          "mean_plate_dist": 1.347,
+          "mean_plate_x": 0.138,
+          "mean_plate_z": 2.343,
+          "swing_pct": 55.9,
+          "whiff_pct": 15.9,
+          "whiff_per_swing_pct": 28.5,
+          "chase_pct": 39.8,
+          "denominators": {
+            "n_mix": 533,
+            "n_zone": 533,
+            "n_out_of_zone": 352,
+            "n_swings": 298,
+            "n_coords": 533
+          }
+        },
+        "C": {
+          "n": 427,
+          "mix_pct": {
+            "CH": 17.3,
+            "CU": 9.1,
+            "FC": 0.5,
+            "FF": 45.9,
+            "FS": 4.2,
+            "SI": 3.0,
+            "SL": 9.6,
+            "ST": 10.3
+          },
+          "ff_pct": 45.9,
+          "breaking_pct": 29.0,
+          "breaking_out_zone_pct": 19.9,
+          "zone_pct": 30.0,
+          "mean_plate_dist": 1.382,
+          "mean_plate_x": 0.169,
+          "mean_plate_z": 2.411,
+          "swing_pct": 50.1,
+          "whiff_pct": 15.7,
+          "whiff_per_swing_pct": 31.3,
+          "chase_pct": 35.1,
+          "denominators": {
+            "n_mix": 427,
+            "n_zone": 427,
+            "n_out_of_zone": 299,
+            "n_swings": 214,
+            "n_coords": 427
+          }
+        },
+        "A_minus_C": {
+          "n_A": 621,
+          "n_C": 427,
+          "zone_pct": 2.7,
+          "ff_pct": 2.7,
+          "breaking_pct": -4.8,
+          "breaking_out_zone_pct": -2.3,
+          "mean_plate_dist": 0.018,
+          "mean_plate_x": -0.072,
+          "mean_plate_z": -0.067,
+          "swing_pct": -1.5,
+          "whiff_pct": -1.0,
+          "whiff_per_swing_pct": -1.2,
+          "chase_pct": -4.5
+        }
+      },
+      "1-2": {
+        "A": {
+          "n": 919,
+          "mix_pct": {
+            "CH": 18.9,
+            "CU": 10.0,
+            "FC": 1.1,
+            "FF": 41.2,
+            "FS": 5.1,
+            "SI": 7.9,
+            "SL": 7.7,
+            "ST": 7.9
+          },
+          "ff_pct": 41.2,
+          "breaking_pct": 25.7,
+          "breaking_out_zone_pct": 17.4,
+          "zone_pct": 39.9,
+          "mean_plate_dist": 1.265,
+          "mean_plate_x": 0.021,
+          "mean_plate_z": 2.306,
+          "swing_pct": 58.4,
+          "whiff_pct": 18.8,
+          "whiff_per_swing_pct": 32.2,
+          "chase_pct": 37.5,
+          "denominators": {
+            "n_mix": 919,
+            "n_zone": 919,
+            "n_out_of_zone": 552,
+            "n_swings": 537,
+            "n_coords": 919
+          }
+        },
+        "B": {
+          "n": 686,
+          "mix_pct": {
+            "CH": 19.2,
+            "CU": 9.0,
+            "FC": 1.6,
+            "FF": 38.5,
+            "FS": 4.7,
+            "SI": 8.7,
+            "SL": 6.7,
+            "ST": 11.5
+          },
+          "ff_pct": 38.5,
+          "breaking_pct": 27.3,
+          "breaking_out_zone_pct": 17.6,
+          "zone_pct": 39.2,
+          "mean_plate_dist": 1.253,
+          "mean_plate_x": 0.11,
+          "mean_plate_z": 2.305,
+          "swing_pct": 61.4,
+          "whiff_pct": 17.1,
+          "whiff_per_swing_pct": 27.8,
+          "chase_pct": 44.6,
+          "denominators": {
+            "n_mix": 686,
+            "n_zone": 686,
+            "n_out_of_zone": 417,
+            "n_swings": 421,
+            "n_coords": 686
+          }
+        },
+        "C": {
+          "n": 572,
+          "mix_pct": {
+            "CH": 22.7,
+            "CU": 7.0,
+            "FC": 1.0,
+            "FF": 41.4,
+            "FS": 6.1,
+            "SI": 8.9,
+            "SL": 5.2,
+            "ST": 7.5
+          },
+          "ff_pct": 41.4,
+          "breaking_pct": 19.8,
+          "breaking_out_zone_pct": 12.9,
+          "zone_pct": 37.4,
+          "mean_plate_dist": 1.259,
+          "mean_plate_x": 0.037,
+          "mean_plate_z": 2.366,
+          "swing_pct": 63.3,
+          "whiff_pct": 20.5,
+          "whiff_per_swing_pct": 32.3,
+          "chase_pct": 48.6,
+          "denominators": {
+            "n_mix": 572,
+            "n_zone": 572,
+            "n_out_of_zone": 358,
+            "n_swings": 362,
+            "n_coords": 572
+          }
+        },
+        "A_minus_C": {
+          "n_A": 919,
+          "n_C": 572,
+          "zone_pct": 2.5,
+          "ff_pct": -0.2,
+          "breaking_pct": 5.9,
+          "breaking_out_zone_pct": 4.5,
+          "mean_plate_dist": 0.006,
+          "mean_plate_x": -0.016,
+          "mean_plate_z": -0.06,
+          "swing_pct": -4.9,
+          "whiff_pct": -1.7,
+          "whiff_per_swing_pct": -0.1,
+          "chase_pct": -11.1
+        }
+      },
+      "2-2": {
+        "A": {
+          "n": 768,
+          "mix_pct": {
+            "CH": 18.1,
+            "CU": 8.9,
+            "FC": 2.3,
+            "FF": 36.3,
+            "FS": 7.8,
+            "SI": 10.3,
+            "SL": 8.9,
+            "ST": 7.4
+          },
+          "ff_pct": 36.3,
+          "breaking_pct": 25.1,
+          "breaking_out_zone_pct": 13.8,
+          "zone_pct": 46.1,
+          "mean_plate_dist": 1.141,
+          "mean_plate_x": -0.038,
+          "mean_plate_z": 2.27,
+          "swing_pct": 66.1,
+          "whiff_pct": 18.8,
+          "whiff_per_swing_pct": 28.3,
+          "chase_pct": 46.4,
+          "denominators": {
+            "n_mix": 768,
+            "n_zone": 768,
+            "n_out_of_zone": 414,
+            "n_swings": 508,
+            "n_coords": 768
+          }
+        },
+        "B": {
+          "n": 561,
+          "mix_pct": {
+            "CH": 16.2,
+            "CU": 9.3,
+            "FC": 2.3,
+            "FF": 34.0,
+            "FS": 8.9,
+            "SI": 11.8,
+            "SL": 7.8,
+            "ST": 9.6
+          },
+          "ff_pct": 34.0,
+          "breaking_pct": 26.7,
+          "breaking_out_zone_pct": 15.2,
+          "zone_pct": 48.5,
+          "mean_plate_dist": 1.136,
+          "mean_plate_x": -0.006,
+          "mean_plate_z": 2.235,
+          "swing_pct": 68.1,
+          "whiff_pct": 18.4,
+          "whiff_per_swing_pct": 27.0,
+          "chase_pct": 47.8,
+          "denominators": {
+            "n_mix": 561,
+            "n_zone": 561,
+            "n_out_of_zone": 289,
+            "n_swings": 382,
+            "n_coords": 561
+          }
+        },
+        "C": {
+          "n": 394,
+          "mix_pct": {
+            "CH": 15.5,
+            "CU": 14.2,
+            "FC": 1.8,
+            "FF": 39.3,
+            "FS": 8.1,
+            "SI": 10.7,
+            "SL": 4.3,
+            "ST": 6.1
+          },
+          "ff_pct": 39.3,
+          "breaking_pct": 24.6,
+          "breaking_out_zone_pct": 13.2,
+          "zone_pct": 50.0,
+          "mean_plate_dist": 1.092,
+          "mean_plate_x": 0.048,
+          "mean_plate_z": 2.335,
+          "swing_pct": 67.5,
+          "whiff_pct": 21.1,
+          "whiff_per_swing_pct": 31.2,
+          "chase_pct": 48.2,
+          "denominators": {
+            "n_mix": 394,
+            "n_zone": 394,
+            "n_out_of_zone": 197,
+            "n_swings": 266,
+            "n_coords": 394
+          }
+        },
+        "A_minus_C": {
+          "n_A": 768,
+          "n_C": 394,
+          "zone_pct": -3.9,
+          "ff_pct": -3.0,
+          "breaking_pct": 0.5,
+          "breaking_out_zone_pct": 0.6,
+          "mean_plate_dist": 0.049,
+          "mean_plate_x": -0.086,
+          "mean_plate_z": -0.065,
+          "swing_pct": -1.4,
+          "whiff_pct": -2.3,
+          "whiff_per_swing_pct": -2.9,
+          "chase_pct": -1.8
+        }
+      },
+      "3-2": {
+        "A": {
+          "n": 475,
+          "mix_pct": {
+            "CH": 7.8,
+            "CU": 6.7,
+            "FC": 5.9,
+            "FF": 45.3,
+            "FS": 7.4,
+            "SI": 11.2,
+            "SL": 8.4,
+            "ST": 7.4
+          },
+          "ff_pct": 45.3,
+          "breaking_pct": 22.5,
+          "breaking_out_zone_pct": 11.2,
+          "zone_pct": 62.7,
+          "mean_plate_dist": 0.94,
+          "mean_plate_x": 0.037,
+          "mean_plate_z": 2.362,
+          "swing_pct": 75.4,
+          "whiff_pct": 17.9,
+          "whiff_per_swing_pct": 23.7,
+          "chase_pct": 54.2,
+          "denominators": {
+            "n_mix": 475,
+            "n_zone": 475,
+            "n_out_of_zone": 177,
+            "n_swings": 358,
+            "n_coords": 475
+          }
+        },
+        "B": {
+          "n": 316,
+          "mix_pct": {
+            "CH": 10.1,
+            "CU": 3.5,
+            "FC": 7.3,
+            "FF": 46.2,
+            "FS": 6.3,
+            "SI": 11.4,
+            "SL": 7.6,
+            "ST": 7.6
+          },
+          "ff_pct": 46.2,
+          "breaking_pct": 18.7,
+          "breaking_out_zone_pct": 6.3,
+          "zone_pct": 64.9,
+          "mean_plate_dist": 0.901,
+          "mean_plate_x": -0.028,
+          "mean_plate_z": 2.4,
+          "swing_pct": 76.3,
+          "whiff_pct": 16.5,
+          "whiff_per_swing_pct": 21.6,
+          "chase_pct": 52.3,
+          "denominators": {
+            "n_mix": 316,
+            "n_zone": 316,
+            "n_out_of_zone": 111,
+            "n_swings": 241,
+            "n_coords": 316
+          }
+        },
+        "C": {
+          "n": 203,
+          "mix_pct": {
+            "CH": 7.4,
+            "CU": 6.4,
+            "FC": 6.4,
+            "FF": 49.3,
+            "FS": 4.4,
+            "SI": 13.3,
+            "SL": 7.4,
+            "ST": 5.4
+          },
+          "ff_pct": 49.3,
+          "breaking_pct": 19.2,
+          "breaking_out_zone_pct": 9.4,
+          "zone_pct": 60.6,
+          "mean_plate_dist": 0.892,
+          "mean_plate_x": -0.067,
+          "mean_plate_z": 2.339,
+          "swing_pct": 77.3,
+          "whiff_pct": 17.7,
+          "whiff_per_swing_pct": 22.9,
+          "chase_pct": 58.8,
+          "denominators": {
+            "n_mix": 203,
+            "n_zone": 203,
+            "n_out_of_zone": 80,
+            "n_swings": 157,
+            "n_coords": 203
+          }
+        },
+        "A_minus_C": {
+          "n_A": 475,
+          "n_C": 203,
+          "zone_pct": 2.1,
+          "ff_pct": -4.0,
+          "breaking_pct": 3.3,
+          "breaking_out_zone_pct": 1.8,
+          "mean_plate_dist": 0.048,
+          "mean_plate_x": 0.104,
+          "mean_plate_z": 0.023,
+          "swing_pct": -1.9,
+          "whiff_pct": 0.2,
+          "whiff_per_swing_pct": 0.8,
+          "chase_pct": -4.6
+        }
+      }
+    },
+    "by_stand": {
+      "L": {
+        "A": {
+          "n": 1562,
+          "mix_pct": {
+            "CH": 14.5,
+            "CU": 13.1,
+            "FC": 2.9,
+            "FF": 45.6,
+            "FS": 7.4,
+            "SI": 6.9,
+            "SL": 6.0,
+            "ST": 3.6
+          },
+          "ff_pct": 45.6,
+          "breaking_pct": 22.7,
+          "breaking_out_zone_pct": 14.4,
+          "zone_pct": 45.0,
+          "mean_plate_dist": 1.196,
+          "mean_plate_x": -0.156,
+          "mean_plate_z": 2.348,
+          "swing_pct": 62.4,
+          "whiff_pct": 18.2,
+          "whiff_per_swing_pct": 29.2,
+          "chase_pct": 40.5,
+          "denominators": {
+            "n_mix": 1562,
+            "n_zone": 1562,
+            "n_out_of_zone": 859,
+            "n_swings": 974,
+            "n_coords": 1562
+          }
+        },
+        "B": {
+          "n": 855,
+          "mix_pct": {
+            "CH": 13.1,
+            "CU": 13.2,
+            "FC": 5.4,
+            "FF": 42.7,
+            "FS": 9.6,
+            "SI": 7.1,
+            "SL": 5.0,
+            "ST": 3.9
+          },
+          "ff_pct": 42.7,
+          "breaking_pct": 22.1,
+          "breaking_out_zone_pct": 14.2,
+          "zone_pct": 43.9,
+          "mean_plate_dist": 1.18,
+          "mean_plate_x": -0.156,
+          "mean_plate_z": 2.35,
+          "swing_pct": 63.7,
+          "whiff_pct": 16.4,
+          "whiff_per_swing_pct": 25.7,
+          "chase_pct": 46.5,
+          "denominators": {
+            "n_mix": 855,
+            "n_zone": 855,
+            "n_out_of_zone": 480,
+            "n_swings": 545,
+            "n_coords": 855
+          }
+        },
+        "C": {
+          "n": 629,
+          "mix_pct": {
+            "CH": 11.1,
+            "CU": 15.6,
+            "FC": 3.7,
+            "FF": 47.4,
+            "FS": 9.1,
+            "SI": 5.7,
+            "SL": 3.8,
+            "ST": 3.7
+          },
+          "ff_pct": 47.4,
+          "breaking_pct": 23.1,
+          "breaking_out_zone_pct": 14.6,
+          "zone_pct": 43.2,
+          "mean_plate_dist": 1.18,
+          "mean_plate_x": -0.223,
+          "mean_plate_z": 2.354,
+          "swing_pct": 61.8,
+          "whiff_pct": 19.9,
+          "whiff_per_swing_pct": 32.1,
+          "chase_pct": 44.5,
+          "denominators": {
+            "n_mix": 629,
+            "n_zone": 629,
+            "n_out_of_zone": 357,
+            "n_swings": 389,
+            "n_coords": 629
+          }
+        },
+        "A_minus_C": {
+          "n_A": 1562,
+          "n_C": 629,
+          "zone_pct": 1.8,
+          "ff_pct": -1.8,
+          "breaking_pct": -0.4,
+          "breaking_out_zone_pct": -0.2,
+          "mean_plate_dist": 0.016,
+          "mean_plate_x": 0.067,
+          "mean_plate_z": -0.006,
+          "swing_pct": 0.6,
+          "whiff_pct": -1.7,
+          "whiff_per_swing_pct": -2.9,
+          "chase_pct": -4.0
+        }
+      },
+      "R": {
+        "A": {
+          "n": 1221,
+          "mix_pct": {
+            "CH": 17.7,
+            "CU": 4.2,
+            "FC": 1.4,
+            "FF": 37.8,
+            "FS": 4.4,
+            "SI": 11.5,
+            "SL": 10.5,
+            "ST": 12.5
+          },
+          "ff_pct": 37.8,
+          "breaking_pct": 27.2,
+          "breaking_out_zone_pct": 16.6,
+          "zone_pct": 42.5,
+          "mean_plate_dist": 1.218,
+          "mean_plate_x": 0.255,
+          "mean_plate_z": 2.271,
+          "swing_pct": 59.9,
+          "whiff_pct": 17.1,
+          "whiff_per_swing_pct": 28.6,
+          "chase_pct": 39.2,
+          "denominators": {
+            "n_mix": 1221,
+            "n_zone": 1221,
+            "n_out_of_zone": 702,
+            "n_swings": 731,
+            "n_coords": 1221
+          }
+        },
+        "B": {
+          "n": 1241,
+          "mix_pct": {
+            "CH": 19.7,
+            "CU": 4.6,
+            "FC": 0.9,
+            "FF": 36.9,
+            "FS": 4.1,
+            "SI": 10.6,
+            "SL": 9.5,
+            "ST": 13.8
+          },
+          "ff_pct": 36.9,
+          "breaking_pct": 27.9,
+          "breaking_out_zone_pct": 16.1,
+          "zone_pct": 44.5,
+          "mean_plate_dist": 1.201,
+          "mean_plate_x": 0.218,
+          "mean_plate_z": 2.283,
+          "swing_pct": 64.2,
+          "whiff_pct": 17.5,
+          "whiff_per_swing_pct": 27.2,
+          "chase_pct": 43.4,
+          "denominators": {
+            "n_mix": 1241,
+            "n_zone": 1241,
+            "n_out_of_zone": 689,
+            "n_swings": 797,
+            "n_coords": 1241
+          }
+        },
+        "C": {
+          "n": 967,
+          "mix_pct": {
+            "CH": 21.7,
+            "CU": 5.2,
+            "FC": 0.5,
+            "FF": 40.3,
+            "FS": 3.8,
+            "SI": 10.0,
+            "SL": 8.2,
+            "ST": 10.2
+          },
+          "ff_pct": 40.3,
+          "breaking_pct": 23.6,
+          "breaking_out_zone_pct": 14.3,
+          "zone_pct": 40.3,
+          "mean_plate_dist": 1.22,
+          "mean_plate_x": 0.247,
+          "mean_plate_z": 2.376,
+          "swing_pct": 63.1,
+          "whiff_pct": 18.4,
+          "whiff_per_swing_pct": 29.2,
+          "chase_pct": 45.4,
+          "denominators": {
+            "n_mix": 967,
+            "n_zone": 967,
+            "n_out_of_zone": 577,
+            "n_swings": 610,
+            "n_coords": 967
+          }
+        },
+        "A_minus_C": {
+          "n_A": 1221,
+          "n_C": 967,
+          "zone_pct": 2.2,
+          "ff_pct": -2.5,
+          "breaking_pct": 3.6,
+          "breaking_out_zone_pct": 2.3,
+          "mean_plate_dist": -0.002,
+          "mean_plate_x": 0.008,
+          "mean_plate_z": -0.105,
+          "swing_pct": -3.2,
+          "whiff_pct": -1.3,
+          "whiff_per_swing_pct": -0.6,
+          "chase_pct": -6.2
+        }
+      }
+    }
+  },
+  "by_pitcher": {
+    "694819": {
+      "name": "Jacob Misiorowski",
+      "two_strike_overall": {
+        "A": {
+          "n": 562,
+          "mix_pct": {
+            "CH": 4.4,
+            "CU": 17.4,
+            "FC": 5.3,
+            "FF": 59.3,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 13.5,
+            "ST": 0.0
+          },
+          "ff_pct": 59.3,
+          "breaking_pct": 31.0,
+          "breaking_out_zone_pct": 17.4,
+          "zone_pct": 47.0,
+          "mean_plate_dist": 1.118,
+          "mean_plate_x": 0.094,
+          "mean_plate_z": 2.565,
+          "swing_pct": 62.3,
+          "whiff_pct": 18.0,
+          "whiff_per_swing_pct": 28.9,
+          "chase_pct": 40.6,
+          "denominators": {
+            "n_mix": 562,
+            "n_zone": 562,
+            "n_out_of_zone": 298,
+            "n_swings": 350,
+            "n_coords": 562
+          }
+        },
+        "B": {
+          "n": 416,
+          "mix_pct": {
+            "CH": 3.6,
+            "CU": 17.8,
+            "FC": 6.0,
+            "FF": 57.2,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 15.4,
+            "ST": 0.0
+          },
+          "ff_pct": 57.2,
+          "breaking_pct": 33.2,
+          "breaking_out_zone_pct": 16.3,
+          "zone_pct": 49.0,
+          "mean_plate_dist": 1.122,
+          "mean_plate_x": 0.151,
+          "mean_plate_z": 2.626,
+          "swing_pct": 68.0,
+          "whiff_pct": 18.8,
+          "whiff_per_swing_pct": 27.6,
+          "chase_pct": 49.5,
+          "denominators": {
+            "n_mix": 416,
+            "n_zone": 416,
+            "n_out_of_zone": 212,
+            "n_swings": 283,
+            "n_coords": 416
+          }
+        },
+        "C": {
+          "n": 238,
+          "mix_pct": {
+            "CH": 2.5,
+            "CU": 27.3,
+            "FC": 2.9,
+            "FF": 54.2,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 13.0,
+            "ST": 0.0
+          },
+          "ff_pct": 54.2,
+          "breaking_pct": 40.3,
+          "breaking_out_zone_pct": 21.8,
+          "zone_pct": 47.5,
+          "mean_plate_dist": 1.154,
+          "mean_plate_x": 0.199,
+          "mean_plate_z": 2.467,
+          "swing_pct": 62.2,
+          "whiff_pct": 24.8,
+          "whiff_per_swing_pct": 39.9,
+          "chase_pct": 46.4,
+          "denominators": {
+            "n_mix": 238,
+            "n_zone": 238,
+            "n_out_of_zone": 125,
+            "n_swings": 148,
+            "n_coords": 238
+          }
+        },
+        "A_minus_C": {
+          "n_A": 562,
+          "n_C": 238,
+          "zone_pct": -0.5,
+          "ff_pct": 5.1,
+          "breaking_pct": -9.3,
+          "breaking_out_zone_pct": -4.4,
+          "mean_plate_dist": -0.036,
+          "mean_plate_x": -0.105,
+          "mean_plate_z": 0.098,
+          "swing_pct": 0.1,
+          "whiff_pct": -6.8,
+          "whiff_per_swing_pct": -11.0,
+          "chase_pct": -5.8
+        }
+      },
+      "by_count": {
+        "0-2": {
+          "A": {
+            "n": 156,
+            "mix_pct": {
+              "CH": 3.2,
+              "CU": 16.0,
+              "FC": 3.8,
+              "FF": 67.9,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 9.0,
+              "ST": 0.0
+            },
+            "ff_pct": 67.9,
+            "breaking_pct": 25.0,
+            "breaking_out_zone_pct": 14.7,
+            "zone_pct": 42.9,
+            "mean_plate_dist": 1.164,
+            "mean_plate_x": 0.159,
+            "mean_plate_z": 2.682,
+            "swing_pct": 59.6,
+            "whiff_pct": 21.2,
+            "whiff_per_swing_pct": 35.5,
+            "chase_pct": 41.6,
+            "denominators": {
+              "n_mix": 156,
+              "n_zone": 156,
+              "n_out_of_zone": 89,
+              "n_swings": 93,
+              "n_coords": 156
+            }
+          },
+          "B": {
+            "n": 115,
+            "mix_pct": {
+              "CH": 3.5,
+              "CU": 20.9,
+              "FC": 5.2,
+              "FF": 56.5,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 13.9,
+              "ST": 0.0
+            },
+            "ff_pct": 56.5,
+            "breaking_pct": 34.8,
+            "breaking_out_zone_pct": 13.9,
+            "zone_pct": 50.4,
+            "mean_plate_dist": 1.159,
+            "mean_plate_x": 0.145,
+            "mean_plate_z": 2.644,
+            "swing_pct": 69.6,
+            "whiff_pct": 22.6,
+            "whiff_per_swing_pct": 32.5,
+            "chase_pct": 52.6,
+            "denominators": {
+              "n_mix": 115,
+              "n_zone": 115,
+              "n_out_of_zone": 57,
+              "n_swings": 80,
+              "n_coords": 115
+            }
+          },
+          "C": {
+            "n": 71,
+            "mix_pct": {
+              "CH": 5.6,
+              "CU": 22.5,
+              "FC": 2.8,
+              "FF": 53.5,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 15.5,
+              "ST": 0.0
+            },
+            "ff_pct": 53.5,
+            "breaking_pct": 38.0,
+            "breaking_out_zone_pct": 23.9,
+            "zone_pct": 38.0,
+            "mean_plate_dist": 1.272,
+            "mean_plate_x": 0.236,
+            "mean_plate_z": 2.542,
+            "swing_pct": 47.9,
+            "whiff_pct": 19.7,
+            "whiff_per_swing_pct": 41.2,
+            "chase_pct": 34.1,
+            "denominators": {
+              "n_mix": 71,
+              "n_zone": 71,
+              "n_out_of_zone": 44,
+              "n_swings": 34,
+              "n_coords": 71
+            }
+          },
+          "A_minus_C": {
+            "n_A": 156,
+            "n_C": 71,
+            "zone_pct": 4.9,
+            "ff_pct": 14.4,
+            "breaking_pct": -13.0,
+            "breaking_out_zone_pct": -9.2,
+            "mean_plate_dist": -0.108,
+            "mean_plate_x": -0.077,
+            "mean_plate_z": 0.14,
+            "swing_pct": 11.7,
+            "whiff_pct": 1.5,
+            "whiff_per_swing_pct": -5.7,
+            "chase_pct": 7.5
+          }
+        },
+        "1-2": {
+          "A": {
+            "n": 165,
+            "mix_pct": {
+              "CH": 6.1,
+              "CU": 20.6,
+              "FC": 1.2,
+              "FF": 58.8,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 13.3,
+              "ST": 0.0
+            },
+            "ff_pct": 58.8,
+            "breaking_pct": 33.9,
+            "breaking_out_zone_pct": 21.2,
+            "zone_pct": 46.7,
+            "mean_plate_dist": 1.139,
+            "mean_plate_x": 0.043,
+            "mean_plate_z": 2.528,
+            "swing_pct": 60.0,
+            "whiff_pct": 19.4,
+            "whiff_per_swing_pct": 32.3,
+            "chase_pct": 35.2,
+            "denominators": {
+              "n_mix": 165,
+              "n_zone": 165,
+              "n_out_of_zone": 88,
+              "n_swings": 99,
+              "n_coords": 165
+            }
+          },
+          "B": {
+            "n": 126,
+            "mix_pct": {
+              "CH": 3.2,
+              "CU": 18.3,
+              "FC": 6.3,
+              "FF": 59.5,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 12.7,
+              "ST": 0.0
+            },
+            "ff_pct": 59.5,
+            "breaking_pct": 31.0,
+            "breaking_out_zone_pct": 19.0,
+            "zone_pct": 43.7,
+            "mean_plate_dist": 1.149,
+            "mean_plate_x": 0.152,
+            "mean_plate_z": 2.634,
+            "swing_pct": 66.7,
+            "whiff_pct": 18.3,
+            "whiff_per_swing_pct": 27.4,
+            "chase_pct": 52.1,
+            "denominators": {
+              "n_mix": 126,
+              "n_zone": 126,
+              "n_out_of_zone": 71,
+              "n_swings": 84,
+              "n_coords": 126
+            }
+          },
+          "C": {
+            "n": 89,
+            "mix_pct": {
+              "CH": 1.1,
+              "CU": 22.5,
+              "FC": 2.2,
+              "FF": 62.9,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 11.2,
+              "ST": 0.0
+            },
+            "ff_pct": 62.9,
+            "breaking_pct": 33.7,
+            "breaking_out_zone_pct": 18.0,
+            "zone_pct": 48.3,
+            "mean_plate_dist": 1.154,
+            "mean_plate_x": 0.189,
+            "mean_plate_z": 2.545,
+            "swing_pct": 69.7,
+            "whiff_pct": 24.7,
+            "whiff_per_swing_pct": 35.5,
+            "chase_pct": 54.3,
+            "denominators": {
+              "n_mix": 89,
+              "n_zone": 89,
+              "n_out_of_zone": 46,
+              "n_swings": 62,
+              "n_coords": 89
+            }
+          },
+          "A_minus_C": {
+            "n_A": 165,
+            "n_C": 89,
+            "zone_pct": -1.6,
+            "ff_pct": -4.1,
+            "breaking_pct": 0.2,
+            "breaking_out_zone_pct": 3.2,
+            "mean_plate_dist": -0.015,
+            "mean_plate_x": -0.146,
+            "mean_plate_z": -0.017,
+            "swing_pct": -9.7,
+            "whiff_pct": -5.3,
+            "whiff_per_swing_pct": -3.2,
+            "chase_pct": -19.1
+          }
+        },
+        "2-2": {
+          "A": {
+            "n": 145,
+            "mix_pct": {
+              "CH": 4.8,
+              "CU": 20.0,
+              "FC": 5.5,
+              "FF": 52.4,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 17.2,
+              "ST": 0.0
+            },
+            "ff_pct": 52.4,
+            "breaking_pct": 37.2,
+            "breaking_out_zone_pct": 17.9,
+            "zone_pct": 48.3,
+            "mean_plate_dist": 1.112,
+            "mean_plate_x": 0.056,
+            "mean_plate_z": 2.53,
+            "swing_pct": 63.4,
+            "whiff_pct": 11.0,
+            "whiff_per_swing_pct": 17.4,
+            "chase_pct": 38.7,
+            "denominators": {
+              "n_mix": 145,
+              "n_zone": 145,
+              "n_out_of_zone": 75,
+              "n_swings": 92,
+              "n_coords": 145
+            }
+          },
+          "B": {
+            "n": 106,
+            "mix_pct": {
+              "CH": 4.7,
+              "CU": 18.9,
+              "FC": 2.8,
+              "FF": 55.7,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 17.9,
+              "ST": 0.0
+            },
+            "ff_pct": 55.7,
+            "breaking_pct": 36.8,
+            "breaking_out_zone_pct": 18.9,
+            "zone_pct": 47.2,
+            "mean_plate_dist": 1.144,
+            "mean_plate_x": 0.114,
+            "mean_plate_z": 2.579,
+            "swing_pct": 66.0,
+            "whiff_pct": 17.0,
+            "whiff_per_swing_pct": 25.7,
+            "chase_pct": 46.4,
+            "denominators": {
+              "n_mix": 106,
+              "n_zone": 106,
+              "n_out_of_zone": 56,
+              "n_swings": 70,
+              "n_coords": 106
+            }
+          },
+          "C": {
+            "n": 56,
+            "mix_pct": {
+              "CH": 1.8,
+              "CU": 42.9,
+              "FC": 0.0,
+              "FF": 46.4,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 8.9,
+              "ST": 0.0
+            },
+            "ff_pct": 46.4,
+            "breaking_pct": 51.8,
+            "breaking_out_zone_pct": 25.0,
+            "zone_pct": 58.9,
+            "mean_plate_dist": 1.075,
+            "mean_plate_x": 0.186,
+            "mean_plate_z": 2.294,
+            "swing_pct": 66.1,
+            "whiff_pct": 25.0,
+            "whiff_per_swing_pct": 37.8,
+            "chase_pct": 43.5,
+            "denominators": {
+              "n_mix": 56,
+              "n_zone": 56,
+              "n_out_of_zone": 23,
+              "n_swings": 37,
+              "n_coords": 56
+            }
+          },
+          "A_minus_C": {
+            "n_A": 145,
+            "n_C": 56,
+            "zone_pct": -10.6,
+            "ff_pct": 6.0,
+            "breaking_pct": -14.6,
+            "breaking_out_zone_pct": -7.1,
+            "mean_plate_dist": 0.037,
+            "mean_plate_x": -0.13,
+            "mean_plate_z": 0.236,
+            "swing_pct": -2.7,
+            "whiff_pct": -14.0,
+            "whiff_per_swing_pct": -20.4,
+            "chase_pct": -4.8
+          }
+        },
+        "3-2": {
+          "A": {
+            "n": 96,
+            "mix_pct": {
+              "CH": 3.1,
+              "CU": 10.4,
+              "FC": 14.6,
+              "FF": 56.2,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 15.6,
+              "ST": 0.0
+            },
+            "ff_pct": 56.2,
+            "breaking_pct": 26.0,
+            "breaking_out_zone_pct": 14.6,
+            "zone_pct": 52.1,
+            "mean_plate_dist": 1.02,
+            "mean_plate_x": 0.134,
+            "mean_plate_z": 2.492,
+            "swing_pct": 68.8,
+            "whiff_pct": 20.8,
+            "whiff_per_swing_pct": 30.3,
+            "chase_pct": 52.2,
+            "denominators": {
+              "n_mix": 96,
+              "n_zone": 96,
+              "n_out_of_zone": 46,
+              "n_swings": 66,
+              "n_coords": 96
+            }
+          },
+          "B": {
+            "n": 69,
+            "mix_pct": {
+              "CH": 2.9,
+              "CU": 10.1,
+              "FC": 11.6,
+              "FF": 56.5,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 18.8,
+              "ST": 0.0
+            },
+            "ff_pct": 56.5,
+            "breaking_pct": 29.0,
+            "breaking_out_zone_pct": 11.6,
+            "zone_pct": 59.4,
+            "mean_plate_dist": 0.979,
+            "mean_plate_x": 0.216,
+            "mean_plate_z": 2.654,
+            "swing_pct": 71.0,
+            "whiff_pct": 15.9,
+            "whiff_per_swing_pct": 22.4,
+            "chase_pct": 42.9,
+            "denominators": {
+              "n_mix": 69,
+              "n_zone": 69,
+              "n_out_of_zone": 28,
+              "n_swings": 49,
+              "n_coords": 69
+            }
+          },
+          "C": {
+            "n": 22,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 22.7,
+              "FC": 13.6,
+              "FF": 40.9,
+              "FS": 0.0,
+              "SI": 0.0,
+              "SL": 22.7,
+              "ST": 0.0
+            },
+            "ff_pct": 40.9,
+            "breaking_pct": 45.5,
+            "breaking_out_zone_pct": 22.7,
+            "zone_pct": 45.5,
+            "mean_plate_dist": 0.978,
+            "mean_plate_x": 0.157,
+            "mean_plate_z": 2.352,
+            "swing_pct": 68.2,
+            "whiff_pct": 40.9,
+            "whiff_per_swing_pct": 60.0,
+            "chase_pct": 66.7,
+            "denominators": {
+              "n_mix": 22,
+              "n_zone": 22,
+              "n_out_of_zone": 12,
+              "n_swings": 15,
+              "n_coords": 22
+            }
+          },
+          "A_minus_C": {
+            "n_A": 96,
+            "n_C": 22,
+            "zone_pct": 6.6,
+            "ff_pct": 15.3,
+            "breaking_pct": -19.5,
+            "breaking_out_zone_pct": -8.1,
+            "mean_plate_dist": 0.042,
+            "mean_plate_x": -0.023,
+            "mean_plate_z": 0.14,
+            "swing_pct": 0.6,
+            "whiff_pct": -20.1,
+            "whiff_per_swing_pct": -29.7,
+            "chase_pct": -14.5
+          }
+        }
+      }
+    },
+    "694973": {
+      "name": "Paul Skenes",
+      "two_strike_overall": {
+        "A": {
+          "n": 879,
+          "mix_pct": {
+            "CH": 21.7,
+            "CU": 3.3,
+            "FC": 0.0,
+            "FF": 39.7,
+            "FS": 5.8,
+            "SI": 8.2,
+            "SL": 8.4,
+            "ST": 12.9
+          },
+          "ff_pct": 39.7,
+          "breaking_pct": 24.6,
+          "breaking_out_zone_pct": 16.0,
+          "zone_pct": 41.3,
+          "mean_plate_dist": 1.255,
+          "mean_plate_x": -0.107,
+          "mean_plate_z": 2.251,
+          "swing_pct": 60.1,
+          "whiff_pct": 16.6,
+          "whiff_per_swing_pct": 27.7,
+          "chase_pct": 39.1,
+          "denominators": {
+            "n_mix": 879,
+            "n_zone": 879,
+            "n_out_of_zone": 516,
+            "n_swings": 528,
+            "n_coords": 879
+          }
+        },
+        "B": {
+          "n": 618,
+          "mix_pct": {
+            "CH": 20.7,
+            "CU": 1.3,
+            "FC": 0.0,
+            "FF": 37.5,
+            "FS": 5.3,
+            "SI": 8.6,
+            "SL": 7.3,
+            "ST": 19.3
+          },
+          "ff_pct": 37.5,
+          "breaking_pct": 27.8,
+          "breaking_out_zone_pct": 15.9,
+          "zone_pct": 42.7,
+          "mean_plate_dist": 1.192,
+          "mean_plate_x": -0.057,
+          "mean_plate_z": 2.269,
+          "swing_pct": 62.5,
+          "whiff_pct": 14.7,
+          "whiff_per_swing_pct": 23.6,
+          "chase_pct": 42.1,
+          "denominators": {
+            "n_mix": 618,
+            "n_zone": 618,
+            "n_out_of_zone": 354,
+            "n_swings": 386,
+            "n_coords": 618
+          }
+        },
+        "C": {
+          "n": 424,
+          "mix_pct": {
+            "CH": 16.7,
+            "CU": 2.4,
+            "FC": 0.0,
+            "FF": 42.7,
+            "FS": 6.1,
+            "SI": 8.7,
+            "SL": 8.5,
+            "ST": 14.9
+          },
+          "ff_pct": 42.7,
+          "breaking_pct": 25.7,
+          "breaking_out_zone_pct": 15.8,
+          "zone_pct": 41.0,
+          "mean_plate_dist": 1.191,
+          "mean_plate_x": -0.104,
+          "mean_plate_z": 2.362,
+          "swing_pct": 64.2,
+          "whiff_pct": 16.3,
+          "whiff_per_swing_pct": 25.4,
+          "chase_pct": 48.4,
+          "denominators": {
+            "n_mix": 424,
+            "n_zone": 424,
+            "n_out_of_zone": 250,
+            "n_swings": 272,
+            "n_coords": 424
+          }
+        },
+        "A_minus_C": {
+          "n_A": 879,
+          "n_C": 424,
+          "zone_pct": 0.3,
+          "ff_pct": -3.0,
+          "breaking_pct": -1.1,
+          "breaking_out_zone_pct": 0.2,
+          "mean_plate_dist": 0.064,
+          "mean_plate_x": -0.003,
+          "mean_plate_z": -0.111,
+          "swing_pct": -4.1,
+          "whiff_pct": 0.3,
+          "whiff_per_swing_pct": 2.3,
+          "chase_pct": -9.3
+        }
+      },
+      "by_count": {
+        "0-2": {
+          "A": {
+            "n": 175,
+            "mix_pct": {
+              "CH": 20.6,
+              "CU": 4.0,
+              "FC": 0.0,
+              "FF": 42.9,
+              "FS": 3.4,
+              "SI": 8.0,
+              "SL": 6.9,
+              "ST": 14.3
+            },
+            "ff_pct": 42.9,
+            "breaking_pct": 25.1,
+            "breaking_out_zone_pct": 19.4,
+            "zone_pct": 27.4,
+            "mean_plate_dist": 1.486,
+            "mean_plate_x": -0.006,
+            "mean_plate_z": 2.293,
+            "swing_pct": 42.9,
+            "whiff_pct": 8.6,
+            "whiff_per_swing_pct": 20.0,
+            "chase_pct": 27.6,
+            "denominators": {
+              "n_mix": 175,
+              "n_zone": 175,
+              "n_out_of_zone": 127,
+              "n_swings": 75,
+              "n_coords": 175
+            }
+          },
+          "B": {
+            "n": 126,
+            "mix_pct": {
+              "CH": 20.6,
+              "CU": 2.4,
+              "FC": 0.0,
+              "FF": 37.3,
+              "FS": 4.0,
+              "SI": 4.0,
+              "SL": 10.3,
+              "ST": 21.4
+            },
+            "ff_pct": 37.3,
+            "breaking_pct": 34.1,
+            "breaking_out_zone_pct": 27.0,
+            "zone_pct": 26.2,
+            "mean_plate_dist": 1.376,
+            "mean_plate_x": 0.007,
+            "mean_plate_z": 2.346,
+            "swing_pct": 48.4,
+            "whiff_pct": 10.3,
+            "whiff_per_swing_pct": 21.3,
+            "chase_pct": 33.3,
+            "denominators": {
+              "n_mix": 126,
+              "n_zone": 126,
+              "n_out_of_zone": 93,
+              "n_swings": 61,
+              "n_coords": 126
+            }
+          },
+          "C": {
+            "n": 98,
+            "mix_pct": {
+              "CH": 11.2,
+              "CU": 4.1,
+              "FC": 0.0,
+              "FF": 44.9,
+              "FS": 2.0,
+              "SI": 3.1,
+              "SL": 16.3,
+              "ST": 18.4
+            },
+            "ff_pct": 44.9,
+            "breaking_pct": 38.8,
+            "breaking_out_zone_pct": 29.6,
+            "zone_pct": 24.5,
+            "mean_plate_dist": 1.403,
+            "mean_plate_x": -0.01,
+            "mean_plate_z": 2.479,
+            "swing_pct": 45.9,
+            "whiff_pct": 11.2,
+            "whiff_per_swing_pct": 24.4,
+            "chase_pct": 33.8,
+            "denominators": {
+              "n_mix": 98,
+              "n_zone": 98,
+              "n_out_of_zone": 74,
+              "n_swings": 45,
+              "n_coords": 98
+            }
+          },
+          "A_minus_C": {
+            "n_A": 175,
+            "n_C": 98,
+            "zone_pct": 2.9,
+            "ff_pct": -2.0,
+            "breaking_pct": -13.7,
+            "breaking_out_zone_pct": -10.2,
+            "mean_plate_dist": 0.083,
+            "mean_plate_x": 0.004,
+            "mean_plate_z": -0.186,
+            "swing_pct": -3.0,
+            "whiff_pct": -2.6,
+            "whiff_per_swing_pct": -4.4,
+            "chase_pct": -6.2
+          }
+        },
+        "1-2": {
+          "A": {
+            "n": 287,
+            "mix_pct": {
+              "CH": 23.7,
+              "CU": 4.2,
+              "FC": 0.0,
+              "FF": 40.8,
+              "FS": 1.7,
+              "SI": 7.0,
+              "SL": 7.3,
+              "ST": 15.3
+            },
+            "ff_pct": 40.8,
+            "breaking_pct": 26.8,
+            "breaking_out_zone_pct": 19.9,
+            "zone_pct": 34.1,
+            "mean_plate_dist": 1.338,
+            "mean_plate_x": -0.114,
+            "mean_plate_z": 2.291,
+            "swing_pct": 53.7,
+            "whiff_pct": 18.1,
+            "whiff_per_swing_pct": 33.8,
+            "chase_pct": 35.4,
+            "denominators": {
+              "n_mix": 287,
+              "n_zone": 287,
+              "n_out_of_zone": 189,
+              "n_swings": 154,
+              "n_coords": 287
+            }
+          },
+          "B": {
+            "n": 214,
+            "mix_pct": {
+              "CH": 21.0,
+              "CU": 1.4,
+              "FC": 0.0,
+              "FF": 37.4,
+              "FS": 3.7,
+              "SI": 9.3,
+              "SL": 5.6,
+              "ST": 21.5
+            },
+            "ff_pct": 37.4,
+            "breaking_pct": 28.5,
+            "breaking_out_zone_pct": 16.4,
+            "zone_pct": 37.4,
+            "mean_plate_dist": 1.268,
+            "mean_plate_x": 0.02,
+            "mean_plate_z": 2.278,
+            "swing_pct": 57.0,
+            "whiff_pct": 14.0,
+            "whiff_per_swing_pct": 24.6,
+            "chase_pct": 39.6,
+            "denominators": {
+              "n_mix": 214,
+              "n_zone": 214,
+              "n_out_of_zone": 134,
+              "n_swings": 122,
+              "n_coords": 214
+            }
+          },
+          "C": {
+            "n": 156,
+            "mix_pct": {
+              "CH": 27.6,
+              "CU": 0.6,
+              "FC": 0.0,
+              "FF": 34.6,
+              "FS": 4.5,
+              "SI": 10.3,
+              "SL": 7.1,
+              "ST": 15.4
+            },
+            "ff_pct": 34.6,
+            "breaking_pct": 23.1,
+            "breaking_out_zone_pct": 14.1,
+            "zone_pct": 36.5,
+            "mean_plate_dist": 1.257,
+            "mean_plate_x": -0.235,
+            "mean_plate_z": 2.282,
+            "swing_pct": 62.2,
+            "whiff_pct": 14.1,
+            "whiff_per_swing_pct": 22.7,
+            "chase_pct": 50.5,
+            "denominators": {
+              "n_mix": 156,
+              "n_zone": 156,
+              "n_out_of_zone": 99,
+              "n_swings": 97,
+              "n_coords": 156
+            }
+          },
+          "A_minus_C": {
+            "n_A": 287,
+            "n_C": 156,
+            "zone_pct": -2.4,
+            "ff_pct": 6.2,
+            "breaking_pct": 3.7,
+            "breaking_out_zone_pct": 5.8,
+            "mean_plate_dist": 0.081,
+            "mean_plate_x": 0.121,
+            "mean_plate_z": 0.009,
+            "swing_pct": -8.5,
+            "whiff_pct": 4.0,
+            "whiff_per_swing_pct": 11.1,
+            "chase_pct": -15.1
+          }
+        },
+        "2-2": {
+          "A": {
+            "n": 253,
+            "mix_pct": {
+              "CH": 25.7,
+              "CU": 2.4,
+              "FC": 0.0,
+              "FF": 34.0,
+              "FS": 6.7,
+              "SI": 9.1,
+              "SL": 9.5,
+              "ST": 12.6
+            },
+            "ff_pct": 34.0,
+            "breaking_pct": 24.5,
+            "breaking_out_zone_pct": 12.6,
+            "zone_pct": 42.3,
+            "mean_plate_dist": 1.204,
+            "mean_plate_x": -0.185,
+            "mean_plate_z": 2.177,
+            "swing_pct": 66.4,
+            "whiff_pct": 20.9,
+            "whiff_per_swing_pct": 31.5,
+            "chase_pct": 48.6,
+            "denominators": {
+              "n_mix": 253,
+              "n_zone": 253,
+              "n_out_of_zone": 146,
+              "n_swings": 168,
+              "n_coords": 253
+            }
+          },
+          "B": {
+            "n": 177,
+            "mix_pct": {
+              "CH": 26.0,
+              "CU": 0.6,
+              "FC": 0.0,
+              "FF": 27.7,
+              "FS": 7.3,
+              "SI": 11.9,
+              "SL": 6.8,
+              "ST": 19.8
+            },
+            "ff_pct": 27.7,
+            "breaking_pct": 27.1,
+            "breaking_out_zone_pct": 12.4,
+            "zone_pct": 49.7,
+            "mean_plate_dist": 1.137,
+            "mean_plate_x": -0.127,
+            "mean_plate_z": 2.157,
+            "swing_pct": 70.1,
+            "whiff_pct": 19.2,
+            "whiff_per_swing_pct": 27.4,
+            "chase_pct": 47.2,
+            "denominators": {
+              "n_mix": 177,
+              "n_zone": 177,
+              "n_out_of_zone": 89,
+              "n_swings": 124,
+              "n_coords": 177
+            }
+          },
+          "C": {
+            "n": 112,
+            "mix_pct": {
+              "CH": 12.5,
+              "CU": 4.5,
+              "FC": 0.0,
+              "FF": 48.2,
+              "FS": 9.8,
+              "SI": 8.9,
+              "SL": 3.6,
+              "ST": 12.5
+            },
+            "ff_pct": 48.2,
+            "breaking_pct": 20.5,
+            "breaking_out_zone_pct": 9.8,
+            "zone_pct": 50.0,
+            "mean_plate_dist": 1.053,
+            "mean_plate_x": -0.021,
+            "mean_plate_z": 2.407,
+            "swing_pct": 71.4,
+            "whiff_pct": 21.4,
+            "whiff_per_swing_pct": 30.0,
+            "chase_pct": 55.4,
+            "denominators": {
+              "n_mix": 112,
+              "n_zone": 112,
+              "n_out_of_zone": 56,
+              "n_swings": 80,
+              "n_coords": 112
+            }
+          },
+          "A_minus_C": {
+            "n_A": 253,
+            "n_C": 112,
+            "zone_pct": -7.7,
+            "ff_pct": -14.2,
+            "breaking_pct": 4.0,
+            "breaking_out_zone_pct": 2.8,
+            "mean_plate_dist": 0.151,
+            "mean_plate_x": -0.164,
+            "mean_plate_z": -0.23,
+            "swing_pct": -5.0,
+            "whiff_pct": -0.5,
+            "whiff_per_swing_pct": 1.5,
+            "chase_pct": -6.8
+          }
+        },
+        "3-2": {
+          "A": {
+            "n": 164,
+            "mix_pct": {
+              "CH": 13.4,
+              "CU": 2.4,
+              "FC": 0.0,
+              "FF": 43.3,
+              "FS": 14.0,
+              "SI": 9.1,
+              "SL": 10.4,
+              "ST": 7.3
+            },
+            "ff_pct": 43.3,
+            "breaking_pct": 20.1,
+            "breaking_out_zone_pct": 11.0,
+            "zone_pct": 67.1,
+            "mean_plate_dist": 0.943,
+            "mean_plate_x": -0.081,
+            "mean_plate_z": 2.249,
+            "swing_pct": 79.9,
+            "whiff_pct": 15.9,
+            "whiff_per_swing_pct": 19.8,
+            "chase_pct": 53.7,
+            "denominators": {
+              "n_mix": 164,
+              "n_zone": 164,
+              "n_out_of_zone": 54,
+              "n_swings": 131,
+              "n_coords": 164
+            }
+          },
+          "B": {
+            "n": 101,
+            "mix_pct": {
+              "CH": 10.9,
+              "CU": 1.0,
+              "FC": 0.0,
+              "FF": 55.4,
+              "FS": 6.9,
+              "SI": 6.9,
+              "SL": 7.9,
+              "ST": 10.9
+            },
+            "ff_pct": 55.4,
+            "breaking_pct": 19.8,
+            "breaking_out_zone_pct": 6.9,
+            "zone_pct": 62.4,
+            "mean_plate_dist": 0.899,
+            "mean_plate_x": -0.177,
+            "mean_plate_z": 2.348,
+            "swing_pct": 78.2,
+            "whiff_pct": 13.9,
+            "whiff_per_swing_pct": 17.7,
+            "chase_pct": 60.5,
+            "denominators": {
+              "n_mix": 101,
+              "n_zone": 101,
+              "n_out_of_zone": 38,
+              "n_swings": 79,
+              "n_coords": 101
+            }
+          },
+          "C": {
+            "n": 58,
+            "mix_pct": {
+              "CH": 5.2,
+              "CU": 0.0,
+              "FC": 0.0,
+              "FF": 50.0,
+              "FS": 10.3,
+              "SI": 13.8,
+              "SL": 8.6,
+              "ST": 12.1
+            },
+            "ff_pct": 50.0,
+            "breaking_pct": 20.7,
+            "breaking_out_zone_pct": 8.6,
+            "zone_pct": 63.8,
+            "mean_plate_dist": 0.92,
+            "mean_plate_x": -0.074,
+            "mean_plate_z": 2.292,
+            "swing_pct": 86.2,
+            "whiff_pct": 20.7,
+            "whiff_per_swing_pct": 24.0,
+            "chase_pct": 71.4,
+            "denominators": {
+              "n_mix": 58,
+              "n_zone": 58,
+              "n_out_of_zone": 21,
+              "n_swings": 50,
+              "n_coords": 58
+            }
+          },
+          "A_minus_C": {
+            "n_A": 164,
+            "n_C": 58,
+            "zone_pct": 3.3,
+            "ff_pct": -6.7,
+            "breaking_pct": -0.6,
+            "breaking_out_zone_pct": 2.4,
+            "mean_plate_dist": 0.023,
+            "mean_plate_x": -0.007,
+            "mean_plate_z": -0.043,
+            "swing_pct": -6.3,
+            "whiff_pct": -4.8,
+            "whiff_per_swing_pct": -4.2,
+            "chase_pct": -17.7
+          }
+        }
+      }
+    },
+    "669373": {
+      "name": "Tarik Skubal",
+      "two_strike_overall": {
+        "A": {
+          "n": 646,
+          "mix_pct": {
+            "CH": 35.1,
+            "CU": 3.7,
+            "FC": 0.0,
+            "FF": 36.8,
+            "FS": 0.0,
+            "SI": 13.3,
+            "SL": 11.0,
+            "ST": 0.0
+          },
+          "ff_pct": 36.8,
+          "breaking_pct": 14.7,
+          "breaking_out_zone_pct": 8.2,
+          "zone_pct": 45.5,
+          "mean_plate_dist": 1.184,
+          "mean_plate_x": 0.055,
+          "mean_plate_z": 2.294,
+          "swing_pct": 63.9,
+          "whiff_pct": 19.2,
+          "whiff_per_swing_pct": 30.0,
+          "chase_pct": 41.8,
+          "denominators": {
+            "n_mix": 646,
+            "n_zone": 646,
+            "n_out_of_zone": 352,
+            "n_swings": 413,
+            "n_coords": 646
+          }
+        },
+        "B": {
+          "n": 535,
+          "mix_pct": {
+            "CH": 39.8,
+            "CU": 4.1,
+            "FC": 0.0,
+            "FF": 34.4,
+            "FS": 0.0,
+            "SI": 12.0,
+            "SL": 9.7,
+            "ST": 0.0
+          },
+          "ff_pct": 34.4,
+          "breaking_pct": 13.8,
+          "breaking_out_zone_pct": 7.5,
+          "zone_pct": 45.8,
+          "mean_plate_dist": 1.193,
+          "mean_plate_x": 0.135,
+          "mean_plate_z": 2.284,
+          "swing_pct": 65.6,
+          "whiff_pct": 18.9,
+          "whiff_per_swing_pct": 28.8,
+          "chase_pct": 44.5,
+          "denominators": {
+            "n_mix": 535,
+            "n_zone": 535,
+            "n_out_of_zone": 290,
+            "n_swings": 351,
+            "n_coords": 535
+          }
+        },
+        "C": {
+          "n": 526,
+          "mix_pct": {
+            "CH": 38.6,
+            "CU": 3.2,
+            "FC": 0.0,
+            "FF": 40.3,
+            "FS": 0.2,
+            "SI": 10.8,
+            "SL": 6.8,
+            "ST": 0.0
+          },
+          "ff_pct": 40.3,
+          "breaking_pct": 10.1,
+          "breaking_out_zone_pct": 6.5,
+          "zone_pct": 40.1,
+          "mean_plate_dist": 1.223,
+          "mean_plate_x": 0.174,
+          "mean_plate_z": 2.334,
+          "swing_pct": 64.6,
+          "whiff_pct": 20.7,
+          "whiff_per_swing_pct": 32.1,
+          "chase_pct": 46.7,
+          "denominators": {
+            "n_mix": 526,
+            "n_zone": 526,
+            "n_out_of_zone": 315,
+            "n_swings": 340,
+            "n_coords": 526
+          }
+        },
+        "A_minus_C": {
+          "n_A": 646,
+          "n_C": 526,
+          "zone_pct": 5.4,
+          "ff_pct": -3.5,
+          "breaking_pct": 4.6,
+          "breaking_out_zone_pct": 1.7,
+          "mean_plate_dist": -0.039,
+          "mean_plate_x": -0.119,
+          "mean_plate_z": -0.04,
+          "swing_pct": -0.7,
+          "whiff_pct": -1.5,
+          "whiff_per_swing_pct": -2.1,
+          "chase_pct": -4.9
+        }
+      },
+      "by_count": {
+        "0-2": {
+          "A": {
+            "n": 150,
+            "mix_pct": {
+              "CH": 34.7,
+              "CU": 4.0,
+              "FC": 0.0,
+              "FF": 42.7,
+              "FS": 0.0,
+              "SI": 8.0,
+              "SL": 10.7,
+              "ST": 0.0
+            },
+            "ff_pct": 42.7,
+            "breaking_pct": 14.7,
+            "breaking_out_zone_pct": 10.0,
+            "zone_pct": 31.3,
+            "mean_plate_dist": 1.471,
+            "mean_plate_x": 0.03,
+            "mean_plate_z": 2.206,
+            "swing_pct": 47.3,
+            "whiff_pct": 18.0,
+            "whiff_per_swing_pct": 38.0,
+            "chase_pct": 26.2,
+            "denominators": {
+              "n_mix": 150,
+              "n_zone": 150,
+              "n_out_of_zone": 103,
+              "n_swings": 71,
+              "n_coords": 150
+            }
+          },
+          "B": {
+            "n": 184,
+            "mix_pct": {
+              "CH": 38.6,
+              "CU": 4.9,
+              "FC": 0.0,
+              "FF": 39.1,
+              "FS": 0.0,
+              "SI": 7.6,
+              "SL": 9.8,
+              "ST": 0.0
+            },
+            "ff_pct": 39.1,
+            "breaking_pct": 14.7,
+            "breaking_out_zone_pct": 10.3,
+            "zone_pct": 34.2,
+            "mean_plate_dist": 1.388,
+            "mean_plate_x": 0.169,
+            "mean_plate_z": 2.323,
+            "swing_pct": 56.0,
+            "whiff_pct": 15.2,
+            "whiff_per_swing_pct": 27.2,
+            "chase_pct": 37.2,
+            "denominators": {
+              "n_mix": 184,
+              "n_zone": 184,
+              "n_out_of_zone": 121,
+              "n_swings": 103,
+              "n_coords": 184
+            }
+          },
+          "C": {
+            "n": 152,
+            "mix_pct": {
+              "CH": 38.8,
+              "CU": 3.3,
+              "FC": 0.0,
+              "FF": 45.4,
+              "FS": 0.0,
+              "SI": 3.3,
+              "SL": 9.2,
+              "ST": 0.0
+            },
+            "ff_pct": 45.4,
+            "breaking_pct": 12.5,
+            "breaking_out_zone_pct": 8.6,
+            "zone_pct": 31.6,
+            "mean_plate_dist": 1.379,
+            "mean_plate_x": 0.213,
+            "mean_plate_z": 2.325,
+            "swing_pct": 57.9,
+            "whiff_pct": 19.1,
+            "whiff_per_swing_pct": 33.0,
+            "chase_pct": 43.3,
+            "denominators": {
+              "n_mix": 152,
+              "n_zone": 152,
+              "n_out_of_zone": 104,
+              "n_swings": 88,
+              "n_coords": 152
+            }
+          },
+          "A_minus_C": {
+            "n_A": 150,
+            "n_C": 152,
+            "zone_pct": -0.3,
+            "ff_pct": -2.7,
+            "breaking_pct": 2.2,
+            "breaking_out_zone_pct": 1.4,
+            "mean_plate_dist": 0.092,
+            "mean_plate_x": -0.183,
+            "mean_plate_z": -0.119,
+            "swing_pct": -10.6,
+            "whiff_pct": -1.1,
+            "whiff_per_swing_pct": 5.0,
+            "chase_pct": -17.1
+          }
+        },
+        "1-2": {
+          "A": {
+            "n": 249,
+            "mix_pct": {
+              "CH": 38.6,
+              "CU": 6.0,
+              "FC": 0.0,
+              "FF": 33.3,
+              "FS": 0.0,
+              "SI": 10.8,
+              "SL": 11.2,
+              "ST": 0.0
+            },
+            "ff_pct": 33.3,
+            "breaking_pct": 17.3,
+            "breaking_out_zone_pct": 9.6,
+            "zone_pct": 44.6,
+            "mean_plate_dist": 1.204,
+            "mean_plate_x": 0.087,
+            "mean_plate_z": 2.23,
+            "swing_pct": 65.5,
+            "whiff_pct": 19.7,
+            "whiff_per_swing_pct": 30.1,
+            "chase_pct": 44.9,
+            "denominators": {
+              "n_mix": 249,
+              "n_zone": 249,
+              "n_out_of_zone": 138,
+              "n_swings": 163,
+              "n_coords": 249
+            }
+          },
+          "B": {
+            "n": 196,
+            "mix_pct": {
+              "CH": 42.3,
+              "CU": 5.1,
+              "FC": 0.0,
+              "FF": 31.6,
+              "FS": 0.0,
+              "SI": 11.7,
+              "SL": 9.2,
+              "ST": 0.0
+            },
+            "ff_pct": 31.6,
+            "breaking_pct": 14.3,
+            "breaking_out_zone_pct": 6.1,
+            "zone_pct": 45.9,
+            "mean_plate_dist": 1.144,
+            "mean_plate_x": 0.172,
+            "mean_plate_z": 2.298,
+            "swing_pct": 67.9,
+            "whiff_pct": 17.9,
+            "whiff_per_swing_pct": 26.3,
+            "chase_pct": 49.1,
+            "denominators": {
+              "n_mix": 196,
+              "n_zone": 196,
+              "n_out_of_zone": 106,
+              "n_swings": 133,
+              "n_coords": 196
+            }
+          },
+          "C": {
+            "n": 192,
+            "mix_pct": {
+              "CH": 44.8,
+              "CU": 3.1,
+              "FC": 0.0,
+              "FF": 37.0,
+              "FS": 0.0,
+              "SI": 10.4,
+              "SL": 4.7,
+              "ST": 0.0
+            },
+            "ff_pct": 37.0,
+            "breaking_pct": 7.8,
+            "breaking_out_zone_pct": 6.2,
+            "zone_pct": 35.4,
+            "mean_plate_dist": 1.307,
+            "mean_plate_x": 0.198,
+            "mean_plate_z": 2.307,
+            "swing_pct": 63.5,
+            "whiff_pct": 22.9,
+            "whiff_per_swing_pct": 36.1,
+            "chase_pct": 47.6,
+            "denominators": {
+              "n_mix": 192,
+              "n_zone": 192,
+              "n_out_of_zone": 124,
+              "n_swings": 122,
+              "n_coords": 192
+            }
+          },
+          "A_minus_C": {
+            "n_A": 249,
+            "n_C": 192,
+            "zone_pct": 9.2,
+            "ff_pct": -3.7,
+            "breaking_pct": 9.5,
+            "breaking_out_zone_pct": 3.4,
+            "mean_plate_dist": -0.103,
+            "mean_plate_x": -0.111,
+            "mean_plate_z": -0.077,
+            "swing_pct": 2.0,
+            "whiff_pct": -3.2,
+            "whiff_per_swing_pct": -6.0,
+            "chase_pct": -2.7
+          }
+        },
+        "2-2": {
+          "A": {
+            "n": 179,
+            "mix_pct": {
+              "CH": 37.4,
+              "CU": 1.1,
+              "FC": 0.0,
+              "FF": 34.1,
+              "FS": 0.0,
+              "SI": 16.8,
+              "SL": 10.6,
+              "ST": 0.0
+            },
+            "ff_pct": 34.1,
+            "breaking_pct": 11.7,
+            "breaking_out_zone_pct": 6.1,
+            "zone_pct": 53.1,
+            "mean_plate_dist": 1.026,
+            "mean_plate_x": 0.047,
+            "mean_plate_z": 2.398,
+            "swing_pct": 73.2,
+            "whiff_pct": 18.4,
+            "whiff_per_swing_pct": 25.2,
+            "chase_pct": 53.6,
+            "denominators": {
+              "n_mix": 179,
+              "n_zone": 179,
+              "n_out_of_zone": 84,
+              "n_swings": 131,
+              "n_coords": 179
+            }
+          },
+          "B": {
+            "n": 112,
+            "mix_pct": {
+              "CH": 35.7,
+              "CU": 2.7,
+              "FC": 0.0,
+              "FF": 33.0,
+              "FS": 0.0,
+              "SI": 17.0,
+              "SL": 11.6,
+              "ST": 0.0
+            },
+            "ff_pct": 33.0,
+            "breaking_pct": 14.3,
+            "breaking_out_zone_pct": 7.1,
+            "zone_pct": 57.1,
+            "mean_plate_dist": 1.054,
+            "mean_plate_x": 0.053,
+            "mean_plate_z": 2.217,
+            "swing_pct": 75.0,
+            "whiff_pct": 25.9,
+            "whiff_per_swing_pct": 34.5,
+            "chase_pct": 54.2,
+            "denominators": {
+              "n_mix": 112,
+              "n_zone": 112,
+              "n_out_of_zone": 48,
+              "n_swings": 84,
+              "n_coords": 112
+            }
+          },
+          "C": {
+            "n": 123,
+            "mix_pct": {
+              "CH": 37.4,
+              "CU": 4.1,
+              "FC": 0.0,
+              "FF": 35.8,
+              "FS": 0.8,
+              "SI": 15.4,
+              "SL": 6.5,
+              "ST": 0.0
+            },
+            "ff_pct": 35.8,
+            "breaking_pct": 10.6,
+            "breaking_out_zone_pct": 4.1,
+            "zone_pct": 51.2,
+            "mean_plate_dist": 1.058,
+            "mean_plate_x": 0.21,
+            "mean_plate_z": 2.351,
+            "swing_pct": 69.9,
+            "whiff_pct": 22.8,
+            "whiff_per_swing_pct": 32.6,
+            "chase_pct": 50.0,
+            "denominators": {
+              "n_mix": 123,
+              "n_zone": 123,
+              "n_out_of_zone": 60,
+              "n_swings": 86,
+              "n_coords": 123
+            }
+          },
+          "A_minus_C": {
+            "n_A": 179,
+            "n_C": 123,
+            "zone_pct": 1.9,
+            "ff_pct": -1.7,
+            "breaking_pct": 1.1,
+            "breaking_out_zone_pct": 2.0,
+            "mean_plate_dist": -0.032,
+            "mean_plate_x": -0.163,
+            "mean_plate_z": 0.047,
+            "swing_pct": 3.3,
+            "whiff_pct": -4.4,
+            "whiff_per_swing_pct": -7.4,
+            "chase_pct": 3.6
+          }
+        },
+        "3-2": {
+          "A": {
+            "n": 68,
+            "mix_pct": {
+              "CH": 17.6,
+              "CU": 1.5,
+              "FC": 0.0,
+              "FF": 44.1,
+              "FS": 0.0,
+              "SI": 25.0,
+              "SL": 11.8,
+              "ST": 0.0
+            },
+            "ff_pct": 44.1,
+            "breaking_pct": 13.2,
+            "breaking_out_zone_pct": 4.4,
+            "zone_pct": 60.3,
+            "mean_plate_dist": 0.894,
+            "mean_plate_x": 0.017,
+            "mean_plate_z": 2.449,
+            "swing_pct": 70.6,
+            "whiff_pct": 22.1,
+            "whiff_per_swing_pct": 31.2,
+            "chase_pct": 48.1,
+            "denominators": {
+              "n_mix": 68,
+              "n_zone": 68,
+              "n_out_of_zone": 27,
+              "n_swings": 48,
+              "n_coords": 68
+            }
+          },
+          "B": {
+            "n": 43,
+            "mix_pct": {
+              "CH": 44.2,
+              "CU": 0.0,
+              "FC": 0.0,
+              "FF": 30.2,
+              "FS": 0.0,
+              "SI": 18.6,
+              "SL": 7.0,
+              "ST": 0.0
+            },
+            "ff_pct": 30.2,
+            "breaking_pct": 7.0,
+            "breaking_out_zone_pct": 2.3,
+            "zone_pct": 65.1,
+            "mean_plate_dist": 0.942,
+            "mean_plate_x": 0.032,
+            "mean_plate_z": 2.223,
+            "swing_pct": 72.1,
+            "whiff_pct": 20.9,
+            "whiff_per_swing_pct": 29.0,
+            "chase_pct": 40.0,
+            "denominators": {
+              "n_mix": 43,
+              "n_zone": 43,
+              "n_out_of_zone": 15,
+              "n_swings": 31,
+              "n_coords": 43
+            }
+          },
+          "C": {
+            "n": 59,
+            "mix_pct": {
+              "CH": 20.3,
+              "CU": 1.7,
+              "FC": 0.0,
+              "FF": 47.5,
+              "FS": 0.0,
+              "SI": 22.0,
+              "SL": 8.5,
+              "ST": 0.0
+            },
+            "ff_pct": 47.5,
+            "breaking_pct": 10.2,
+            "breaking_out_zone_pct": 6.8,
+            "zone_pct": 54.2,
+            "mean_plate_dist": 0.888,
+            "mean_plate_x": -0.079,
+            "mean_plate_z": 2.408,
+            "swing_pct": 74.6,
+            "whiff_pct": 13.6,
+            "whiff_per_swing_pct": 18.2,
+            "chase_pct": 48.1,
+            "denominators": {
+              "n_mix": 59,
+              "n_zone": 59,
+              "n_out_of_zone": 27,
+              "n_swings": 44,
+              "n_coords": 59
+            }
+          },
+          "A_minus_C": {
+            "n_A": 68,
+            "n_C": 59,
+            "zone_pct": 6.1,
+            "ff_pct": -3.4,
+            "breaking_pct": 3.0,
+            "breaking_out_zone_pct": -2.4,
+            "mean_plate_dist": 0.006,
+            "mean_plate_x": 0.096,
+            "mean_plate_z": 0.041,
+            "swing_pct": -4.0,
+            "whiff_pct": 8.5,
+            "whiff_per_swing_pct": 13.0,
+            "chase_pct": 0.0
+          }
+        }
+      }
+    },
+    "554430": {
+      "name": "Zack Wheeler",
+      "two_strike_overall": {
+        "A": {
+          "n": 696,
+          "mix_pct": {
+            "CH": 0.0,
+            "CU": 15.1,
+            "FC": 4.7,
+            "FF": 36.6,
+            "FS": 17.0,
+            "SI": 12.8,
+            "SL": 0.0,
+            "ST": 13.8
+          },
+          "ff_pct": 36.6,
+          "breaking_pct": 28.9,
+          "breaking_out_zone_pct": 19.5,
+          "zone_pct": 43.2,
+          "mean_plate_dist": 1.233,
+          "mean_plate_x": 0.104,
+          "mean_plate_z": 2.21,
+          "swing_pct": 59.5,
+          "whiff_pct": 17.5,
+          "whiff_per_swing_pct": 29.5,
+          "chase_pct": 38.7,
+          "denominators": {
+            "n_mix": 696,
+            "n_zone": 696,
+            "n_out_of_zone": 395,
+            "n_swings": 414,
+            "n_coords": 696
+          }
+        },
+        "B": {
+          "n": 527,
+          "mix_pct": {
+            "CH": 0.0,
+            "CU": 12.5,
+            "FC": 6.1,
+            "FF": 32.1,
+            "FS": 19.0,
+            "SI": 14.2,
+            "SL": 0.0,
+            "ST": 16.1
+          },
+          "ff_pct": 32.1,
+          "breaking_pct": 28.7,
+          "breaking_out_zone_pct": 21.8,
+          "zone_pct": 40.6,
+          "mean_plate_dist": 1.248,
+          "mean_plate_x": 0.07,
+          "mean_plate_z": 2.136,
+          "swing_pct": 61.1,
+          "whiff_pct": 16.5,
+          "whiff_per_swing_pct": 27.0,
+          "chase_pct": 44.4,
+          "denominators": {
+            "n_mix": 527,
+            "n_zone": 527,
+            "n_out_of_zone": 313,
+            "n_swings": 322,
+            "n_coords": 527
+          }
+        },
+        "C": {
+          "n": 408,
+          "mix_pct": {
+            "CH": 0.0,
+            "CU": 13.7,
+            "FC": 5.1,
+            "FF": 40.7,
+            "FS": 16.4,
+            "SI": 9.6,
+            "SL": 0.0,
+            "ST": 14.5
+          },
+          "ff_pct": 40.7,
+          "breaking_pct": 28.2,
+          "breaking_out_zone_pct": 18.9,
+          "zone_pct": 40.2,
+          "mean_plate_dist": 1.223,
+          "mean_plate_x": 0.01,
+          "mean_plate_z": 2.357,
+          "swing_pct": 58.6,
+          "whiff_pct": 16.2,
+          "whiff_per_swing_pct": 27.6,
+          "chase_pct": 38.9,
+          "denominators": {
+            "n_mix": 408,
+            "n_zone": 408,
+            "n_out_of_zone": 244,
+            "n_swings": 239,
+            "n_coords": 408
+          }
+        },
+        "A_minus_C": {
+          "n_A": 696,
+          "n_C": 408,
+          "zone_pct": 3.0,
+          "ff_pct": -4.1,
+          "breaking_pct": 0.7,
+          "breaking_out_zone_pct": 0.6,
+          "mean_plate_dist": 0.01,
+          "mean_plate_x": 0.094,
+          "mean_plate_z": -0.147,
+          "swing_pct": 0.9,
+          "whiff_pct": 1.3,
+          "whiff_per_swing_pct": 1.9,
+          "chase_pct": -0.2
+        }
+      },
+      "by_count": {
+        "0-2": {
+          "A": {
+            "n": 140,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 18.6,
+              "FC": 0.7,
+              "FF": 40.7,
+              "FS": 15.0,
+              "SI": 11.4,
+              "SL": 0.0,
+              "ST": 13.6
+            },
+            "ff_pct": 40.7,
+            "breaking_pct": 32.1,
+            "breaking_out_zone_pct": 26.4,
+            "zone_pct": 29.3,
+            "mean_plate_dist": 1.479,
+            "mean_plate_x": 0.226,
+            "mean_plate_z": 2.177,
+            "swing_pct": 45.0,
+            "whiff_pct": 11.4,
+            "whiff_per_swing_pct": 25.4,
+            "chase_pct": 29.3,
+            "denominators": {
+              "n_mix": 140,
+              "n_zone": 140,
+              "n_out_of_zone": 99,
+              "n_swings": 63,
+              "n_coords": 140
+            }
+          },
+          "B": {
+            "n": 108,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 8.3,
+              "FC": 3.7,
+              "FF": 35.2,
+              "FS": 24.1,
+              "SI": 10.2,
+              "SL": 0.0,
+              "ST": 18.5
+            },
+            "ff_pct": 35.2,
+            "breaking_pct": 26.9,
+            "breaking_out_zone_pct": 24.1,
+            "zone_pct": 25.0,
+            "mean_plate_dist": 1.444,
+            "mean_plate_x": 0.231,
+            "mean_plate_z": 2.052,
+            "swing_pct": 50.0,
+            "whiff_pct": 16.7,
+            "whiff_per_swing_pct": 33.3,
+            "chase_pct": 42.0,
+            "denominators": {
+              "n_mix": 108,
+              "n_zone": 108,
+              "n_out_of_zone": 81,
+              "n_swings": 54,
+              "n_coords": 108
+            }
+          },
+          "C": {
+            "n": 106,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 13.2,
+              "FC": 0.0,
+              "FF": 42.5,
+              "FS": 15.1,
+              "SI": 4.7,
+              "SL": 0.0,
+              "ST": 24.5
+            },
+            "ff_pct": 42.5,
+            "breaking_pct": 37.7,
+            "breaking_out_zone_pct": 24.5,
+            "zone_pct": 27.4,
+            "mean_plate_dist": 1.442,
+            "mean_plate_x": 0.226,
+            "mean_plate_z": 2.383,
+            "swing_pct": 44.3,
+            "whiff_pct": 12.3,
+            "whiff_per_swing_pct": 27.7,
+            "chase_pct": 26.0,
+            "denominators": {
+              "n_mix": 106,
+              "n_zone": 106,
+              "n_out_of_zone": 77,
+              "n_swings": 47,
+              "n_coords": 106
+            }
+          },
+          "A_minus_C": {
+            "n_A": 140,
+            "n_C": 106,
+            "zone_pct": 1.9,
+            "ff_pct": -1.8,
+            "breaking_pct": -5.6,
+            "breaking_out_zone_pct": 1.9,
+            "mean_plate_dist": 0.037,
+            "mean_plate_x": 0.0,
+            "mean_plate_z": -0.206,
+            "swing_pct": 0.7,
+            "whiff_pct": -0.9,
+            "whiff_per_swing_pct": -2.3,
+            "chase_pct": 3.3
+          }
+        },
+        "1-2": {
+          "A": {
+            "n": 218,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 14.2,
+              "FC": 3.7,
+              "FF": 37.6,
+              "FS": 19.3,
+              "SI": 11.9,
+              "SL": 0.0,
+              "ST": 13.3
+            },
+            "ff_pct": 37.6,
+            "breaking_pct": 27.5,
+            "breaking_out_zone_pct": 20.2,
+            "zone_pct": 37.2,
+            "mean_plate_dist": 1.335,
+            "mean_plate_x": 0.106,
+            "mean_plate_z": 2.246,
+            "swing_pct": 55.5,
+            "whiff_pct": 18.3,
+            "whiff_per_swing_pct": 33.1,
+            "chase_pct": 34.3,
+            "denominators": {
+              "n_mix": 218,
+              "n_zone": 218,
+              "n_out_of_zone": 137,
+              "n_swings": 121,
+              "n_coords": 218
+            }
+          },
+          "B": {
+            "n": 150,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 17.3,
+              "FC": 2.0,
+              "FF": 31.3,
+              "FS": 16.0,
+              "SI": 11.3,
+              "SL": 0.0,
+              "ST": 22.0
+            },
+            "ff_pct": 31.3,
+            "breaking_pct": 39.3,
+            "breaking_out_zone_pct": 33.3,
+            "zone_pct": 29.3,
+            "mean_plate_dist": 1.461,
+            "mean_plate_x": 0.119,
+            "mean_plate_z": 2.076,
+            "swing_pct": 54.7,
+            "whiff_pct": 19.3,
+            "whiff_per_swing_pct": 35.4,
+            "chase_pct": 41.5,
+            "denominators": {
+              "n_mix": 150,
+              "n_zone": 150,
+              "n_out_of_zone": 106,
+              "n_swings": 82,
+              "n_coords": 150
+            }
+          },
+          "C": {
+            "n": 135,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 9.6,
+              "FC": 3.0,
+              "FF": 41.5,
+              "FS": 20.7,
+              "SI": 11.1,
+              "SL": 0.0,
+              "ST": 14.1
+            },
+            "ff_pct": 41.5,
+            "breaking_pct": 23.7,
+            "breaking_out_zone_pct": 17.8,
+            "zone_pct": 34.1,
+            "mean_plate_dist": 1.264,
+            "mean_plate_x": 0.024,
+            "mean_plate_z": 2.431,
+            "swing_pct": 60.0,
+            "whiff_pct": 21.5,
+            "whiff_per_swing_pct": 35.8,
+            "chase_pct": 44.9,
+            "denominators": {
+              "n_mix": 135,
+              "n_zone": 135,
+              "n_out_of_zone": 89,
+              "n_swings": 81,
+              "n_coords": 135
+            }
+          },
+          "A_minus_C": {
+            "n_A": 218,
+            "n_C": 135,
+            "zone_pct": 3.1,
+            "ff_pct": -3.9,
+            "breaking_pct": 3.8,
+            "breaking_out_zone_pct": 2.4,
+            "mean_plate_dist": 0.071,
+            "mean_plate_x": 0.082,
+            "mean_plate_z": -0.185,
+            "swing_pct": -4.5,
+            "whiff_pct": -3.2,
+            "whiff_per_swing_pct": -2.7,
+            "chase_pct": -10.6
+          }
+        },
+        "2-2": {
+          "A": {
+            "n": 191,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 16.2,
+              "FC": 5.2,
+              "FF": 29.3,
+              "FS": 22.5,
+              "SI": 13.6,
+              "SL": 0.0,
+              "ST": 13.1
+            },
+            "ff_pct": 29.3,
+            "breaking_pct": 29.3,
+            "breaking_out_zone_pct": 19.4,
+            "zone_pct": 42.9,
+            "mean_plate_dist": 1.188,
+            "mean_plate_x": 0.005,
+            "mean_plate_z": 2.076,
+            "swing_pct": 61.3,
+            "whiff_pct": 22.0,
+            "whiff_per_swing_pct": 35.9,
+            "chase_pct": 43.1,
+            "denominators": {
+              "n_mix": 191,
+              "n_zone": 191,
+              "n_out_of_zone": 109,
+              "n_swings": 117,
+              "n_coords": 191
+            }
+          },
+          "B": {
+            "n": 166,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 16.9,
+              "FC": 6.0,
+              "FF": 27.7,
+              "FS": 22.3,
+              "SI": 15.7,
+              "SL": 0.0,
+              "ST": 11.4
+            },
+            "ff_pct": 27.7,
+            "breaking_pct": 28.3,
+            "breaking_out_zone_pct": 21.1,
+            "zone_pct": 42.2,
+            "mean_plate_dist": 1.186,
+            "mean_plate_x": 0.008,
+            "mean_plate_z": 2.109,
+            "swing_pct": 62.7,
+            "whiff_pct": 13.3,
+            "whiff_per_swing_pct": 21.2,
+            "chase_pct": 45.8,
+            "denominators": {
+              "n_mix": 166,
+              "n_zone": 166,
+              "n_out_of_zone": 96,
+              "n_swings": 104,
+              "n_coords": 166
+            }
+          },
+          "C": {
+            "n": 103,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 21.4,
+              "FC": 6.8,
+              "FF": 30.1,
+              "FS": 19.4,
+              "SI": 12.6,
+              "SL": 0.0,
+              "ST": 9.7
+            },
+            "ff_pct": 30.1,
+            "breaking_pct": 31.1,
+            "breaking_out_zone_pct": 21.4,
+            "zone_pct": 43.7,
+            "mean_plate_dist": 1.184,
+            "mean_plate_x": -0.146,
+            "mean_plate_z": 2.261,
+            "swing_pct": 61.2,
+            "whiff_pct": 16.5,
+            "whiff_per_swing_pct": 27.0,
+            "chase_pct": 41.4,
+            "denominators": {
+              "n_mix": 103,
+              "n_zone": 103,
+              "n_out_of_zone": 58,
+              "n_swings": 63,
+              "n_coords": 103
+            }
+          },
+          "A_minus_C": {
+            "n_A": 191,
+            "n_C": 103,
+            "zone_pct": -0.8,
+            "ff_pct": -0.8,
+            "breaking_pct": -1.8,
+            "breaking_out_zone_pct": -2.0,
+            "mean_plate_dist": 0.004,
+            "mean_plate_x": 0.151,
+            "mean_plate_z": -0.185,
+            "swing_pct": 0.1,
+            "whiff_pct": 5.5,
+            "whiff_per_swing_pct": 8.9,
+            "chase_pct": 1.7
+          }
+        },
+        "3-2": {
+          "A": {
+            "n": 147,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 11.6,
+              "FC": 9.5,
+              "FF": 40.8,
+              "FS": 8.2,
+              "SI": 14.3,
+              "SL": 0.0,
+              "ST": 15.6
+            },
+            "ff_pct": 40.8,
+            "breaking_pct": 27.2,
+            "breaking_out_zone_pct": 12.2,
+            "zone_pct": 66.0,
+            "mean_plate_dist": 0.904,
+            "mean_plate_x": 0.116,
+            "mean_plate_z": 2.361,
+            "swing_pct": 76.9,
+            "whiff_pct": 16.3,
+            "whiff_per_swing_pct": 21.2,
+            "chase_pct": 60.0,
+            "denominators": {
+              "n_mix": 147,
+              "n_zone": 147,
+              "n_out_of_zone": 50,
+              "n_swings": 113,
+              "n_coords": 147
+            }
+          },
+          "B": {
+            "n": 103,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 2.9,
+              "FC": 14.6,
+              "FF": 36.9,
+              "FS": 12.6,
+              "SI": 20.4,
+              "SL": 0.0,
+              "ST": 12.6
+            },
+            "ff_pct": 36.9,
+            "breaking_pct": 15.5,
+            "breaking_out_zone_pct": 3.9,
+            "zone_pct": 70.9,
+            "mean_plate_dist": 0.832,
+            "mean_plate_x": -0.07,
+            "mean_plate_z": 2.356,
+            "swing_pct": 79.6,
+            "whiff_pct": 17.5,
+            "whiff_per_swing_pct": 22.0,
+            "chase_pct": 56.7,
+            "denominators": {
+              "n_mix": 103,
+              "n_zone": 103,
+              "n_out_of_zone": 30,
+              "n_swings": 82,
+              "n_coords": 103
+            }
+          },
+          "C": {
+            "n": 64,
+            "mix_pct": {
+              "CH": 0.0,
+              "CU": 10.9,
+              "FC": 15.6,
+              "FF": 53.1,
+              "FS": 4.7,
+              "SI": 9.4,
+              "SL": 0.0,
+              "ST": 6.2
+            },
+            "ff_pct": 53.1,
+            "breaking_pct": 17.2,
+            "breaking_out_zone_pct": 7.8,
+            "zone_pct": 68.8,
+            "mean_plate_dist": 0.842,
+            "mean_plate_x": -0.128,
+            "mean_plate_z": 2.314,
+            "swing_pct": 75.0,
+            "whiff_pct": 10.9,
+            "whiff_per_swing_pct": 14.6,
+            "chase_pct": 55.0,
+            "denominators": {
+              "n_mix": 64,
+              "n_zone": 64,
+              "n_out_of_zone": 20,
+              "n_swings": 48,
+              "n_coords": 64
+            }
+          },
+          "A_minus_C": {
+            "n_A": 147,
+            "n_C": 64,
+            "zone_pct": -2.8,
+            "ff_pct": -12.3,
+            "breaking_pct": 10.0,
+            "breaking_out_zone_pct": 4.4,
+            "mean_plate_dist": 0.062,
+            "mean_plate_x": 0.244,
+            "mean_plate_z": 0.047,
+            "swing_pct": 1.9,
+            "whiff_pct": 5.4,
+            "whiff_per_swing_pct": 6.6,
+            "chase_pct": 5.0
+          }
+        }
+      }
+    }
+  },
+  "misiorowski_x_contreras": {
+    "pitcher_id": "694819",
+    "pitcher_name": "Jacob Misiorowski",
+    "catcher_id": "661388",
+    "catcher_name": "William Contreras",
+    "two_strike_overall": {
+      "A": {
+        "n": 456,
+        "mix_pct": {
+          "CH": 4.6,
+          "CU": 16.0,
+          "FC": 6.1,
+          "FF": 58.1,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 15.1,
+          "ST": 0.0
+        },
+        "ff_pct": 58.1,
+        "breaking_pct": 31.1,
+        "breaking_out_zone_pct": 17.5,
+        "zone_pct": 47.6,
+        "mean_plate_dist": 1.096,
+        "mean_plate_x": 0.113,
+        "mean_plate_z": 2.538,
+        "swing_pct": 62.9,
+        "whiff_pct": 17.5,
+        "whiff_per_swing_pct": 27.9,
+        "chase_pct": 41.4,
+        "denominators": {
+          "n_mix": 456,
+          "n_zone": 456,
+          "n_out_of_zone": 239,
+          "n_swings": 287,
+          "n_coords": 456
+        }
+      },
+      "B": {
+        "n": 315,
+        "mix_pct": {
+          "CH": 3.8,
+          "CU": 16.8,
+          "FC": 6.3,
+          "FF": 56.5,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 16.5,
+          "ST": 0.0
+        },
+        "ff_pct": 56.5,
+        "breaking_pct": 33.3,
+        "breaking_out_zone_pct": 15.6,
+        "zone_pct": 50.2,
+        "mean_plate_dist": 1.113,
+        "mean_plate_x": 0.127,
+        "mean_plate_z": 2.62,
+        "swing_pct": 67.6,
+        "whiff_pct": 18.7,
+        "whiff_per_swing_pct": 27.7,
+        "chase_pct": 46.5,
+        "denominators": {
+          "n_mix": 315,
+          "n_zone": 315,
+          "n_out_of_zone": 157,
+          "n_swings": 213,
+          "n_coords": 315
+        }
+      },
+      "C": {
+        "n": 192,
+        "mix_pct": {
+          "CH": 2.6,
+          "CU": 28.1,
+          "FC": 2.6,
+          "FF": 53.1,
+          "FS": 0.0,
+          "SI": 0.0,
+          "SL": 13.5,
+          "ST": 0.0
+        },
+        "ff_pct": 53.1,
+        "breaking_pct": 41.7,
+        "breaking_out_zone_pct": 21.4,
+        "zone_pct": 47.9,
+        "mean_plate_dist": 1.138,
+        "mean_plate_x": 0.22,
+        "mean_plate_z": 2.446,
+        "swing_pct": 63.5,
+        "whiff_pct": 26.0,
+        "whiff_per_swing_pct": 41.0,
+        "chase_pct": 49.0,
+        "denominators": {
+          "n_mix": 192,
+          "n_zone": 192,
+          "n_out_of_zone": 100,
+          "n_swings": 122,
+          "n_coords": 192
+        }
+      },
+      "A_minus_C": {
+        "n_A": 456,
+        "n_C": 192,
+        "zone_pct": -0.3,
+        "ff_pct": 5.0,
+        "breaking_pct": -10.6,
+        "breaking_out_zone_pct": -3.9,
+        "mean_plate_dist": -0.042,
+        "mean_plate_x": -0.107,
+        "mean_plate_z": 0.092,
+        "swing_pct": -0.6,
+        "whiff_pct": -8.5,
+        "whiff_per_swing_pct": -13.1,
+        "chase_pct": -7.6
+      }
+    },
+    "by_count": {
+      "0-2": {
+        "A": {
+          "n": 135,
+          "mix_pct": {
+            "CH": 3.7,
+            "CU": 16.3,
+            "FC": 3.7,
+            "FF": 65.9,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 10.4,
+            "ST": 0.0
+          },
+          "ff_pct": 65.9,
+          "breaking_pct": 26.7,
+          "breaking_out_zone_pct": 15.6,
+          "zone_pct": 44.4,
+          "mean_plate_dist": 1.143,
+          "mean_plate_x": 0.186,
+          "mean_plate_z": 2.63,
+          "swing_pct": 62.2,
+          "whiff_pct": 20.7,
+          "whiff_per_swing_pct": 33.3,
+          "chase_pct": 44.0,
+          "denominators": {
+            "n_mix": 135,
+            "n_zone": 135,
+            "n_out_of_zone": 75,
+            "n_swings": 84,
+            "n_coords": 135
+          }
+        },
+        "B": {
+          "n": 86,
+          "mix_pct": {
+            "CH": 3.5,
+            "CU": 16.3,
+            "FC": 5.8,
+            "FF": 59.3,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 15.1,
+            "ST": 0.0
+          },
+          "ff_pct": 59.3,
+          "breaking_pct": 31.4,
+          "breaking_out_zone_pct": 10.5,
+          "zone_pct": 53.5,
+          "mean_plate_dist": 1.103,
+          "mean_plate_x": 0.058,
+          "mean_plate_z": 2.691,
+          "swing_pct": 69.8,
+          "whiff_pct": 22.1,
+          "whiff_per_swing_pct": 31.7,
+          "chase_pct": 47.5,
+          "denominators": {
+            "n_mix": 86,
+            "n_zone": 86,
+            "n_out_of_zone": 40,
+            "n_swings": 60,
+            "n_coords": 86
+          }
+        },
+        "C": {
+          "n": 60,
+          "mix_pct": {
+            "CH": 5.0,
+            "CU": 20.0,
+            "FC": 1.7,
+            "FF": 58.3,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 15.0,
+            "ST": 0.0
+          },
+          "ff_pct": 58.3,
+          "breaking_pct": 35.0,
+          "breaking_out_zone_pct": 20.0,
+          "zone_pct": 40.0,
+          "mean_plate_dist": 1.224,
+          "mean_plate_x": 0.278,
+          "mean_plate_z": 2.57,
+          "swing_pct": 48.3,
+          "whiff_pct": 21.7,
+          "whiff_per_swing_pct": 44.8,
+          "chase_pct": 36.1,
+          "denominators": {
+            "n_mix": 60,
+            "n_zone": 60,
+            "n_out_of_zone": 36,
+            "n_swings": 29,
+            "n_coords": 60
+          }
+        },
+        "A_minus_C": {
+          "n_A": 135,
+          "n_C": 60,
+          "zone_pct": 4.4,
+          "ff_pct": 7.6,
+          "breaking_pct": -8.3,
+          "breaking_out_zone_pct": -4.4,
+          "mean_plate_dist": -0.081,
+          "mean_plate_x": -0.092,
+          "mean_plate_z": 0.06,
+          "swing_pct": 13.9,
+          "whiff_pct": -1.0,
+          "whiff_per_swing_pct": -11.5,
+          "chase_pct": 7.9
+        }
+      },
+      "1-2": {
+        "A": {
+          "n": 129,
+          "mix_pct": {
+            "CH": 6.2,
+            "CU": 16.3,
+            "FC": 1.6,
+            "FF": 59.7,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 16.3,
+            "ST": 0.0
+          },
+          "ff_pct": 59.7,
+          "breaking_pct": 32.6,
+          "breaking_out_zone_pct": 20.2,
+          "zone_pct": 50.4,
+          "mean_plate_dist": 1.065,
+          "mean_plate_x": 0.058,
+          "mean_plate_z": 2.521,
+          "swing_pct": 60.5,
+          "whiff_pct": 18.6,
+          "whiff_per_swing_pct": 30.8,
+          "chase_pct": 32.8,
+          "denominators": {
+            "n_mix": 129,
+            "n_zone": 129,
+            "n_out_of_zone": 64,
+            "n_swings": 78,
+            "n_coords": 129
+          }
+        },
+        "B": {
+          "n": 95,
+          "mix_pct": {
+            "CH": 2.1,
+            "CU": 16.8,
+            "FC": 8.4,
+            "FF": 60.0,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 12.6,
+            "ST": 0.0
+          },
+          "ff_pct": 60.0,
+          "breaking_pct": 29.5,
+          "breaking_out_zone_pct": 18.9,
+          "zone_pct": 43.2,
+          "mean_plate_dist": 1.146,
+          "mean_plate_x": 0.154,
+          "mean_plate_z": 2.619,
+          "swing_pct": 64.2,
+          "whiff_pct": 16.8,
+          "whiff_per_swing_pct": 26.2,
+          "chase_pct": 50.0,
+          "denominators": {
+            "n_mix": 95,
+            "n_zone": 95,
+            "n_out_of_zone": 54,
+            "n_swings": 61,
+            "n_coords": 95
+          }
+        },
+        "C": {
+          "n": 72,
+          "mix_pct": {
+            "CH": 1.4,
+            "CU": 25.0,
+            "FC": 1.4,
+            "FF": 58.3,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 13.9,
+            "ST": 0.0
+          },
+          "ff_pct": 58.3,
+          "breaking_pct": 38.9,
+          "breaking_out_zone_pct": 19.4,
+          "zone_pct": 47.2,
+          "mean_plate_dist": 1.154,
+          "mean_plate_x": 0.185,
+          "mean_plate_z": 2.476,
+          "swing_pct": 70.8,
+          "whiff_pct": 26.4,
+          "whiff_per_swing_pct": 37.3,
+          "chase_pct": 57.9,
+          "denominators": {
+            "n_mix": 72,
+            "n_zone": 72,
+            "n_out_of_zone": 38,
+            "n_swings": 51,
+            "n_coords": 72
+          }
+        },
+        "A_minus_C": {
+          "n_A": 129,
+          "n_C": 72,
+          "zone_pct": 3.2,
+          "ff_pct": 1.4,
+          "breaking_pct": -6.3,
+          "breaking_out_zone_pct": 0.8,
+          "mean_plate_dist": -0.089,
+          "mean_plate_x": -0.127,
+          "mean_plate_z": 0.045,
+          "swing_pct": -10.3,
+          "whiff_pct": -7.8,
+          "whiff_per_swing_pct": -6.5,
+          "chase_pct": -25.1
+        }
+      },
+      "2-2": {
+        "A": {
+          "n": 111,
+          "mix_pct": {
+            "CH": 5.4,
+            "CU": 18.9,
+            "FC": 7.2,
+            "FF": 50.5,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 18.0,
+            "ST": 0.0
+          },
+          "ff_pct": 50.5,
+          "breaking_pct": 36.9,
+          "breaking_out_zone_pct": 18.9,
+          "zone_pct": 45.9,
+          "mean_plate_dist": 1.12,
+          "mean_plate_x": 0.051,
+          "mean_plate_z": 2.482,
+          "swing_pct": 61.3,
+          "whiff_pct": 10.8,
+          "whiff_per_swing_pct": 17.6,
+          "chase_pct": 36.7,
+          "denominators": {
+            "n_mix": 111,
+            "n_zone": 111,
+            "n_out_of_zone": 60,
+            "n_swings": 68,
+            "n_coords": 111
+          }
+        },
+        "B": {
+          "n": 82,
+          "mix_pct": {
+            "CH": 6.1,
+            "CU": 20.7,
+            "FC": 2.4,
+            "FF": 51.2,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 19.5,
+            "ST": 0.0
+          },
+          "ff_pct": 51.2,
+          "breaking_pct": 40.2,
+          "breaking_out_zone_pct": 19.5,
+          "zone_pct": 50.0,
+          "mean_plate_dist": 1.13,
+          "mean_plate_x": 0.086,
+          "mean_plate_z": 2.518,
+          "swing_pct": 67.1,
+          "whiff_pct": 17.1,
+          "whiff_per_swing_pct": 25.5,
+          "chase_pct": 43.9,
+          "denominators": {
+            "n_mix": 82,
+            "n_zone": 82,
+            "n_out_of_zone": 41,
+            "n_swings": 55,
+            "n_coords": 82
+          }
+        },
+        "C": {
+          "n": 45,
+          "mix_pct": {
+            "CH": 2.2,
+            "CU": 44.4,
+            "FC": 0.0,
+            "FF": 44.4,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 8.9,
+            "ST": 0.0
+          },
+          "ff_pct": 44.4,
+          "breaking_pct": 53.3,
+          "breaking_out_zone_pct": 24.4,
+          "zone_pct": 60.0,
+          "mean_plate_dist": 1.051,
+          "mean_plate_x": 0.241,
+          "mean_plate_z": 2.286,
+          "swing_pct": 66.7,
+          "whiff_pct": 24.4,
+          "whiff_per_swing_pct": 36.7,
+          "chase_pct": 44.4,
+          "denominators": {
+            "n_mix": 45,
+            "n_zone": 45,
+            "n_out_of_zone": 18,
+            "n_swings": 30,
+            "n_coords": 45
+          }
+        },
+        "A_minus_C": {
+          "n_A": 111,
+          "n_C": 45,
+          "zone_pct": -14.1,
+          "ff_pct": 6.1,
+          "breaking_pct": -16.4,
+          "breaking_out_zone_pct": -5.5,
+          "mean_plate_dist": 0.069,
+          "mean_plate_x": -0.19,
+          "mean_plate_z": 0.196,
+          "swing_pct": -5.4,
+          "whiff_pct": -13.6,
+          "whiff_per_swing_pct": -19.1,
+          "chase_pct": -7.7
+        }
+      },
+      "3-2": {
+        "A": {
+          "n": 81,
+          "mix_pct": {
+            "CH": 2.5,
+            "CU": 11.1,
+            "FC": 16.0,
+            "FF": 53.1,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 17.3,
+            "ST": 0.0
+          },
+          "ff_pct": 53.1,
+          "breaking_pct": 28.4,
+          "breaking_out_zone_pct": 14.8,
+          "zone_pct": 50.6,
+          "mean_plate_dist": 1.035,
+          "mean_plate_x": 0.165,
+          "mean_plate_z": 2.488,
+          "swing_pct": 70.4,
+          "whiff_pct": 19.8,
+          "whiff_per_swing_pct": 28.1,
+          "chase_pct": 57.5,
+          "denominators": {
+            "n_mix": 81,
+            "n_zone": 81,
+            "n_out_of_zone": 40,
+            "n_swings": 57,
+            "n_coords": 81
+          }
+        },
+        "B": {
+          "n": 52,
+          "mix_pct": {
+            "CH": 3.8,
+            "CU": 11.5,
+            "FC": 9.6,
+            "FF": 53.8,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 21.2,
+            "ST": 0.0
+          },
+          "ff_pct": 53.8,
+          "breaking_pct": 32.7,
+          "breaking_out_zone_pct": 11.5,
+          "zone_pct": 57.7,
+          "mean_plate_dist": 1.039,
+          "mean_plate_x": 0.255,
+          "mean_plate_z": 2.666,
+          "swing_pct": 71.2,
+          "whiff_pct": 19.2,
+          "whiff_per_swing_pct": 27.0,
+          "chase_pct": 40.9,
+          "denominators": {
+            "n_mix": 52,
+            "n_zone": 52,
+            "n_out_of_zone": 22,
+            "n_swings": 37,
+            "n_coords": 52
+          }
+        },
+        "C": {
+          "n": 15,
+          "mix_pct": {
+            "CH": 0.0,
+            "CU": 26.7,
+            "FC": 20.0,
+            "FF": 33.3,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 20.0,
+            "ST": 0.0
+          },
+          "ff_pct": 33.3,
+          "breaking_pct": 46.7,
+          "breaking_out_zone_pct": 26.7,
+          "zone_pct": 46.7,
+          "mean_plate_dist": 0.98,
+          "mean_plate_x": 0.095,
+          "mean_plate_z": 2.287,
+          "swing_pct": 80.0,
+          "whiff_pct": 46.7,
+          "whiff_per_swing_pct": 58.3,
+          "chase_pct": 75.0,
+          "denominators": {
+            "n_mix": 15,
+            "n_zone": 15,
+            "n_out_of_zone": 8,
+            "n_swings": 12,
+            "n_coords": 15
+          }
+        },
+        "A_minus_C": {
+          "n_A": 81,
+          "n_C": 15,
+          "zone_pct": 3.9,
+          "ff_pct": 19.8,
+          "breaking_pct": -18.3,
+          "breaking_out_zone_pct": -11.9,
+          "mean_plate_dist": 0.055,
+          "mean_plate_x": 0.07,
+          "mean_plate_z": 0.201,
+          "swing_pct": -9.6,
+          "whiff_pct": -26.9,
+          "whiff_per_swing_pct": -30.2,
+          "chase_pct": -17.5
+        }
+      }
+    },
+    "by_stand": {
+      "L": {
+        "A": {
+          "n": 267,
+          "mix_pct": {
+            "CH": 7.5,
+            "CU": 18.7,
+            "FC": 4.5,
+            "FF": 58.8,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 10.5,
+            "ST": 0.0
+          },
+          "ff_pct": 58.8,
+          "breaking_pct": 29.2,
+          "breaking_out_zone_pct": 16.5,
+          "zone_pct": 48.7,
+          "mean_plate_dist": 1.099,
+          "mean_plate_x": -0.091,
+          "mean_plate_z": 2.616,
+          "swing_pct": 65.5,
+          "whiff_pct": 19.5,
+          "whiff_per_swing_pct": 29.7,
+          "chase_pct": 44.5,
+          "denominators": {
+            "n_mix": 267,
+            "n_zone": 267,
+            "n_out_of_zone": 137,
+            "n_swings": 175,
+            "n_coords": 267
+          }
+        },
+        "B": {
+          "n": 162,
+          "mix_pct": {
+            "CH": 5.6,
+            "CU": 21.6,
+            "FC": 5.6,
+            "FF": 60.5,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 6.8,
+            "ST": 0.0
+          },
+          "ff_pct": 60.5,
+          "breaking_pct": 28.4,
+          "breaking_out_zone_pct": 12.3,
+          "zone_pct": 53.1,
+          "mean_plate_dist": 1.089,
+          "mean_plate_x": -0.099,
+          "mean_plate_z": 2.729,
+          "swing_pct": 66.0,
+          "whiff_pct": 21.6,
+          "whiff_per_swing_pct": 32.7,
+          "chase_pct": 46.1,
+          "denominators": {
+            "n_mix": 162,
+            "n_zone": 162,
+            "n_out_of_zone": 76,
+            "n_swings": 107,
+            "n_coords": 162
+          }
+        },
+        "C": {
+          "n": 105,
+          "mix_pct": {
+            "CH": 4.8,
+            "CU": 33.3,
+            "FC": 2.9,
+            "FF": 56.2,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 2.9,
+            "ST": 0.0
+          },
+          "ff_pct": 56.2,
+          "breaking_pct": 36.2,
+          "breaking_out_zone_pct": 16.2,
+          "zone_pct": 53.3,
+          "mean_plate_dist": 1.092,
+          "mean_plate_x": 0.008,
+          "mean_plate_z": 2.455,
+          "swing_pct": 62.9,
+          "whiff_pct": 31.4,
+          "whiff_per_swing_pct": 50.0,
+          "chase_pct": 53.1,
+          "denominators": {
+            "n_mix": 105,
+            "n_zone": 105,
+            "n_out_of_zone": 49,
+            "n_swings": 66,
+            "n_coords": 105
+          }
+        },
+        "A_minus_C": {
+          "n_A": 267,
+          "n_C": 105,
+          "zone_pct": -4.6,
+          "ff_pct": 2.6,
+          "breaking_pct": -7.0,
+          "breaking_out_zone_pct": 0.3,
+          "mean_plate_dist": 0.007,
+          "mean_plate_x": -0.099,
+          "mean_plate_z": 0.161,
+          "swing_pct": 2.6,
+          "whiff_pct": -11.9,
+          "whiff_per_swing_pct": -20.3,
+          "chase_pct": -8.6
+        }
+      },
+      "R": {
+        "A": {
+          "n": 189,
+          "mix_pct": {
+            "CH": 0.5,
+            "CU": 12.2,
+            "FC": 8.5,
+            "FF": 57.1,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 21.7,
+            "ST": 0.0
+          },
+          "ff_pct": 57.1,
+          "breaking_pct": 33.9,
+          "breaking_out_zone_pct": 19.0,
+          "zone_pct": 46.0,
+          "mean_plate_dist": 1.093,
+          "mean_plate_x": 0.401,
+          "mean_plate_z": 2.428,
+          "swing_pct": 59.3,
+          "whiff_pct": 14.8,
+          "whiff_per_swing_pct": 25.0,
+          "chase_pct": 37.3,
+          "denominators": {
+            "n_mix": 189,
+            "n_zone": 189,
+            "n_out_of_zone": 102,
+            "n_swings": 112,
+            "n_coords": 189
+          }
+        },
+        "B": {
+          "n": 153,
+          "mix_pct": {
+            "CH": 2.0,
+            "CU": 11.8,
+            "FC": 7.2,
+            "FF": 52.3,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 26.8,
+            "ST": 0.0
+          },
+          "ff_pct": 52.3,
+          "breaking_pct": 38.6,
+          "breaking_out_zone_pct": 19.0,
+          "zone_pct": 47.1,
+          "mean_plate_dist": 1.137,
+          "mean_plate_x": 0.366,
+          "mean_plate_z": 2.505,
+          "swing_pct": 69.3,
+          "whiff_pct": 15.7,
+          "whiff_per_swing_pct": 22.6,
+          "chase_pct": 46.9,
+          "denominators": {
+            "n_mix": 153,
+            "n_zone": 153,
+            "n_out_of_zone": 81,
+            "n_swings": 106,
+            "n_coords": 153
+          }
+        },
+        "C": {
+          "n": 87,
+          "mix_pct": {
+            "CH": 0.0,
+            "CU": 21.8,
+            "FC": 2.3,
+            "FF": 49.4,
+            "FS": 0.0,
+            "SI": 0.0,
+            "SL": 26.4,
+            "ST": 0.0
+          },
+          "ff_pct": 49.4,
+          "breaking_pct": 48.3,
+          "breaking_out_zone_pct": 27.6,
+          "zone_pct": 41.4,
+          "mean_plate_dist": 1.193,
+          "mean_plate_x": 0.476,
+          "mean_plate_z": 2.436,
+          "swing_pct": 64.4,
+          "whiff_pct": 19.5,
+          "whiff_per_swing_pct": 30.4,
+          "chase_pct": 45.1,
+          "denominators": {
+            "n_mix": 87,
+            "n_zone": 87,
+            "n_out_of_zone": 51,
+            "n_swings": 56,
+            "n_coords": 87
+          }
+        },
+        "A_minus_C": {
+          "n_A": 189,
+          "n_C": 87,
+          "zone_pct": 4.6,
+          "ff_pct": 7.7,
+          "breaking_pct": -14.4,
+          "breaking_out_zone_pct": -8.6,
+          "mean_plate_dist": -0.1,
+          "mean_plate_x": -0.075,
+          "mean_plate_z": -0.008,
+          "swing_pct": -5.1,
+          "whiff_pct": -4.7,
+          "whiff_per_swing_pct": -5.4,
+          "chase_pct": -7.8
+        }
+      }
+    }
+  }
+}
