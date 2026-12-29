@@ -1,0 +1,76 @@
+﻿player_name_en,mlbam_id,league,level,season,team,age,pa,ab,h,doubles,triples,hr,bb,ibb,hbp,so,sf,sh,league_avg_k_pct,league_avg_bb_pct,park_factor,source_url,collected_at
+Jung Ho Kang,628356,MLB,MLB,2015,Pittsburgh Pirates,28,467,421,121,24,2,15,28,0,17,99,1,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jung Ho Kang,628356,MLB,MLB,2016,Pittsburgh Pirates,29,370,318,81,19,0,21,36,1,14,79,2,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jung Ho Kang,628356,MLB,MLB,2018,Pittsburgh Pirates,31,6,6,2,0,0,0,0,0,0,1,0,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jung Ho Kang,628356,MLB,MLB,2019,Pittsburgh Pirates,32,185,172,29,7,1,10,11,0,1,60,1,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jung Ho Kang,628356,MiLB,AAA,2016,Indianapolis Indians,29,57,48,7,0,0,2,7,0,0,11,2,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Jung Ho Kang,628356,MiLB,AAA,2018,Indianapolis Indians,31,39,34,8,1,0,0,3,0,1,5,1,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Jung Ho Kang,628356,MiLB,AAA,2019,Indianapolis Indians,32,31,27,12,3,0,1,4,0,0,8,0,0,,,,https://statsapi.mlb.com/api/v1/people/628356/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+ByungHo Park,666560,MLB,MLB,2016,Minnesota Twins,30,244,215,41,9,1,12,21,0,5,80,3,0,,,,https://statsapi.mlb.com/api/v1/people/666560/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+ByungHo Park,666560,MiLB,AAA,2016,Rochester Red Wings,30,128,116,26,5,0,10,6,0,6,32,0,0,,,,https://statsapi.mlb.com/api/v1/people/666560/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+ByungHo Park,666560,MiLB,AAA,2017,Rochester Red Wings,31,455,419,106,22,2,14,28,0,6,130,2,0,,,,https://statsapi.mlb.com/api/v1/people/666560/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Hyun Soo Kim,547957,MLB,MLB,2016,Baltimore Orioles,28,346,305,92,16,1,6,36,0,4,51,1,0,,,,https://statsapi.mlb.com/api/v1/people/547957/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyun Soo Kim,547957,MLB,MLB,2017,Baltimore Orioles,29,142,125,29,4,0,1,12,0,2,27,2,0,,,,https://statsapi.mlb.com/api/v1/people/547957/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyun Soo Kim,547957,MLB,MLB,2017,Philadelphia Phillies,29,97,87,20,4,1,0,10,1,0,19,0,0,,,,https://statsapi.mlb.com/api/v1/people/547957/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyun Soo Kim,547957,MLB,MLB,2017,TOT/2+ teams,29,239,212,49,8,1,1,22,1,2,46,2,0,,,,https://statsapi.mlb.com/api/v1/people/547957/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyun Soo Kim,547957,MiLB,AA,2016,Bowie Baysox,28,7,7,2,0,0,1,0,0,0,2,0,0,,,,https://statsapi.mlb.com/api/v1/people/547957/stats?stats=yearByYear&group=hitting&sportId=12,2026-12-29
+Jae-Gyun Hwang,666561,MLB,MLB,2017,San Francisco Giants,30,57,52,8,1,0,1,5,0,0,15,0,0,,,,https://statsapi.mlb.com/api/v1/people/666561/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jae-Gyun Hwang,666561,MiLB,AAA,2017,Sacramento River Cats,30,386,351,100,21,4,10,27,2,1,83,7,0,,,,https://statsapi.mlb.com/api/v1/people/666561/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MLB,MLB,2011,Toronto Blue Jays,25,394,362,95,24,5,12,23,0,5,88,3,1,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2012,Toronto Blue Jays,26,160,148,36,7,1,3,9,0,1,40,2,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2012,Seattle Mariners,26,130,123,27,5,2,6,6,0,0,47,0,1,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2012,TOT/2+ teams,26,290,271,63,12,3,9,15,0,1,87,2,1,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2017,Milwaukee Brewers,31,551,469,116,26,4,31,75,5,7,163,0,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2018,Milwaukee Brewers,32,278,247,54,10,3,16,29,4,2,97,0,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2019,Milwaukee Brewers,33,459,396,98,23,2,25,51,4,10,140,2,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MLB,MLB,2020,Washington Nationals,34,140,123,25,5,0,3,14,1,3,42,0,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Eric Thames,519346,MiLB,AAA,2011,Las Vegas 51s,25,241,210,74,25,4,7,23,5,5,41,3,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AAA,2012,Las Vegas 51s,26,231,197,65,15,3,6,26,1,3,42,5,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AAA,2013,Tacoma Rainiers,27,249,217,64,15,2,7,29,1,2,62,1,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AAA,2013,Norfolk Tides,27,149,135,34,5,0,3,11,0,2,33,1,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AAA,2013,TOT/2+ teams,27,398,352,98,20,2,10,40,1,4,95,2,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AAA,2018,Colorado Springs Sky Sox,32,15,14,6,0,0,1,1,0,0,0,0,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AAA,2022,Las Vegas Aviators,36,92,84,23,6,0,3,7,0,1,35,0,0,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Eric Thames,519346,MiLB,AA,2010,New Hampshire Fisher Cats,24,573,496,143,25,6,27,50,2,18,121,7,2,,,,https://statsapi.mlb.com/api/v1/people/519346/stats?stats=yearByYear&group=hitting&sportId=12,2026-12-29
+Darin Ruf,573131,MLB,MLB,2012,Philadelphia Phillies,26,37,33,11,2,1,3,2,1,0,12,2,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2013,Philadelphia Phillies,27,293,251,62,11,0,14,33,1,7,91,2,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2014,Philadelphia Phillies,28,117,102,24,8,0,3,8,0,4,32,2,1,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2015,Philadelphia Phillies,29,297,268,63,12,0,12,21,0,5,69,3,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2016,Philadelphia Phillies,30,89,83,17,2,0,3,4,0,0,25,2,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2020,San Francisco Giants,34,100,87,24,6,0,5,13,0,0,23,0,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2021,San Francisco Giants,35,312,262,71,13,2,16,46,2,3,87,1,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2022,San Francisco Giants,36,314,268,58,9,0,11,40,0,5,85,1,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2022,New York Mets,36,74,66,10,3,0,0,5,0,1,20,2,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2022,TOT/2+ teams,36,388,334,68,12,0,11,45,0,6,105,3,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2023,San Francisco Giants,37,27,23,6,2,0,0,4,0,0,9,0,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2023,Milwaukee Brewers,37,30,26,5,1,0,0,4,0,0,7,0,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MLB,MLB,2023,TOT/2+ teams,37,57,49,11,3,0,0,8,0,0,16,0,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2013,Lehigh Valley IronPigs,27,350,305,81,22,0,7,36,1,3,88,6,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2014,Lehigh Valley IronPigs,28,91,83,22,6,0,1,6,0,0,16,2,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2015,Lehigh Valley IronPigs,29,28,26,8,1,0,0,0,0,1,2,1,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2016,Lehigh Valley IronPigs,30,390,350,103,18,2,20,29,1,7,78,4,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2021,Sacramento River Cats,35,8,8,2,1,0,0,0,0,0,3,0,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2023,Sacramento River Cats,37,24,20,4,1,0,0,4,0,0,6,0,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2023,Nashville Sounds,37,31,25,3,1,0,1,5,0,0,10,1,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AAA,2023,TOT/2+ teams,37,55,45,7,2,0,1,9,0,0,16,1,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Darin Ruf,573131,MiLB,AA,2012,Reading Phillies,26,584,489,155,32,1,38,65,2,18,102,11,0,,,,https://statsapi.mlb.com/api/v1/people/573131/stats?stats=yearByYear&group=hitting&sportId=12,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2021,San Diego Padres,26,298,267,54,12,2,8,22,1,4,71,3,2,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2022,San Diego Padres,27,582,517,130,29,3,11,51,0,7,100,4,3,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2023,San Diego Padres,28,626,538,140,23,0,17,75,1,3,124,5,5,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2024,San Diego Padres,29,470,403,94,16,3,11,58,4,2,77,3,4,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2025,Tampa Bay Rays,30,93,84,18,3,0,2,8,0,1,23,0,0,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2025,Atlanta Braves,30,98,87,22,1,0,3,8,0,1,16,2,0,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2025,TOT/2+ teams,30,191,171,40,4,0,5,16,0,2,39,2,0,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MLB,MLB,2026,Atlanta Braves,31,147,129,15,1,1,0,16,0,1,38,0,1,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Ha-Seong Kim,673490,MiLB,AAA,2025,Durham Bulls,30,91,72,15,3,0,0,15,0,2,10,2,0,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Ha-Seong Kim,673490,MiLB,AAA,2026,Gwinnett Stripers,31,74,64,14,5,0,0,10,0,0,13,0,0,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Ha-Seong Kim,673490,MiLB,AA,2026,Columbus Clingstones,31,13,9,3,0,0,0,4,0,0,0,0,0,,,,https://statsapi.mlb.com/api/v1/people/673490/stats?stats=yearByYear&group=hitting&sportId=12,2026-12-29
+Jung Hoo Lee,808982,MLB,MLB,2024,San Francisco Giants,26,158,145,38,4,0,2,10,0,1,13,2,0,,,,https://statsapi.mlb.com/api/v1/people/808982/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jung Hoo Lee,808982,MLB,MLB,2025,San Francisco Giants,27,617,560,149,31,12,8,47,0,6,71,4,0,,,,https://statsapi.mlb.com/api/v1/people/808982/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Jung Hoo Lee,808982,MLB,MLB,2026,San Francisco Giants,28,579,539,149,31,4,10,29,1,7,57,4,0,,,,https://statsapi.mlb.com/api/v1/people/808982/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyeseong Kim,808975,MLB,MLB,2025,Los Angeles Dodgers,26,170,161,45,6,1,3,7,0,1,52,0,1,,,,https://statsapi.mlb.com/api/v1/people/808975/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyeseong Kim,808975,MLB,MLB,2026,Los Angeles Dodgers,27,131,116,30,3,1,1,12,0,0,31,2,0,,,,https://statsapi.mlb.com/api/v1/people/808975/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Hyeseong Kim,808975,MiLB,AAA,2025,Oklahoma City Comets,26,169,149,40,9,2,5,13,0,3,42,1,1,,,,https://statsapi.mlb.com/api/v1/people/808975/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Hyeseong Kim,808975,MiLB,AAA,2026,Oklahoma City Comets,27,370,328,86,12,3,3,34,0,1,92,4,1,,,,https://statsapi.mlb.com/api/v1/people/808975/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29
+Sung-Mun Song,823550,MLB,MLB,2026,San Diego Padres,30,154,131,25,4,0,1,19,1,0,31,1,3,,,,https://statsapi.mlb.com/api/v1/people/823550/stats?stats=yearByYear&group=hitting&sportId=1,2026-12-29
+Sung-Mun Song,823550,MiLB,AAA,2026,El Paso Chihuahuas,30,125,113,30,3,0,1,12,0,0,29,0,0,,,,https://statsapi.mlb.com/api/v1/people/823550/stats?stats=yearByYear&group=hitting&sportId=11,2026-12-29

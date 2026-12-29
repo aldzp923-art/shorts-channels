@@ -1,0 +1,11 @@
+﻿player_name_ko,player_name_en,bats,birth_date,from_league,to_league,move_year,mlbam_id,source_url_from,source_url_to,notes
+강정호,Jung Ho Kang,R,1987-04-05,KBO,MLB,2015,628356,,https://statsapi.mlb.com/api/v1/people/628356,
+박병호,ByungHo Park,R,1986-07-10,KBO,MLB,2016,666560,,https://statsapi.mlb.com/api/v1/people/666560,
+김현수,Hyun Soo Kim,L,1988-01-12,KBO,MLB,2016,547957,,https://statsapi.mlb.com/api/v1/people/547957,
+황재균,Jae-Gyun Hwang,R,1987-07-28,KBO,MLB,2017,666561,,https://statsapi.mlb.com/api/v1/people/666561,
+테임즈,Eric Thames,L,1986-11-10,KBO,MLB,2017,519346,,https://statsapi.mlb.com/api/v1/people/519346,
+러프,Darin Ruf,R,1986-07-28,KBO,MLB,2020,573131,,https://statsapi.mlb.com/api/v1/people/573131,
+김하성,Ha-Seong Kim,R,1995-10-17,KBO,MLB,2021,673490,,https://statsapi.mlb.com/api/v1/people/673490,
+이정후,Jung Hoo Lee,L,1998-08-20,KBO,MLB,2024,808982,,https://statsapi.mlb.com/api/v1/people/808982,
+김혜성,Hyeseong Kim,L,1999-01-27,KBO,MLB,2025,808975,,https://statsapi.mlb.com/api/v1/people/808975,
+송성문,Sung-Mun Song,L,1996-08-29,KBO,MLB,2026,823550,,https://statsapi.mlb.com/api/v1/people/823550,

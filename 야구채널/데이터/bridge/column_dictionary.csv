@@ -1,0 +1,20 @@
+file,column,meaning,example,required
+bridge_players,player_name_ko,선수 한글 이름,홍길동,optional
+bridge_players,player_name_en,선수 영문 이름(출처 표기 그대로),Gil-Dong Hong,required
+bridge_players,bats,타석 방향 L/R/S,R,required
+bridge_players,birth_date,생년월일 YYYY-MM-DD (나이 보정용),1995-01-01,required
+bridge_players,from_league,이동 전 리그 KBO/MLB/AAA/AA/NPB,KBO,required
+bridge_players,to_league,이동 후 리그,MLB,required
+bridge_players,move_year,이동 후 첫 시즌 연도,2021,required
+bridge_players,mlbam_id,MLB Stats API 선수 ID (MLB·MiLB 경력이 있으면),(숫자 ID),optional
+bridge_season_stats,league,리그 KBO/MLB/AAA/AA/NPB,KBO,required
+bridge_season_stats,level,세부 수준 (MLB 1군=MLB),KBO,required
+bridge_season_stats,season,시즌 연도,2020,required
+bridge_season_stats,pa,타석,600,required
+bridge_season_stats,so,삼진,90,required
+bridge_season_stats,bb,볼넷(고의4구 포함),60,required
+bridge_season_stats,hbp,사구,8,optional
+bridge_season_stats,h / doubles / triples / hr,안타·2루타·3루타·홈런 (1루타 = h − 2B − 3B − HR),,required
+bridge_season_stats,league_avg_k_pct,그 시즌 그 리그 평균 삼진율(K%+ 계산용),0.18,required
+bridge_season_stats,park_factor,홈구장 구장 효과 (없으면 비움),,optional
+bridge_season_stats,source_url,기록을 가져온 페이지 주소,,required
