@@ -1,0 +1,307 @@
+{
+  "pitcher": "Jacob Misiorowski",
+  "mlbam_id": 694819,
+  "source": "Baseball Savant Statcast pitch-level CSV",
+  "game_type": "R (regular season)",
+  "total_pitches": 3814,
+  "years": {
+    "2026": 2649,
+    "2025": 1165
+  },
+  "vs_L": {
+    "0-0": {
+      "n": 508,
+      "mix_pct": {
+        "FF": 68.9,
+        "FC": 12.2,
+        "CU": 9.1,
+        "SL": 7.5,
+        "CH": 2.2,
+        "SI": 0.2
+      },
+      "zone_pct": 52.6,
+      "swing_pct": 41.9,
+      "whiff_per_swing_pct": 44.1
+    },
+    "0-1": {
+      "n": 277,
+      "mix_pct": {
+        "FF": 55.6,
+        "CU": 15.9,
+        "FC": 14.1,
+        "SL": 7.2,
+        "CH": 7.2
+      },
+      "zone_pct": 46.6,
+      "swing_pct": 52.7,
+      "whiff_per_swing_pct": 48.6
+    },
+    "0-2": {
+      "n": 199,
+      "mix_pct": {
+        "FF": 65.8,
+        "CU": 21.6,
+        "CH": 6.5,
+        "SL": 3.0,
+        "FC": 3.0
+      },
+      "zone_pct": 48.2,
+      "swing_pct": 64.8,
+      "whiff_per_swing_pct": 38.0
+    },
+    "1-0": {
+      "n": 185,
+      "mix_pct": {
+        "FF": 55.1,
+        "FC": 16.8,
+        "CU": 13.0,
+        "SL": 13.0,
+        "CH": 2.2
+      },
+      "zone_pct": 55.1,
+      "swing_pct": 39.5,
+      "whiff_per_swing_pct": 34.2
+    },
+    "1-1": {
+      "n": 203,
+      "mix_pct": {
+        "FF": 50.2,
+        "CU": 16.3,
+        "SL": 13.8,
+        "FC": 12.3,
+        "CH": 7.4
+      },
+      "zone_pct": 44.8,
+      "swing_pct": 49.8,
+      "whiff_per_swing_pct": 41.6
+    },
+    "1-2": {
+      "n": 203,
+      "mix_pct": {
+        "FF": 60.1,
+        "CU": 24.6,
+        "CH": 6.9,
+        "SL": 5.9,
+        "FC": 2.5
+      },
+      "zone_pct": 45.8,
+      "swing_pct": 63.1,
+      "whiff_per_swing_pct": 33.6
+    },
+    "2-0": {
+      "n": 67,
+      "mix_pct": {
+        "FF": 76.1,
+        "FC": 16.4,
+        "SL": 7.5
+      },
+      "zone_pct": 62.7,
+      "swing_pct": 41.8,
+      "whiff_per_swing_pct": 14.3
+    },
+    "2-1": {
+      "n": 123,
+      "mix_pct": {
+        "FF": 71.5,
+        "FC": 15.4,
+        "SL": 10.6,
+        "CU": 2.4
+      },
+      "zone_pct": 58.5,
+      "swing_pct": 63.4,
+      "whiff_per_swing_pct": 17.9
+    },
+    "2-2": {
+      "n": 176,
+      "mix_pct": {
+        "FF": 55.1,
+        "CU": 26.7,
+        "SL": 10.2,
+        "CH": 5.1,
+        "FC": 2.8
+      },
+      "zone_pct": 51.1,
+      "swing_pct": 63.1,
+      "whiff_per_swing_pct": 28.8
+    },
+    "3-0": {
+      "n": 18,
+      "mix_pct": {
+        "FF": 94.4,
+        "FC": 5.6
+      },
+      "zone_pct": 66.7,
+      "swing_pct": 16.7,
+      "whiff_per_swing_pct": 66.7
+    },
+    "3-1": {
+      "n": 48,
+      "mix_pct": {
+        "FF": 85.4,
+        "SL": 8.3,
+        "FC": 6.2
+      },
+      "zone_pct": 66.7,
+      "swing_pct": 60.4,
+      "whiff_per_swing_pct": 34.5
+    },
+    "3-2": {
+      "n": 106,
+      "mix_pct": {
+        "FF": 55.7,
+        "FC": 14.2,
+        "SL": 14.2,
+        "CU": 11.3,
+        "CH": 4.7
+      },
+      "zone_pct": 56.6,
+      "swing_pct": 68.9,
+      "whiff_per_swing_pct": 35.6
+    }
+  },
+  "vs_R": {
+    "0-0": {
+      "n": 431,
+      "mix_pct": {
+        "FF": 61.5,
+        "SL": 21.6,
+        "FC": 10.9,
+        "CU": 6.0
+      },
+      "zone_pct": 55.5,
+      "swing_pct": 35.5,
+      "whiff_per_swing_pct": 28.1
+    },
+    "0-1": {
+      "n": 232,
+      "mix_pct": {
+        "FF": 51.7,
+        "SL": 31.5,
+        "FC": 8.2,
+        "CU": 7.8,
+        "SI": 0.4,
+        "CH": 0.4
+      },
+      "zone_pct": 55.6,
+      "swing_pct": 49.1,
+      "whiff_per_swing_pct": 25.4
+    },
+    "0-2": {
+      "n": 143,
+      "mix_pct": {
+        "FF": 54.5,
+        "SL": 24.5,
+        "CU": 15.4,
+        "FC": 5.6
+      },
+      "zone_pct": 39.2,
+      "swing_pct": 54.5,
+      "whiff_per_swing_pct": 30.8
+    },
+    "1-0": {
+      "n": 155,
+      "mix_pct": {
+        "FF": 60.0,
+        "SL": 22.6,
+        "FC": 12.9,
+        "CU": 4.5
+      },
+      "zone_pct": 54.2,
+      "swing_pct": 36.8,
+      "whiff_per_swing_pct": 21.1
+    },
+    "1-1": {
+      "n": 152,
+      "mix_pct": {
+        "FF": 52.0,
+        "SL": 26.3,
+        "FC": 11.2,
+        "CU": 9.9,
+        "SI": 0.7
+      },
+      "zone_pct": 45.4,
+      "swing_pct": 49.3,
+      "whiff_per_swing_pct": 29.3
+    },
+    "1-2": {
+      "n": 177,
+      "mix_pct": {
+        "FF": 59.9,
+        "SL": 20.3,
+        "CU": 15.3,
+        "FC": 4.0,
+        "CH": 0.6
+      },
+      "zone_pct": 46.3,
+      "swing_pct": 66.1,
+      "whiff_per_swing_pct": 29.1
+    },
+    "2-0": {
+      "n": 56,
+      "mix_pct": {
+        "FF": 87.5,
+        "SL": 8.9,
+        "FC": 3.6
+      },
+      "zone_pct": 58.9,
+      "swing_pct": 37.5,
+      "whiff_per_swing_pct": 28.6
+    },
+    "2-1": {
+      "n": 87,
+      "mix_pct": {
+        "FF": 67.8,
+        "SL": 20.7,
+        "FC": 11.5
+      },
+      "zone_pct": 63.2,
+      "swing_pct": 51.7,
+      "whiff_per_swing_pct": 13.3
+    },
+    "2-2": {
+      "n": 131,
+      "mix_pct": {
+        "FF": 48.9,
+        "SL": 23.7,
+        "CU": 19.8,
+        "FC": 4.6,
+        "CH": 3.1
+      },
+      "zone_pct": 48.1,
+      "swing_pct": 67.2,
+      "whiff_per_swing_pct": 18.2
+    },
+    "3-0": {
+      "n": 16,
+      "mix_pct": {
+        "FF": 100.0
+      },
+      "zone_pct": 56.2,
+      "swing_pct": 0.0,
+      "whiff_per_swing_pct": 0.0
+    },
+    "3-1": {
+      "n": 37,
+      "mix_pct": {
+        "FF": 89.2,
+        "FC": 5.4,
+        "SL": 5.4
+      },
+      "zone_pct": 56.8,
+      "swing_pct": 54.1,
+      "whiff_per_swing_pct": 5.0
+    },
+    "3-2": {
+      "n": 81,
+      "mix_pct": {
+        "FF": 53.1,
+        "SL": 22.2,
+        "CU": 12.3,
+        "FC": 12.3
+      },
+      "zone_pct": 50.6,
+      "swing_pct": 70.4,
+      "whiff_per_swing_pct": 24.6
+    }
+  }
+}
