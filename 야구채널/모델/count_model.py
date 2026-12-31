@@ -1,6 +1,10 @@
-"""12카운트 모델 (Claude 전담, 2026-12-29). model.py의 Model을 이어받아 카운트마다 다른 구종 배분·존 비율·스윙·헛스윙을 쓴다.
-데이터: ../데이터/hierarchical/pitch_calling_12count_battery_tier.json (피클 수집, Statcast 실측 + EB 보정)
+"""12카운트 모델 (Claude 전담, 2026-12-29 → 2026-12-31 수정). model.py의 Model을 이어받아 카운트마다 다른 구종 배분·존 비율·스윙·헛스윙을 쓴다.
+데이터 A(기본, 기존): ../데이터/hierarchical/pitch_calling_12count_battery_tier.json (피클 수집, Statcast 실측 + EB 보정)
   셀 고르는 순서: 투수×포수×좌우×카운트×타자티어 eb → 배터리 eb → 투수 eb → 전체 사전분포(root_priors)
+  기본 투수·포수 = 694819(미시오로스키)×661388(콘트레라스) — 미시오로스키 편 재현용 그대로 유지.
+데이터 B(2026-12-31 사용자 승인 수정): 투수 JSON에 "12카운트_statcast"(예: "../데이터/투수_슐리틀러_12카운트_statcast.json")가 있으면
+  계층 데이터셋의 하드코딩 대신 그 파일의 vs_L/vs_R 셀(카운트별 구종 배분·존·스윙·체이스·헛스윙/스윙 실측)을 그대로 쓴다.
+  이 실측 셀에는 타자 티어 구분이 없다(티어 인자는 무시됨). 스윙이 없어 whiff_per_swing_pct가 빈 카운트(3-0)는 그 타석 전체 헛스윙/스윙 실측 평균으로 채운다.
 가정(데이터에 없는 것, 설명에 꼭 표기):
   - KBO 타자의 티어는 MLB 타자 OPS 티어에 매핑한 가설이다. 김주원은 B(중간)로 두고 A·C도 같이 계산한다.
   - 존 안 스윙률 = (스윙률 - 존 밖 비율 × 체이스율) / 존 비율. 존 안에서 안 친 공은 루킹 스트라이크, 존 밖에서 안 친 공은 볼.
@@ -14,17 +18,43 @@ from model import Model,KS,RES
 MAP=dict(FF="FF",SI="FF",FC="FC",CU="CU",KC="CU",SL="SL",ST="SL",SV="SL",CH="CH",FS="CH")
 HERE=os.path.dirname(os.path.abspath(__file__))
 def cnt(b,k): return f"{b}-{k}"
+def _own12(f, st):
+    """투수 본인 12카운트 Statcast 파일(vs_L/vs_R)을 그대로 읽는다. 반환: (셀 dict, 그 타석 전체 헛스윙/스윙 비율).
+    셀 값은 투구 수 n·구종 배분·존·스윙·체이스·헛스윙/스윙(%, Statcast 실측 집계)."""
+    D = json.load(open(f, encoding="utf-8"))
+    cells = D["vs_" + st]
+    num = sum((c.get("whiff_pct") or 0) * c["n"] for c in cells.values())
+    den = sum((c.get("swing_pct") or 0) * c["n"] for c in cells.values())
+    return cells, (num / den if den else None)
+
 class CountModel(Model):
-    def __init__(s,P,B,tier="B",pitcher="694819",catcher="661388",path=None):
+    def __init__(s,P,B,tier="B",pitcher=None,catcher=None,path=None):
         super().__init__(P,B)
-        D=json.load(open(path or os.path.join(HERE,"../데이터/hierarchical/pitch_calling_12count_battery_tier.json"),encoding="utf-8"))
-        pt=D["pitchers"][pitcher]; bt=pt["batteries"][catcher]; st="L" if B["손"]=="좌" else "R"; s.tier=tier; s.src={}; s.C={}
-        for b in range(4):
-            for k in range(3):
-                c=cnt(b,k); cell=bt["cells"].get(st,{}).get(c,{}).get(tier); n=0
-                for name,v in (("배터리×티어 eb",cell and cell.get("eb")),("배터리 eb",bt.get("battery_level_eb",{}).get(st,{}).get(c)),
-                               ("투수 eb",pt.get("pitcher_level_eb",{}).get(st,{}).get(c)),("전체 사전분포",D["root_priors"].get(st,{}).get(c))):
-                    if v and v.get("zone_pct") is not None: s.C[c]=v; s.src[c]=dict(출처=name,표본=cell["n"] if cell else 0); break
+        st="L" if B["손"]=="좌" else "R"; s.tier=tier; s.src={}; s.C={}
+        own=P.get("12카운트_statcast") or P.get("statcast_12count_path")
+        if own:
+            # 2026-12-31 사용자 승인: 투수 본인 12카운트 실측(Statcast)을 그대로 사용. 타자 티어 구분은 실측에 없어 tier는 쓰지 않는다.
+            f=own if os.path.isabs(own) else os.path.normpath(os.path.join(HERE,own))
+            cells,ow=_own12(f,st); tag="투수 본인 12카운트 실측("+os.path.basename(f)+" vs_"+st+")"
+            for b in range(4):
+                for k in range(3):
+                    c=cnt(b,k); cell=cells.get(c)
+                    if cell and cell.get("zone_pct") is not None:
+                        wp=cell.get("whiff_per_swing_pct"); wp=round(ow*100,1) if wp is None else wp
+                        s.C[c]=dict(mix_pct=cell["mix_pct"],zone_pct=cell["zone_pct"],swing_pct=cell["swing_pct"],
+                                    chase_pct=cell["chase_pct"],whiff_per_swing_pct=wp)
+                        s.src[c]=dict(출처=tag,표본=cell["n"])
+        else:
+            # 기존(하위 호환): 계층 데이터셋. 기본값 미시오로스키×콘트레라스 — 기존 편 재현 그대로.
+            pitcher=pitcher or "694819"; catcher=catcher or "661388"
+            D=json.load(open(path or os.path.join(HERE,"../데이터/hierarchical/pitch_calling_12count_battery_tier.json"),encoding="utf-8"))
+            pt=D["pitchers"][pitcher]; bt=pt["batteries"][catcher]
+            for b in range(4):
+                for k in range(3):
+                    c=cnt(b,k); cell=bt["cells"].get(st,{}).get(c,{}).get(tier); n=0
+                    for name,v in (("배터리×티어 eb",cell and cell.get("eb")),("배터리 eb",bt.get("battery_level_eb",{}).get(st,{}).get(c)),
+                                   ("투수 eb",pt.get("pitcher_level_eb",{}).get(st,{}).get(c)),("전체 사전분포",D["root_priors"].get(st,{}).get(c))):
+                        if v and v.get("zone_pct") is not None: s.C[c]=v; s.src[c]=dict(출처=name,표본=cell["n"] if cell else 0); break
         s.base={k:s.all[k][1] for k in KS}                                                    # 투수 파일의 구종별 헛스윙(비율 유지용)
         # 보정: model.py와 같은 방법. 평균 MLB 타자(r=1)일 때 볼넷률·피안타율이 투수 실제 값(투수 파일 평균타자)과 맞게 볼 비율 배수 cb와 인플레이 안타율 h를 맞춘다
         rk,s.r=s.r,1.; s.h=.2; lo,hi=.5,2.5
