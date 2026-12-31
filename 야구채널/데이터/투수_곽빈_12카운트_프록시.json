@@ -1,0 +1,216 @@
+{
+ "pitcher": "곽빈",
+ "KBO_playerId": 68220,
+ "team": "두산 베어스",
+ "throws": "R",
+ "상대": "우타자",
+ "성격": "프록시(대리값·가정) — Statcast 실측 파일이 아니다. KBO는 12카운트 투구 단위 원자료를 공개하지 않아 count_model.py가 읽는 셀을 명시적 가정으로 채웠다.",
+ "source": {
+  "구종_배분_구속_헛스윙": "투수_곽빈.json > 구종비율_구속.투구추적_2026_상대타자별.vs우타자 (봄데연구소 투구추적, 2026 정규시즌 2,664구). 체인지업 비중 0.3%는 같은 파일 메모(야구나라 투구추적), 체인지업 헛스윙 43.2%·구속 135.2km는 봄데연구소 구종별 2026(전체 타자).",
+  "12카운트_존율_스윙률_체이스율": "hierarchical/pitch_calling_12count_battery_tier.json > root_priors['R'] (Baseball Savant Statcast 2025~2026 정규시즌, MLB 투수 4명 미시오로스키·스켈네스·스쿠발·휠러 합산 우타자 10,480구). 리그 전체 평균이 아니라 데이터셋에 포함된 MLB 투수 4명의 합산값이다.",
+  "헛스윙_per_스윙_수준": "root_priors['R'] 셀 값을 스윙가중 평균 28.17% → 곽빈 2026 vs우타자 구종별 헛스윙 가중평균 29.60%로 맞추는 배수 1.0507를 각 셀에 곱하고 소수 1자리 반올림."
+ },
+ "definitions": {
+  "n": "그 카운트의 Statcast 표본 투구 수(대리값 출처 root_priors['R'] 그대로).",
+  "mix_pct": "구종 비율(%). KBO에 카운트별 구종 배분이 없어 모든 12카운트에 곽빈 2026 vs우타자 전체 배분을 그대로 쓴다(가정: 카운트에 따라 구종 비율이 바뀌지 않는다).",
+  "zone_pct": "스트라이크존 1~9 투구 비율(%). root_priors['R'] 값 그대로(대리값).",
+  "swing_pct": "스윙 ÷ 투구(%). root_priors['R'] 값 그대로(대리값).",
+  "chase_pct": "존 밖 투구 중 스윙(%). root_priors['R'] 값 그대로(대리값).",
+  "whiff_per_swing_pct": "헛스윙 ÷ 스윙(%). root_priors['R'] 값 × 1.0507 (곽빈 실제 vs우타 스윙당 헛스윙 수준에 맞춤).",
+  "whiff_pct": "헛스윙 ÷ 투구(%) = swing_pct × whiff_per_swing_pct ÷ 100 (파생값)."
+ },
+ "assumptions": [
+  "KBO는 투구 단위(카운트별 구종·존·스윙·헛스윙·체이스) 자료가 없다(투수_곽빈.json의 12카운트_스윙_헛스윙_인플레이 = null).",
+  "카운트별 접근(존율·스윙률·체이스율·헛스윙/스윙 모양)은 MLB 데이터셋 우타자 12카운트 실측(root_priors['R'])을 대리값으로 썼다.",
+  "카운트별 구종 배분은 KBO 자료가 없어 곽빈의 2026 vs우타자 전체 배분으로 12카운트 모두 같게 두었다(실제로는 카운트마다 다를 수 있음).",
+  "헛스윙/스윙 전체 수준만 곽빈 실제 vs우타자 값(29.60%)에 맞췄고, 카운트별 증감 모양은 MLB 4투수 값이다.",
+  "봄데연구소의 카운트별 성적(투수_곽빈.json > 제3자_참고_봄데연구소.카운트별)은 '그 카운트에서 타석이 끝난 결과' 분포(12칸 타석 합 647 = KBO 공식 TBF)라서 카운트별 전환 확률로 쓸 수 없어 모델에 넣지 않았다."
+ ],
+ "한계": [
+  "이 파일은 Statcast 실측이 아니다. count_model.py가 '12카운트_statcast' 키로 읽지만 내용은 대리값이다.",
+  "표본 n은 대리값 출처(root_priors['R'])의 MLB 투구 수다. 곽빈의 KBO 표본이 아니다.",
+  "존율·스윙률·체이스율은 리그 평균이 아니라 스켈네스·스쿠발·미시오로스키·휠러(MLB 상위 투수) 합산값이라 KBO 평균 투수보다 높은 수준일 수 있다."
+ ],
+ "vs_R": {
+  "0-0": {
+   "n": 2663,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 56.4,
+   "swing_pct": 36.4,
+   "whiff_pct": 11.4,
+   "whiff_per_swing_pct": 31.4,
+   "chase_pct": 23.9
+  },
+  "1-0": {
+   "n": 867,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 55.1,
+   "swing_pct": 41.5,
+   "whiff_pct": 11.5,
+   "whiff_per_swing_pct": 27.7,
+   "chase_pct": 24.4
+  },
+  "2-0": {
+   "n": 286,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 61.2,
+   "swing_pct": 42.7,
+   "whiff_pct": 11.7,
+   "whiff_per_swing_pct": 27.5,
+   "chase_pct": 24.3
+  },
+  "3-0": {
+   "n": 80,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 66.2,
+   "swing_pct": 13.8,
+   "whiff_pct": 5.3,
+   "whiff_per_swing_pct": 38.2,
+   "chase_pct": 7.4
+  },
+  "0-1": {
+   "n": 1510,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 46.1,
+   "swing_pct": 50.9,
+   "whiff_pct": 15.2,
+   "whiff_per_swing_pct": 29.9,
+   "chase_pct": 32.3
+  },
+  "1-1": {
+   "n": 1009,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 49.7,
+   "swing_pct": 58.2,
+   "whiff_pct": 18.4,
+   "whiff_per_swing_pct": 31.7,
+   "chase_pct": 39.6
+  },
+  "2-1": {
+   "n": 462,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 58.2,
+   "swing_pct": 60.4,
+   "whiff_pct": 16.4,
+   "whiff_per_swing_pct": 27.1,
+   "chase_pct": 37.3
+  },
+  "3-1": {
+   "n": 174,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 71.3,
+   "swing_pct": 66.1,
+   "whiff_pct": 8.5,
+   "whiff_per_swing_pct": 12.8,
+   "chase_pct": 42.0
+  },
+  "0-2": {
+   "n": 869,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 30.7,
+   "swing_pct": 49.8,
+   "whiff_pct": 14.7,
+   "whiff_per_swing_pct": 29.6,
+   "chase_pct": 32.9
+  },
+  "1-2": {
+   "n": 1208,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 39.2,
+   "swing_pct": 61.8,
+   "whiff_pct": 19.0,
+   "whiff_per_swing_pct": 30.8,
+   "chase_pct": 44.3
+  },
+  "2-2": {
+   "n": 882,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 50.5,
+   "swing_pct": 68.6,
+   "whiff_pct": 20.6,
+   "whiff_per_swing_pct": 30.0,
+   "chase_pct": 47.1
+  },
+  "3-2": {
+   "n": 470,
+   "mix_pct": {
+    "FF": 46.1,
+    "SL": 27.0,
+    "CU": 16.2,
+    "FC": 10.4,
+    "CH": 0.3
+   },
+   "zone_pct": 58.5,
+   "swing_pct": 75.1,
+   "whiff_pct": 20.1,
+   "whiff_per_swing_pct": 26.8,
+   "chase_pct": 54.9
+  }
+ }
+}
